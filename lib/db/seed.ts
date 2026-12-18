@@ -3,8 +3,10 @@
  * Loads env via `tsx --env-file=.env.local` (see package.json).
  * Idempotent: singletons upsert id=1; the sample project upserts by slug.
  */
-import { db } from "./index";
+import { getDb } from "./index";
 import { about, contact, projects, siteSettings } from "./schema";
+
+const db = getDb();
 
 async function main() {
   console.log("Seeding…");

@@ -1,0 +1,101 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { NAV_LINKS, SITE } from "@/lib/site";
+
+export function SiteNav() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-white/5 bg-background/70 backdrop-blur-md">
+      <nav className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
+        <Link
+          href="/"
+          className="font-mono text-sm font-semibold tracking-tight hover:text-accent"
+          onClick={() => setOpen(false)}
+        >
+          {SITE.name.toLowerCase().replace(" ", "")}
+          <span className="text-accent">.dev</span>
+        </Link>
+
+        {/* desktop */}
+        <ul className="hidden items-center gap-6 sm:flex">
+          {NAV_LINKS.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className={`text-sm transition-colors hover:text-foreground ${
+                  isActive(l.href) ? "text-foreground" : "text-muted"
+                }`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/cv"
+              className="rounded-full border border-white/15 px-3 py-1 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              CV
+            </Link>
+          </li>
+        </ul>
+
+        {/* mobile toggle */}
+        <button
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/5 sm:hidden"
+        >
+          <span className="relative block h-3 w-5">
+            <span
+              className={`absolute left-0 h-0.5 w-5 bg-foreground transition-transform ${
+                open ? "top-1.5 rotate-45" : "top-0"
+              }`}
+            />
+            <span
+              className={`absolute left-0 top-1.5 h-0.5 w-5 bg-foreground transition-opacity ${
+                open ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute left-0 h-0.5 w-5 bg-foreground transition-transform ${
+                open ? "top-1.5 -rotate-45" : "top-3"
+              }`}
+            />
+          </span>
+        </button>
+      </nav>
+
+      {/* mobile menu */}
+      {open ? (
+        <ul className="flex flex-col gap-1 border-t border-white/5 px-5 py-3 sm:hidden">
+          {[...NAV_LINKS, { href: "/cv", label: "CV" }].map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className={`block rounded-md px-2 py-2 text-base ${
+                  isActive(l.href)
+                    ? "bg-white/5 text-foreground"
+                    : "text-muted hover:text-foreground"
+                }`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </header>
+  );
+}
