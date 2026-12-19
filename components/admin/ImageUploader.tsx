@@ -1,6 +1,5 @@
 "use client";
 
-import { upload } from "@vercel/blob/client";
 import { useCallback, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 
@@ -69,11 +68,15 @@ export function ImageUploader({
     setBusy(true);
     setErr("");
     try {
-      const blob = await upload(filename, body, {
-        access: "public",
-        handleUploadUrl: "/api/upload",
-      });
-      setUrl(blob.url);
+      const fd = new FormData();
+      fd.append("file", body, filename);
+      const res = await fetch("/api/upload-file", { method: "POST", body: fd });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error || res.statusText);
+      }
+      const { url: uploaded } = (await res.json()) as { url: string };
+      setUrl(uploaded);
     } catch (e) {
       setErr(
         `Upload failed: ${(e as Error).message || "unknown error"}. You can paste a URL instead.`,
