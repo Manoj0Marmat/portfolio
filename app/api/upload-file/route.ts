@@ -15,9 +15,18 @@ export async function POST(request: Request): Promise<Response> {
       return Response.json({ error: "No file provided." }, { status: 400 });
     }
     const name = file.name && file.name !== "blob" ? file.name : `upload-${Date.now()}`;
+    // Pass the RW token explicitly. @vercel/blob otherwise prefers ambient OIDC
+    // auth + BLOB_STORE_ID, and a stale BLOB_STORE_ID (old private store) would
+    // win over this token. Passing `token` forces the read-write path → the
+    // public store the token actually belongs to.
+    const token = process.env.BLOB_READ_WRITE_TOKEN;
+    if (!token) {
+      return Response.json({ error: "Blob storage not configured." }, { status: 500 });
+    }
     const blob = await put(name, file, {
       access: "public",
       addRandomSuffix: true,
+      token,
     });
     return Response.json({ url: blob.url });
   } catch (err) {
