@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import {
   FALLBACK_ABOUT,
   FALLBACK_CONTACT,
@@ -88,6 +88,14 @@ export function getFeaturedProjects(): Promise<Project[]> {
         .from(projects)
         .where(and(eq(projects.status, "published"), eq(projects.featured, true)))
         .orderBy(asc(projects.sortOrder)),
+    [],
+  );
+}
+
+export function getProjectsByIds(ids: string[]): Promise<Project[]> {
+  if (ids.length === 0) return Promise.resolve([]);
+  return safe(
+    () => getDb().select().from(projects).where(inArray(projects.id, ids)),
     [],
   );
 }

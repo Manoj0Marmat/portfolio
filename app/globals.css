@@ -64,3 +64,17 @@ body {
     animation: none !important;
   }
 }
+
+/* Clean print output for the /cv résumé. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  @page {
+    margin: 1.5cm;
+  }
+}
