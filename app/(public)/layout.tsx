@@ -1,3 +1,5 @@
+import { EasterEggs } from "@/components/flourish/EasterEggs";
+import { CommandPalette } from "@/components/palette/CommandPalette";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { PlayerProvider } from "@/components/providers/PlayerProvider";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -26,6 +28,10 @@ export default async function PublicLayout({
         <div className="flex-1">{children}</div>
       </LenisProvider>
       <SiteFooter social={settings.socialLinks} />
+      {settings.flourishes.commandPalette ? (
+        <CommandPalette playlists={playlists} />
+      ) : null}
+      {settings.flourishes.easterEggs ? <EasterEggs /> : null}
     </PlayerProvider>
   );
 }

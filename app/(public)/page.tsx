@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GitHubFeed } from "@/components/github/GitHubFeed";
 import { Hero } from "@/components/site/Hero";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Container } from "@/components/ui/Container";
@@ -33,6 +34,10 @@ export default async function HomePage() {
             ))}
           </div>
         </Container>
+      ) : null}
+
+      {settings.flourishes.githubFeed && settings.githubUsername ? (
+        <GitHubFeed username={settings.githubUsername} />
       ) : null}
     </>
   );

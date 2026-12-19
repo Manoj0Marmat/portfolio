@@ -80,6 +80,16 @@ html.lenis body {
   }
 }
 
+/* Konami easter egg */
+@keyframes konami-spin {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+body.konami {
+  animation: konami-spin 1.5s linear 2;
+}
+
 /* Clean print output for the /cv résumé. */
 @media print {
   .no-print {
