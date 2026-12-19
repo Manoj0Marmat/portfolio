@@ -10,12 +10,8 @@ import { TerminalHero } from "./TerminalHero";
 type Variant = "ascii" | "terminal" | "webgl" | "particle";
 
 function StaticPhoto({ photoUrl, name }: { photoUrl: string; name: string }) {
-  return (
-    <div className="aspect-square w-full max-w-sm overflow-hidden rounded-2xl border border-white/10">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photoUrl} alt={name} className="h-full w-full object-cover" />
-    </div>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={photoUrl} alt={name} className="h-full w-full object-cover" />;
 }
 
 /**
@@ -51,16 +47,29 @@ export function HeroSwitcher({
     }
   }, [mode, pinned, enabled]);
 
-  if (!variant) return <StaticPhoto photoUrl={photoUrl} name={name} />;
+  const inner = () => {
+    switch (variant) {
+      case "ascii":
+        return <AsciiHero photoUrl={photoUrl} name={name} />;
+      case "terminal":
+        return <TerminalHero photoUrl={photoUrl} name={name} />;
+      case "webgl":
+        return <LiquidHero photoUrl={photoUrl} name={name} />;
+      case "particle":
+        return <ParticleHero photoUrl={photoUrl} name={name} />;
+      default:
+        return <StaticPhoto photoUrl={photoUrl} name={name} />;
+    }
+  };
 
-  switch (variant) {
-    case "ascii":
-      return <AsciiHero photoUrl={photoUrl} name={name} />;
-    case "terminal":
-      return <TerminalHero photoUrl={photoUrl} name={name} />;
-    case "webgl":
-      return <LiquidHero photoUrl={photoUrl} name={name} />;
-    case "particle":
-      return <ParticleHero photoUrl={photoUrl} name={name} />;
-  }
+  return (
+    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] shadow-2xl shadow-black/60 ring-1 ring-white/10">
+      {inner()}
+      {/* soft vignette so the image melts into the page instead of a hard box */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-[1.75rem] shadow-[inset_0_0_80px_20px_rgba(10,10,10,0.55)]"
+      />
+    </div>
+  );
 }

@@ -21,8 +21,14 @@ export async function POST(request: Request): Promise<Response> {
             "image/webp",
             "image/avif",
             "image/gif",
+            "audio/mpeg",
+            "audio/mp3",
+            "audio/wav",
+            "audio/ogg",
+            "audio/x-m4a",
+            "audio/mp4",
           ],
-          maximumSizeInBytes: 10 * 1024 * 1024,
+          maximumSizeInBytes: 50 * 1024 * 1024, // 50MB — covers audio
           addRandomSuffix: true,
         };
       },

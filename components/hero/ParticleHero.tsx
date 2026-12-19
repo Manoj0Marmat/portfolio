@@ -25,14 +25,15 @@ export function ParticleHero({ photoUrl, name }: { photoUrl: string; name: strin
     img.src = photoUrl;
     img.onload = () => {
       try {
-        const size = 88;
+        const sw = 96;
+        const sh = Math.round((sw * img.height) / img.width);
         const off = document.createElement("canvas");
-        off.width = size;
-        off.height = size;
+        off.width = sw;
+        off.height = sh;
         const octx = off.getContext("2d");
         if (!octx) return;
-        octx.drawImage(img, 0, 0, size, size);
-        const data = octx.getImageData(0, 0, size, size).data;
+        octx.drawImage(img, 0, 0, sw, sh);
+        const data = octx.getImageData(0, 0, sw, sh).data;
 
         const rect = canvas.getBoundingClientRect();
         W = canvas.width = rect.width;
@@ -40,15 +41,15 @@ export function ParticleHero({ photoUrl, name }: { photoUrl: string; name: strin
 
         parts = [];
         const step = 2;
-        for (let y = 0; y < size; y += step) {
-          for (let x = 0; x < size; x += step) {
-            const i = (y * size + x) * 4;
+        for (let y = 0; y < sh; y += step) {
+          for (let x = 0; x < sw; x += step) {
+            const i = (y * sw + x) * 4;
             if (data[i + 3] < 128) continue;
             parts.push({
               x: Math.random() * W,
               y: Math.random() * H,
-              tx: (x / size) * W,
-              ty: (y / size) * H,
+              tx: (x / sw) * W,
+              ty: (y / sh) * H,
               r: data[i],
               g: data[i + 1],
               b: data[i + 2],
@@ -56,13 +57,14 @@ export function ParticleHero({ photoUrl, name }: { photoUrl: string; name: strin
           }
         }
 
+        const dot = Math.max(2, W / sw) * 0.9;
         const loop = () => {
           ctx.clearRect(0, 0, W, H);
           for (const p of parts) {
             const dx = p.x - mouse.current.x;
             const dy = p.y - mouse.current.y;
             const d2 = dx * dx + dy * dy;
-            if (d2 < 6400) {
+            if (d2 < 7000) {
               const d = Math.sqrt(d2) || 1;
               p.x += (dx / d) * 4;
               p.y += (dy / d) * 4;
@@ -70,7 +72,7 @@ export function ParticleHero({ photoUrl, name }: { photoUrl: string; name: strin
             p.x += (p.tx - p.x) * 0.06;
             p.y += (p.ty - p.y) * 0.06;
             ctx.fillStyle = `rgb(${p.r},${p.g},${p.b})`;
-            ctx.fillRect(p.x, p.y, 2.2, 2.2);
+            ctx.fillRect(p.x, p.y, dot, dot);
           }
           raf = requestAnimationFrame(loop);
         };
@@ -93,7 +95,7 @@ export function ParticleHero({ photoUrl, name }: { photoUrl: string; name: strin
   }, [photoUrl]);
 
   return (
-    <div className="aspect-square w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-background">
+    <div className="h-full w-full bg-background">
       <canvas ref={canvasRef} className="h-full w-full" aria-label={name} />
     </div>
   );

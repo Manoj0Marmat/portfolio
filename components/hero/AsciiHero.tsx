@@ -15,7 +15,7 @@ export function AsciiHero({ photoUrl, name }: { photoUrl: string; name: string }
     img.src = photoUrl;
     img.onload = () => {
       try {
-        const cols = 100;
+        const cols = 150;
         const rows = Math.round((cols * img.height) / img.width * 0.52);
         const off = document.createElement("canvas");
         off.width = cols;
@@ -49,7 +49,6 @@ export function AsciiHero({ photoUrl, name }: { photoUrl: string; name: string }
           }
         }
       } catch {
-        // Canvas tainted by CORS — just show the photo.
         setHover(true);
       }
     };
@@ -57,7 +56,7 @@ export function AsciiHero({ photoUrl, name }: { photoUrl: string; name: string }
 
   return (
     <div
-      className="relative aspect-square w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-background"
+      className="relative h-full w-full bg-background"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >

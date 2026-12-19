@@ -24,14 +24,14 @@ export function TerminalHero({ photoUrl, name }: { photoUrl: string; name: strin
   }, [shown]);
 
   return (
-    <div className="aspect-square w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-black">
+    <div className="flex h-full w-full flex-col bg-black">
       <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2.5">
         <span className="h-3 w-3 rounded-full bg-red-500/70" />
         <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
         <span className="h-3 w-3 rounded-full bg-green-500/70" />
         <span className="ml-2 font-mono text-[0.65rem] text-white/40">~/manoj — zsh</span>
       </div>
-      <div className="relative h-[calc(100%-2.75rem)] overflow-hidden p-4 font-mono text-xs leading-6 text-green-400">
+      <div className="relative flex-1 overflow-hidden p-5 font-mono text-sm leading-7 text-green-400">
         {lines.slice(0, shown).map((l, i) => (
           <div key={i} className={l.startsWith(">") ? "text-white/80" : ""}>
             {l}

@@ -19,9 +19,13 @@ export function TrackForm({
           <input name="artist" defaultValue={track?.artist ?? ""} className={inputCls} />
         </Field>
       </div>
-      <Field label="Audio URL" hint="direct URL (e.g. Cloudflare R2)">
-        <input name="audioUrl" required defaultValue={track?.audioUrl} className={inputCls} />
-      </Field>
+      <ImageUploader
+        name="audioUrl"
+        label="Audio file (upload an mp3, or paste a URL)"
+        accept="audio/*"
+        kind="audio"
+        defaultValue={track?.audioUrl}
+      />
       <ImageUploader name="coverUrl" label="Cover art" defaultValue={track?.coverUrl} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Album">
