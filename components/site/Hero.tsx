@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroSwitcher } from "@/components/hero/HeroSwitcher";
 import { Aurora } from "@/components/site/Aurora";
 import { Container } from "@/components/ui/Container";
 import type { SiteSettings } from "@/lib/db/schema";
@@ -12,7 +13,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
   return (
     <section className="relative flex min-h-[82vh] items-center overflow-hidden">
       <Aurora />
-      <Container>
+      <Container className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
         <div className="flex max-w-2xl flex-col gap-6">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">
             {SITE.name}
@@ -46,6 +47,18 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             <span className="caret ml-2 inline-block">▋</span>
           </code>
         </div>
+
+        {settings.heroPhotoUrl ? (
+          <div data-reveal className="hidden justify-self-center lg:block">
+            <HeroSwitcher
+              photoUrl={settings.heroPhotoUrl}
+              mode={settings.heroMode}
+              enabled={settings.heroVariantsEnabled}
+              pinned={settings.heroPinnedVariant}
+              name={SITE.name}
+            />
+          </div>
+        ) : null}
       </Container>
     </section>
   );
