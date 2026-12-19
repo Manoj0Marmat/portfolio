@@ -1,5 +1,6 @@
 import { Field, inputCls, SubmitButton } from "@/components/admin/form";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { getAllPlaylists } from "@/lib/db/admin";
 import { getContact, getSettings } from "@/lib/db/queries";
 import { saveContact, saveSettings } from "./actions";
 
@@ -13,7 +14,11 @@ const VARIANTS = [
 ] as const;
 
 export default async function AdminSettings() {
-  const [s, c] = await Promise.all([getSettings(), getContact()]);
+  const [s, c, playlists] = await Promise.all([
+    getSettings(),
+    getContact(),
+    getAllPlaylists(),
+  ]);
 
   return (
     <div className="max-w-2xl space-y-14">
@@ -92,6 +97,20 @@ export default async function AdminSettings() {
               <input type="number" name="ambientVolume" min={0} max={100} defaultValue={s.ambientVolume} className={inputCls} />
             </Field>
           </div>
+          <Field label="Ambient playlist" hint="plays low on entry">
+            <select
+              name="ambientPlaylistId"
+              defaultValue={s.ambientPlaylistId ?? ""}
+              className={inputCls}
+            >
+              <option value="">— (first available)</option>
+              {playlists.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} ({p.category})
+                </option>
+              ))}
+            </select>
+          </Field>
 
           <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-muted">Formal (/cv)</h2>
           <Field label="Formal headline">

@@ -202,6 +202,21 @@ export function getPlaylistTracks(playlistId: string): Promise<Track[]> {
   );
 }
 
+export async function getPlaylistsWithTracks(): Promise<
+  { id: string; name: string; category: string; tracks: Track[] }[]
+> {
+  const pls = await getPlaylists();
+  const withTracks = await Promise.all(
+    pls.map(async (p) => ({
+      id: p.id,
+      name: p.name,
+      category: p.category,
+      tracks: await getPlaylistTracks(p.id),
+    })),
+  );
+  return withTracks.filter((p) => p.tracks.length > 0);
+}
+
 export function getTracks(): Promise<Track[]> {
   return safe(
     () =>

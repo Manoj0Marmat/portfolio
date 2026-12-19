@@ -32,6 +32,7 @@ export async function saveSettings(fd: FormData) {
       particle: bool(fd, "v_particle"),
     },
     enterGateEnabled: bool(fd, "enterGateEnabled"),
+    ambientPlaylistId: str(fd, "ambientPlaylistId"),
     ambientVolume: num(fd, "ambientVolume", 25),
     formalHeadline: str(fd, "formalHeadline"),
     formalSummary: str(fd, "formalSummary"),

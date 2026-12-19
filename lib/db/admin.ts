@@ -91,6 +91,15 @@ export async function getAllTracks(): Promise<Track[]> {
   }
 }
 
+export async function getTrackById(id: string): Promise<Track | null> {
+  try {
+    const [row] = await getDb().select().from(tracks).where(eq(tracks.id, id)).limit(1);
+    return row ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getAllPlaylists(): Promise<Playlist[]> {
   try {
     return await getDb().select().from(playlists).orderBy(asc(playlists.sortOrder));
