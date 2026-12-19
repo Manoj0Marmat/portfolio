@@ -52,7 +52,7 @@ export default async function AdminSettings() {
           </Field>
 
           <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-muted">Hero</h2>
-          <ImageUploader name="heroPhotoUrl" label="Hero photo" defaultValue={s.heroPhotoUrl} />
+          <ImageUploader name="heroPhotoUrl" label="Hero photo" defaultValue={s.heroPhotoUrl} aspect={4 / 5} />
           <div className="grid grid-cols-2 gap-4">
             <Field label="Hero mode">
               <select name="heroMode" defaultValue={s.heroMode} className={inputCls}>

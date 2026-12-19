@@ -1,12 +1,42 @@
 "use client";
 
 import { upload } from "@vercel/blob/client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import Cropper, { type Area } from "react-easy-crop";
+
+/** Crop an image (from an object URL) to a jpeg Blob via canvas. */
+async function getCroppedBlob(src: string, crop: Area): Promise<Blob> {
+  const image = await new Promise<HTMLImageElement>((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = src;
+  });
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(crop.width);
+  canvas.height = Math.round(crop.height);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no canvas context");
+  ctx.drawImage(
+    image,
+    crop.x,
+    crop.y,
+    crop.width,
+    crop.height,
+    0,
+    0,
+    crop.width,
+    crop.height,
+  );
+  return new Promise((res, rej) =>
+    canvas.toBlob((b) => (b ? res(b) : rej(new Error("crop failed"))), "image/jpeg", 0.92),
+  );
+}
 
 /**
- * Upload an image or audio file straight to Vercel Blob, or paste a URL. The
- * resolved URL is kept in a hidden input so it submits with the surrounding
- * <form>. Works even before Blob is configured — just paste a URL.
+ * Upload an image or audio file to Vercel Blob, or paste a URL. Images with an
+ * `aspect` get a crop + preview step before uploading. The resolved URL is kept
+ * in a hidden input so it submits with the surrounding <form>.
  */
 export function ImageUploader({
   name,
@@ -14,24 +44,32 @@ export function ImageUploader({
   defaultValue = "",
   accept = "image/*",
   kind = "image",
+  aspect,
 }: {
   name: string;
   label: string;
   defaultValue?: string | null;
   accept?: string;
   kind?: "image" | "audio";
+  aspect?: number;
 }) {
   const [url, setUrl] = useState(defaultValue ?? "");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
-  async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  // crop state
+  const [cropSrc, setCropSrc] = useState<string | null>(null);
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [area, setArea] = useState<Area | null>(null);
+
+  const onCropComplete = useCallback((_: Area, px: Area) => setArea(px), []);
+
+  async function doUpload(body: Blob | File, filename: string) {
     setBusy(true);
     setErr("");
     try {
-      const blob = await upload(file.name, file, {
+      const blob = await upload(filename, body, {
         access: "public",
         handleUploadUrl: "/api/upload",
       });
@@ -45,9 +83,36 @@ export function ImageUploader({
     }
   }
 
+  function onFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (kind === "image" && aspect) {
+      // open the crop step
+      setCropSrc(URL.createObjectURL(file));
+      setCrop({ x: 0, y: 0 });
+      setZoom(1);
+    } else {
+      void doUpload(file, file.name);
+    }
+  }
+
+  async function confirmCrop() {
+    if (!cropSrc || !area) return;
+    const blob = await getCroppedBlob(cropSrc, area);
+    URL.revokeObjectURL(cropSrc);
+    setCropSrc(null);
+    await doUpload(blob, `crop-${Date.now()}.jpg`);
+  }
+
+  function cancelCrop() {
+    if (cropSrc) URL.revokeObjectURL(cropSrc);
+    setCropSrc(null);
+  }
+
   return (
     <div className="flex flex-col gap-2">
       <span className="text-sm text-muted">{label}</span>
+
       {url ? (
         kind === "audio" ? (
           <audio src={url} controls className="w-full max-w-sm" />
@@ -60,6 +125,7 @@ export function ImageUploader({
           />
         )
       ) : null}
+
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
           type="file"
@@ -76,9 +142,53 @@ export function ImageUploader({
           className="flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm outline-none focus:border-accent"
         />
       </div>
+
       {busy ? <p className="text-xs text-accent">Uploading…</p> : null}
       {err ? <p className="text-xs text-red-400">{err}</p> : null}
       <input type="hidden" name={name} value={url} />
+
+      {/* crop modal */}
+      {cropSrc ? (
+        <div className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-black/80 p-4">
+          <div className="relative h-[60vh] w-full max-w-lg overflow-hidden rounded-xl bg-neutral-900">
+            <Cropper
+              image={cropSrc}
+              crop={crop}
+              zoom={zoom}
+              aspect={aspect}
+              onCropChange={setCrop}
+              onZoomChange={setZoom}
+              onCropComplete={onCropComplete}
+            />
+          </div>
+          <div className="mt-4 flex w-full max-w-lg items-center gap-4">
+            <input
+              type="range"
+              min={1}
+              max={3}
+              step={0.01}
+              value={zoom}
+              onChange={(e) => setZoom(Number(e.target.value))}
+              className="flex-1 accent-accent"
+              aria-label="Zoom"
+            />
+            <button
+              type="button"
+              onClick={cancelCrop}
+              className="rounded-full border border-white/20 px-4 py-2 text-sm"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={confirmCrop}
+              className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
+            >
+              Use photo
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

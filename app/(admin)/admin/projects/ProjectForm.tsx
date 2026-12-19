@@ -29,7 +29,7 @@ export function ProjectForm({
         />
       </Field>
 
-      <ImageUploader name="coverUrl" label="Cover image" defaultValue={project?.coverUrl} />
+      <ImageUploader name="coverUrl" label="Cover image" defaultValue={project?.coverUrl} aspect={16 / 9} />
 
       <Field label="Gallery" hint="image URLs, one per line">
         <textarea

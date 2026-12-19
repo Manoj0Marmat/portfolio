@@ -26,7 +26,7 @@ export function TrackForm({
         kind="audio"
         defaultValue={track?.audioUrl}
       />
-      <ImageUploader name="coverUrl" label="Cover art" defaultValue={track?.coverUrl} />
+      <ImageUploader name="coverUrl" label="Cover art" defaultValue={track?.coverUrl} aspect={1} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Album">
           <input name="album" defaultValue={track?.album ?? ""} className={inputCls} />

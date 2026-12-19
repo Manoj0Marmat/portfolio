@@ -18,7 +18,7 @@ export default async function AdminAbout() {
         <Field label="Bio" hint="markdown">
           <textarea name="bioMd" rows={8} defaultValue={about.bioMd ?? ""} className={inputCls} />
         </Field>
-        <ImageUploader name="avatarUrl" label="Avatar" defaultValue={about.avatarUrl} />
+        <ImageUploader name="avatarUrl" label="Avatar" defaultValue={about.avatarUrl} aspect={1} />
         <Field label="Résumé URL">
           <input name="resumeUrl" defaultValue={about.resumeUrl ?? ""} className={inputCls} />
         </Field>

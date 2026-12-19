@@ -29,7 +29,7 @@ export function PostForm({
         />
       </Field>
 
-      <ImageUploader name="coverUrl" label="Cover image" defaultValue={post?.coverUrl} />
+      <ImageUploader name="coverUrl" label="Cover image" defaultValue={post?.coverUrl} aspect={16 / 9} />
 
       <Field label="Tags" hint="comma separated">
         <input name="tags" defaultValue={(post?.tags ?? []).join(", ")} className={inputCls} />
