@@ -7,6 +7,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/work/${project.slug}`}
+      data-reveal
       className="group block overflow-hidden rounded-xl border border-white/8 bg-white/[0.02] transition-colors hover:border-white/20"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden">

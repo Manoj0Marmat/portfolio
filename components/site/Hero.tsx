@@ -17,16 +17,16 @@ export function Hero({ settings }: { settings: SiteSettings }) {
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">
             {SITE.name}
           </p>
-          <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 data-reveal className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
             I make slow things fast —
             <span className="text-accent"> and explain how.</span>
           </h1>
-          <p className="max-w-xl text-pretty text-base leading-7 text-muted sm:text-lg">
+          <p data-reveal className="max-w-xl text-pretty text-base leading-7 text-muted sm:text-lg">
             {settings.tagline ?? SITE.role}. Portfolio, writing, photography, and a
             few good tracks.
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center gap-3">
+          <div data-reveal className="mt-2 flex flex-wrap items-center gap-3">
             <Link
               href="/work"
               className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"

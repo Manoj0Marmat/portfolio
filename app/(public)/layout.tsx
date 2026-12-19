@@ -1,3 +1,4 @@
+import { LenisProvider } from "@/components/providers/LenisProvider";
 import { PlayerProvider } from "@/components/providers/PlayerProvider";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteNav } from "@/components/site/SiteNav";
@@ -21,7 +22,9 @@ export default async function PublicLayout({
       enterGateEnabled={settings.enterGateEnabled}
     >
       <SiteNav />
-      <div className="flex-1">{children}</div>
+      <LenisProvider>
+        <div className="flex-1">{children}</div>
+      </LenisProvider>
       <SiteFooter social={settings.socialLinks} />
     </PlayerProvider>
   );

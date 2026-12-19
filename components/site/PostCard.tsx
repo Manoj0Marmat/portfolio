@@ -17,6 +17,7 @@ export function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
+      data-reveal
       className="group flex flex-col overflow-hidden rounded-xl border border-white/8 bg-white/[0.02] transition-colors hover:border-white/20"
     >
       <div className="relative aspect-[16/9] overflow-hidden">

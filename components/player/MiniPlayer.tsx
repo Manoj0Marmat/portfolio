@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import type { PlaylistWithTracks } from "@/components/providers/PlayerProvider";
 import { usePlayer } from "@/stores/playerStore";
 
@@ -31,7 +32,12 @@ export function MiniPlayer({ playlists }: { playlists: PlaylistWithTracks[] }) {
   const isFav = track ? favorites.includes(track.id) : false;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-background/85 backdrop-blur-md">
+    <motion.div
+      initial={{ y: 80 }}
+      animate={{ y: 0 }}
+      transition={{ type: "spring", stiffness: 260, damping: 30 }}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-background/85 backdrop-blur-md"
+    >
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-3 py-2 sm:gap-4 sm:px-6">
         {/* track info */}
         <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -121,6 +127,6 @@ export function MiniPlayer({ playlists }: { playlists: PlaylistWithTracks[] }) {
           </select>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
