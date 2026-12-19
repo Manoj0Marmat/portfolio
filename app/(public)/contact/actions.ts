@@ -1,10 +1,15 @@
 "use server";
 
+import { headers } from "next/headers";
 import { createMessage } from "@/lib/db/queries";
 
 export type ContactState = { ok: boolean; error?: string } | null;
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+// Best-effort per-instance throttle: one submission per IP per 15s.
+const lastSubmit = new Map<string, number>();
+const THROTTLE_MS = 15_000;
 
 export async function submitContact(
   _prev: ContactState,
@@ -12,6 +17,14 @@ export async function submitContact(
 ): Promise<ContactState> {
   // Honeypot: bots fill hidden fields. Silently accept, don't store.
   if (formData.get("website")) return { ok: true };
+
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const now = Date.now();
+  const prev = lastSubmit.get(ip);
+  if (prev && now - prev < THROTTLE_MS) {
+    return { ok: false, error: "Slow down a moment, then try again." };
+  }
 
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
@@ -31,5 +44,6 @@ export async function submitContact(
   if (!saved) {
     return { ok: false, error: "Couldn't send right now — try again later." };
   }
+  lastSubmit.set(ip, now);
   return { ok: true };
 }
