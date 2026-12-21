@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useMagnetic } from "@/lib/hooks/useMagnetic";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
 export function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const logoRef = useMagnetic<HTMLAnchorElement>(0.3);
+  const cvRef = useMagnetic<HTMLAnchorElement>(0.3);
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -16,8 +19,10 @@ export function SiteNav() {
     <header className="sticky top-0 z-40 border-b border-white/5 bg-background/70 backdrop-blur-md">
       <nav className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
         <Link
+          ref={logoRef}
           href="/"
-          className="font-mono text-sm font-semibold tracking-tight hover:text-accent"
+          data-cursor
+          className="inline-block font-mono text-sm font-semibold tracking-tight hover:text-accent"
           onClick={() => setOpen(false)}
         >
           {SITE.name.toLowerCase().replace(" ", "")}
@@ -30,8 +35,9 @@ export function SiteNav() {
             <li key={l.href}>
               <Link
                 href={l.href}
-                className={`text-sm transition-colors hover:text-foreground ${
-                  isActive(l.href) ? "text-foreground" : "text-muted"
+                data-cursor
+                className={`relative text-sm transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:text-foreground hover:after:w-full ${
+                  isActive(l.href) ? "text-foreground after:w-full" : "text-muted"
                 }`}
               >
                 {l.label}
@@ -40,8 +46,10 @@ export function SiteNav() {
           ))}
           <li>
             <Link
+              ref={cvRef}
               href="/cv"
-              className="rounded-full border border-white/15 px-3 py-1 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
+              data-cursor
+              className="inline-block rounded-full border border-white/15 px-3 py-1 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
             >
               CV
             </Link>

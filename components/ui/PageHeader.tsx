@@ -1,3 +1,4 @@
+import { ScrambleText } from "@/components/flourish/ScrambleText";
 import { Container } from "./Container";
 
 export function PageHeader({
@@ -16,9 +17,14 @@ export function PageHeader({
           {eyebrow}
         </p>
       ) : null}
-      <h1 data-reveal className="text-3xl font-semibold tracking-tight sm:text-5xl">
+      <ScrambleText
+        as="h1"
+        data-reveal
+        trigger="inview"
+        className="text-3xl font-semibold tracking-tight sm:text-5xl"
+      >
         {title}
-      </h1>
+      </ScrambleText>
       {description ? (
         <p data-reveal className="mt-4 max-w-2xl text-pretty leading-7 text-muted">
           {description}

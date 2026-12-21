@@ -18,7 +18,8 @@ export function PostCard({ post }: { post: Post }) {
     <Link
       href={`/blog/${post.slug}`}
       data-reveal
-      className="group flex flex-col overflow-hidden rounded-xl border border-white/8 bg-white/[0.02] transition-colors hover:border-white/20"
+      data-cursor
+      className="group flex flex-col overflow-hidden rounded-xl border border-white/8 bg-white/[0.02] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-white/20 hover:shadow-xl hover:shadow-black/40"
     >
       <div className="relative aspect-[16/9] overflow-hidden">
         {post.coverUrl ? (

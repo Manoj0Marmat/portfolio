@@ -33,7 +33,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
     { platform: "linkedin", url: "https://www.linkedin.com/" },
   ],
   githubUsername: SITE.github,
-  heroPhotoUrl: null,
+  heroPhotoUrl: "/personal.jpg",
   heroMode: "random",
   heroVariantsEnabled: { ascii: true, terminal: true, webgl: true, particle: true },
   heroPinnedVariant: null,

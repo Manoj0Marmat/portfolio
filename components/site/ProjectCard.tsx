@@ -8,7 +8,8 @@ export function ProjectCard({ project }: { project: Project }) {
     <Link
       href={`/work/${project.slug}`}
       data-reveal
-      className="group block overflow-hidden rounded-xl border border-white/8 bg-white/[0.02] transition-colors hover:border-white/20"
+      data-cursor
+      className="group block overflow-hidden rounded-xl border border-white/8 bg-white/[0.02] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-white/20 hover:shadow-xl hover:shadow-black/40"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden">
         {project.coverUrl ? (
@@ -34,7 +35,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-col gap-2 p-5">
-        <h3 className="text-lg font-semibold tracking-tight group-hover:text-accent">
+        <h3 className="relative w-fit text-lg font-semibold tracking-tight after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 group-hover:text-accent group-hover:after:w-full">
           {project.title}
         </h3>
         {project.summary ? (

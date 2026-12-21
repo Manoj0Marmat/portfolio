@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
 import type { HeroVariants } from "@/lib/db/schema";
 import { AsciiHero } from "./AsciiHero";
 import { LiquidHero } from "./LiquidHero";
@@ -33,6 +35,24 @@ export function HeroSwitcher({
   name: string;
 }) {
   const [variant, setVariant] = useState<Variant | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Subtle parallax: the portrait drifts up as the hero scrolls away.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = rootRef.current;
+    if (!el) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const tw = gsap.to(el, {
+      yPercent: -10,
+      ease: "none",
+      scrollTrigger: { trigger: el, start: "top 20%", end: "bottom top", scrub: 0.6 },
+    });
+    return () => {
+      tw.scrollTrigger?.kill();
+      tw.kill();
+    };
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -63,7 +83,10 @@ export function HeroSwitcher({
   };
 
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] shadow-2xl shadow-black/60 ring-1 ring-white/10">
+    <div
+      ref={rootRef}
+      className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] shadow-2xl shadow-black/60 ring-1 ring-white/10"
+    >
       {inner()}
       {/* soft vignette so the image melts into the page instead of a hard box */}
       <div
