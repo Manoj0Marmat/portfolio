@@ -15,7 +15,7 @@ export function ListeningRoom({ tracks }: { tracks: Track[] }) {
         <section className="mt-12">
           <h2 className="mb-4 text-xl font-semibold">Tracks</h2>
           {tracks.map((track, index) => (
-            <button key={track.id} className="flex w-full items-center justify-between gap-4 border-t border-white/10 py-4 text-left hover:text-accent"
+            <button data-music-control key={track.id} className="flex w-full items-center justify-between gap-4 border-t border-white/10 py-4 text-left hover:text-accent"
               onClick={() => {
                 if (active === track.id) toggle();
                 else playQueue(tracks, index, "Tracks", true);

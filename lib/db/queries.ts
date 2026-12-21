@@ -52,6 +52,8 @@ export function getSettings(): Promise<SiteSettings> {
     if (!row) return FALLBACK_SETTINGS;
     // Older records predate track selection. Preserve an explicit playlist.
     if (row.flourishes.ambientTrackId === undefined && !row.ambientPlaylistId) {
+      // The legacy flag controlled a welcome screen, not automatic playback.
+      row.enterGateEnabled = true;
       row.flourishes = { ...row.flourishes, ambientTrackId: opening.id };
       if (row.ambientVolume === 25) row.ambientVolume = 30;
     }

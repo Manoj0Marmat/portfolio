@@ -43,6 +43,29 @@ export function PlayerProvider({
     return () => document.removeEventListener("visibilitychange", refresh);
   }, [router]);
 
+  // A browser may reject audible playback until a trusted user gesture.
+  // Only retry a rejected start. A visitor's deliberate pause stays paused.
+  useEffect(() => {
+    if (!autoplay || ambientVolume <= 0) return;
+    const retry = (event: MouseEvent | KeyboardEvent) => {
+      if (!event.isTrusted || event.defaultPrevented) return;
+      if (event.target instanceof Element &&
+          event.target.closest("[data-music-control], input, textarea, select, [contenteditable]")) return;
+      if ("key" in event && (event.repeat || event.ctrlKey || event.metaKey ||
+          event.altKey || event.key.length !== 1)) return;
+      const state = usePlayer.getState();
+      if (state.problem === "blocked" && !state.isPlaying && state.volume > 0) {
+        state.toggle();
+      }
+    };
+    window.addEventListener("click", retry);
+    window.addEventListener("keydown", retry);
+    return () => {
+      window.removeEventListener("click", retry);
+      window.removeEventListener("keydown", retry);
+    };
+  }, [autoplay, ambientVolume]);
+
   const signature = JSON.stringify([queue.map(t => [t.id, t.audioUrl, t.updatedAt]), name, autoplay, ambientVolume]);
   const start = useEffectEvent(() => {
     if (!queue.length) return;

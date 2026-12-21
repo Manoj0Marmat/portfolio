@@ -26,7 +26,7 @@ export function MiniPlayer({ playlists }: { playlists: PlaylistWithTracks[] }) {
   const action = playing ? "Pause" : problem === "failed" ? "Retry" : "Play";
 
   return (
-    <aside aria-label="Background music" className={styles.dock} data-playing={playing}
+    <aside data-music-control aria-label="Background music" className={styles.dock} data-playing={playing}
       onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
       {open && (
         <div className="mb-2 w-[min(18rem,90vw)] rounded-2xl border border-white/15 bg-neutral-950/95 p-4 shadow-xl">
