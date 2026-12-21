@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
 /**
  * Curtain reveal between routes. Mounted from app/(public)/template.tsx, which
@@ -10,18 +10,12 @@ import { useEffect, useState } from "react";
  * never {children}, so RSC streaming can't cause a flash. Reduced-motion → null.
  */
 export function RouteTransition() {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
-  if (reduced) return null;
+  if (useReducedMotion()) return null;
 
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-50 bg-accent"
+      className="motion-reduce:hidden pointer-events-none fixed inset-0 z-50 bg-accent"
       style={{ transformOrigin: "top" }}
       initial={{ scaleY: 1 }}
       animate={{ scaleY: 0 }}

@@ -15,7 +15,7 @@ export function ContactForm() {
   if (state?.ok) {
     return (
       <div className="rounded-lg border border-accent/30 bg-accent/5 p-6 text-sm">
-        Thanks — your message is in. I'll get back to you.
+        Thanks — your message is in. I&apos;ll get back to you.
       </div>
     );
   }

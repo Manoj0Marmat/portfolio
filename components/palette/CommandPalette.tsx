@@ -56,9 +56,13 @@ export function CommandPalette({ playlists }: { playlists: PlaylistWithTracks[] 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
+        setQ("");
+        setSel(0);
         setOpen((o) => !o);
       } else if (e.key === "/" && !isTyping(e.target) && !open) {
         e.preventDefault();
+        setQ("");
+        setSel(0);
         setOpen(true);
       } else if (e.key === "Escape") {
         setOpen(false);
@@ -70,9 +74,7 @@ export function CommandPalette({ playlists }: { playlists: PlaylistWithTracks[] 
 
   useEffect(() => {
     if (open) {
-      setQ("");
-      setSel(0);
-      setTimeout(() => inputRef.current?.focus(), 10);
+      inputRef.current?.focus();
     }
   }, [open]);
 

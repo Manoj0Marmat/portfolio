@@ -7,10 +7,10 @@ import { saveContact, saveSettings } from "./actions";
 export const dynamic = "force-dynamic";
 
 const VARIANTS = [
-  ["v_ascii", "ASCII"],
-  ["v_terminal", "Terminal"],
-  ["v_webgl", "WebGL liquid"],
-  ["v_particle", "Particle"],
+  ["v_ascii", "Prism"],
+  ["v_terminal", "Eclipse"],
+  ["v_webgl", "Ripple"],
+  ["v_particle", "Stardust"],
 ] as const;
 
 export default async function AdminSettings() {
@@ -52,7 +52,7 @@ export default async function AdminSettings() {
           </Field>
 
           <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-muted">Hero</h2>
-          <ImageUploader name="heroPhotoUrl" label="Hero photo" defaultValue={s.heroPhotoUrl} aspect={4 / 5} />
+          <ImageUploader name="heroPhotoUrl" label="Hero photo" defaultValue={s.heroPhotoUrl} />
           <div className="grid grid-cols-2 gap-4">
             <Field label="Hero mode">
               <select name="heroMode" defaultValue={s.heroMode} className={inputCls}>
@@ -63,10 +63,10 @@ export default async function AdminSettings() {
             <Field label="Pinned variant">
               <select name="heroPinnedVariant" defaultValue={s.heroPinnedVariant ?? ""} className={inputCls}>
                 <option value="">—</option>
-                <option value="ascii">ascii</option>
-                <option value="terminal">terminal</option>
-                <option value="webgl">webgl</option>
-                <option value="particle">particle</option>
+                <option value="ascii">Prism</option>
+                <option value="terminal">Eclipse</option>
+                <option value="webgl">Ripple</option>
+                <option value="particle">Stardust</option>
               </select>
             </Field>
           </div>

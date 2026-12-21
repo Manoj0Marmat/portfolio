@@ -1,98 +1,119 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 import type { HeroVariants } from "@/lib/db/schema";
-import { AsciiHero } from "./AsciiHero";
-import { LiquidHero } from "./LiquidHero";
-import { ParticleHero } from "./ParticleHero";
-import { TerminalHero } from "./TerminalHero";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
+import styles from "./Hero.module.css";
 
-type Variant = "ascii" | "terminal" | "webgl" | "particle";
+// Retain persisted variant keys for existing admin preferences.
+const effects = {
+  webgl: "Ripple",
+  ascii: "Prism",
+  terminal: "Eclipse",
+  particle: "Stardust",
+};
+type Variant = keyof typeof effects;
+const keys = Object.keys(effects) as Variant[];
 
-function StaticPhoto({ photoUrl, name }: { photoUrl: string; name: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={photoUrl} alt={name} className="h-full w-full object-cover" />;
-}
-
-/**
- * Picks a hero treatment per visit (random among enabled, or the pinned one).
- * SSR + reduced-motion render a plain photo, and the variant is chosen on mount
- * to avoid hydration mismatch — so every reload can look different.
- */
 export function HeroSwitcher({
-  photoUrl,
-  mode,
-  enabled,
-  pinned,
-  name,
+  photoUrl, name, mode, enabled, pinned,
 }: {
   photoUrl: string;
+  name: string;
   mode: string;
   enabled: HeroVariants;
   pinned: string | null;
-  name: string;
 }) {
-  const [variant, setVariant] = useState<Variant | null>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const options = keys.filter((key) => enabled[key]);
+  const initial = mode === "pinned" && options.includes(pinned as Variant)
+    ? pinned as Variant : options[0];
+  const [selection, select] = useState<Variant | "original">();
+  const [ratio, setRatio] = useState(0.8);
+  const [failed, setFailed] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const current = selection ?? initial ?? "original";
 
-  // Subtle parallax: the portrait drifts up as the hero scrolls away.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = rootRef.current;
-    if (!el) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const tw = gsap.to(el, {
-      yPercent: -10,
-      ease: "none",
-      scrollTrigger: { trigger: el, start: "top 20%", end: "bottom top", scrub: 0.6 },
+    if (mode !== "random") return;
+    const choices = keys.filter((key) => enabled[key]);
+    const id = requestAnimationFrame(() => {
+      const pick = choices[Math.floor(Math.random() * choices.length)];
+      select((previous) => previous ?? pick);
     });
-    return () => {
-      tw.scrollTrigger?.kill();
-      tw.kill();
-    };
-  }, []);
+    return () => cancelAnimationFrame(id);
+  }, [mode, enabled]);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const keys = (["ascii", "terminal", "webgl", "particle"] as Variant[]).filter(
-      (k) => enabled[k],
-    );
-    if (keys.length === 0) return;
-    if (mode === "pinned" && pinned && enabled[pinned as Variant]) {
-      setVariant(pinned as Variant);
-    } else {
-      setVariant(keys[Math.floor(Math.random() * keys.length)]);
-    }
-  }, [mode, pinned, enabled]);
+    const el = stage.current;
+    if (!el || reduced) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      el.toggleAttribute("data-paused", !entry.isIntersecting);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [reduced]);
 
-  const inner = () => {
-    switch (variant) {
-      case "ascii":
-        return <AsciiHero photoUrl={photoUrl} name={name} />;
-      case "terminal":
-        return <TerminalHero photoUrl={photoUrl} name={name} />;
-      case "webgl":
-        return <LiquidHero photoUrl={photoUrl} name={name} />;
-      case "particle":
-        return <ParticleHero photoUrl={photoUrl} name={name} />;
-      default:
-        return <StaticPhoto photoUrl={photoUrl} name={name} />;
-    }
-  };
+  if (failed) return <div className="text-center text-8xl font-bold text-accent">MM</div>;
 
+  // Fit wide photos across the stage and keep the top of tall portraits intact.
+  const width = Math.min(94, Math.max(70, 94 * ratio));
+  const height = Math.min(94, width / ratio);
+  const original = current === "original";
   return (
-    <div
-      ref={rootRef}
-      className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] shadow-2xl shadow-black/60 ring-1 ring-white/10"
-    >
-      {inner()}
-      {/* soft vignette so the image melts into the page instead of a hard box */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[1.75rem] shadow-[inset_0_0_80px_20px_rgba(10,10,10,0.55)]"
-      />
+    <div className={styles.hero} data-effect={current}>
+      <div ref={stage} className={styles.stage}
+        onPointerMove={(event) => {
+          if (reduced || original) return;
+          const el = event.currentTarget;
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--x", ((event.clientX - rect.left) / rect.width * 100) + "%");
+          el.style.setProperty("--y", ((event.clientY - rect.top) / rect.height * 100) + "%");
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.removeProperty("--x");
+          event.currentTarget.style.removeProperty("--y");
+        }}
+      >
+        <div className={styles.orbit} aria-hidden />
+        <div className={styles.photo} style={{
+          width: original ? "100%" : width + "%",
+          height: original ? "100%" : height + "%",
+        }}>
+          {/* Native image supports arbitrary owner-provided URLs without canvas CORS. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photoUrl} alt={name} fetchPriority="high"
+            onLoad={({ currentTarget: img }) => setRatio(img.naturalWidth / img.naturalHeight)}
+            onError={() => setFailed(true)} />
+          {!original && <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photoUrl} alt="" className={styles.lens} />
+            <div className={styles.light} aria-hidden />
+          </>}
+        </div>
+        {!original && <>
+          <div className={styles.arc} aria-hidden />
+          <div className={styles.dust} aria-hidden>
+            {Array.from({ length: current === "particle" ? 66 : 9 }, (_, i) => (
+              <i key={i} style={{
+                left: (50 + Math.cos(i * 2.4) * (34 + i % 16)) + "%",
+                top: (50 + Math.sin(i * 2.4) * (32 + i % 17)) + "%",
+                animationDelay: -i * 0.37 + "s",
+              }} />
+            ))}
+          </div>
+        </>}
+      </div>
+      {options.length > 0 && (
+        <div className={styles.controls} role="group" aria-label="Photo effects">
+          {([...options, "original"] as const).map((key) => (
+            <button key={key} type="button" aria-pressed={current === key}
+              onClick={() => select(key)}>
+              {key === "original" ? "Original" : effects[key]}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
+import { useMediaQuery } from "@/lib/hooks/useReducedMotion";
 import { gsap } from "gsap";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * Blended custom cursor: a tight dot + a lagging ring that grows over
@@ -13,13 +14,7 @@ import { useEffect, useRef, useState } from "react";
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    setEnabled(true);
-  }, []);
+  const enabled = useMediaQuery("(pointer: fine) and (prefers-reduced-motion: no-preference)");
 
   useEffect(() => {
     if (!enabled) return;

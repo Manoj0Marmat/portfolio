@@ -1,22 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
-/**
- * Single source of truth for prefers-reduced-motion.
- * SSR returns false (content is never hidden before hydration); the real value
- * is read on mount and kept in sync if the OS setting changes.
- */
-export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+export function useMediaQuery(query: string) {
+  const subscribe = useCallback((notify: () => void) => {
+    const media = window.matchMedia(query);
+    media.addEventListener("change", notify);
+    return () => media.removeEventListener("change", notify);
+  }, [query]);
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+}
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  return reduced;
+export function useReducedMotion() {
+  return useMediaQuery("(prefers-reduced-motion: reduce)");
 }

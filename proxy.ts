@@ -1,6 +1,6 @@
-// Edge gate for /admin/* — UX layer. The real security boundary is the
+// Route gate for /admin/* — UX layer. The real security boundary is the
 // server-side requireOwner() check in every admin action/route (lib/auth-helpers).
-export { auth as middleware } from "@/auth";
+export { auth as proxy } from "@/auth";
 
 export const config = {
   matcher: ["/admin/:path*"],

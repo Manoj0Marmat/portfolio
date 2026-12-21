@@ -1,0 +1,141 @@
+.hero {
+  --ice: #86f9ff;
+  --fire: #9970ff;
+  isolation: isolate;
+}
+.hero[data-effect="ascii"] { --ice: #ff85c3; --fire: #59dfff; }
+.hero[data-effect="terminal"] { --ice: #ffdd96; --fire: #ff5824; }
+.hero[data-effect="particle"] { --ice: #e0bbff; --fire: #9860ff; }
+.stage {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  --x: 35%;
+  --y: 67%;
+  user-select: none;
+  background: radial-gradient(ellipse closest-side at 57% 46%, color-mix(in srgb, var(--ice) 40%, transparent), transparent 100%),
+    radial-gradient(ellipse closest-side at 40% 56%, color-mix(in srgb, var(--fire) 64%, transparent), transparent 100%);
+}
+.photo {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 64% 36% 62% 38% / 37% 26% 55% 63%;
+  box-shadow: 7px -3px 0 -5px var(--ice), -10px 6px 0 -7px var(--fire);
+  animation: shape 13s ease-in-out infinite alternate;
+}
+.photo img, .light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  pointer-events: none;
+}
+.lens {
+  mask-image: radial-gradient(circle at var(--x) var(--y), black 12%, transparent 32%);
+  transform-origin: var(--x) var(--y);
+  transform: scale(1.09);
+  filter: saturate(1.45) brightness(1.12);
+}
+.light {
+  background: repeating-radial-gradient(circle at var(--x) var(--y), transparent 0 10%, #b6faff55 10.4%, transparent 11% 17%);
+  mask-image: radial-gradient(circle at var(--x) var(--y), transparent 8%, black 22%, transparent 54%);
+  mix-blend-mode: screen;
+  animation: breathe 4s ease-in-out infinite alternate;
+  transform-origin: var(--x) var(--y);
+}
+.orbit, .arc {
+  position: absolute;
+  width: 111%;
+  height: 36%;
+  border: 1px solid;
+  border-color: var(--fire) var(--ice) var(--ice) var(--fire);
+  border-radius: 50%;
+  transform: rotate(-27deg);
+  animation: orbit 9s ease-in-out alternate infinite;
+  opacity: .75;
+}
+.arc {
+  clip-path: inset(50% -5% -25%);
+  filter: drop-shadow(0 0 5px var(--ice));
+}
+.arc::after {
+  content: "";
+  position: absolute;
+  bottom: 5%;
+  right: 24%;
+  height: 24px;
+  width: 24px;
+  background: white;
+  clip-path: polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);
+}
+.dust { position: absolute; inset: 0; pointer-events: none; }
+.dust i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px 2px var(--ice);
+  animation: drift 5s infinite alternate ease-in-out;
+}
+.dust i:nth-child(3n) { width: 5px; height: 5px; background: var(--ice); }
+.hero[data-effect="ascii"] .lens {
+  mask-image: repeating-linear-gradient(112deg, black 0 6%, transparent 6% 13%);
+  transform: translateX(4%);
+  mix-blend-mode: lighten;
+  filter: hue-rotate(145deg) saturate(2);
+}
+.hero[data-effect="ascii"] .light {
+  background: linear-gradient(112deg, transparent 24%, #ff47ad88, #8099ff44, #54ffff88, transparent 67%);
+  mask-image: none;
+  animation: sweep 6s ease-in-out infinite alternate;
+}
+.hero[data-effect="terminal"] .photo {
+  animation: none;
+  border-radius: 62% 38% 50% 50% / 50% 30% 50% 50%;
+  box-shadow: 5px -3px 1px -2px var(--ice), 8px -6px 24px var(--fire);
+}
+.hero[data-effect="terminal"] .lens { filter: sepia(1) contrast(1.2); transform: none; }
+.hero[data-effect="terminal"] .light {
+  background: radial-gradient(circle at var(--x) var(--y), #ffac50aa, transparent 48%);
+  mask-image: none;
+}
+.hero[data-effect="particle"] .light {
+  background: radial-gradient(circle, var(--ice) 1px, transparent 2px) 0 0 / 8px 8px;
+  mask-image: linear-gradient(30deg, black, transparent 50%);
+}
+.hero[data-effect="particle"] .lens { filter: hue-rotate(-35deg) brightness(1.2); transform: none; }
+.hero[data-effect="original"] .stage { background: none; }
+.hero[data-effect="original"] .orbit { display: none; }
+.hero[data-effect="original"] .photo { animation: none; border-radius: 0; box-shadow: none; }
+.hero[data-effect="original"] img { object-fit: contain; object-position: center; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 1rem auto 0;
+  gap: 2px;
+}
+.controls button {
+  padding: 0 clamp(5px, 1.6vw, 11px);
+  min-height: 40px;
+  font-size: clamp(11px, 3vw, 13px);
+  color: #c1bfce;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.controls button:hover { color: white; background: #ffffff10; }
+.controls button[aria-pressed="true"] { color: var(--ice); background: #ffffff12; }
+.controls button:focus-visible { outline: 2px solid var(--ice); }
+@keyframes shape { to { border-radius: 68% 32% 38% 62% / 44% 32% 46% 56%; } }
+@keyframes orbit { to { transform: rotate(-16deg) scale(.97); } }
+@keyframes drift { from { opacity: .2; transform: translateY(9px) scale(.5); } to { transform: translateY(-18px); } }
+@keyframes breathe { to { transform: scale(1.35); opacity: .45; } }
+@keyframes sweep { from { transform: translateX(-42%); } to { transform: translateX(45%); } }
+.stage[data-paused] * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .stage * { animation: none !important; }
+}

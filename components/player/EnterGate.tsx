@@ -27,11 +27,14 @@ export function EnterGate({
 
   useEffect(() => {
     if (!enabled) return;
-    try {
-      if (!sessionStorage.getItem("entered")) setShow(true);
-    } catch {
-      setShow(true);
-    }
+    const frame = requestAnimationFrame(() => {
+      try {
+        if (!sessionStorage.getItem("entered")) setShow(true);
+      } catch {
+        setShow(true);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, [enabled]);
 
   const ambient =

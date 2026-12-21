@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { HeroTextRing } from "@/components/flourish/HeroTextRing";
 import { MagneticButton } from "@/components/flourish/MagneticButton";
 import { ScrambleText } from "@/components/flourish/ScrambleText";
 import { HeroSwitcher } from "@/components/hero/HeroSwitcher";
@@ -8,36 +7,27 @@ import { Container } from "@/components/ui/Container";
 import type { SiteSettings } from "@/lib/db/schema";
 import { SITE } from "@/lib/site";
 
-/**
- * Home hero. Text + a randomized photo treatment (ASCII / terminal / liquid /
- * particle). Photo sits on top on mobile, to the right on desktop.
- */
 export function Hero({ settings }: { settings: SiteSettings }) {
   const hasPhoto = Boolean(settings.heroPhotoUrl);
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden py-24">
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden pt-20 pb-12 lg:py-24">
       <Aurora />
       <Container
-        className={`grid items-center gap-10 lg:gap-16 ${hasPhoto ? "lg:grid-cols-2" : ""}`}
+        className={`grid grid-cols-1 items-center gap-7 lg:gap-12 ${hasPhoto ? "lg:grid-cols-2" : ""}`}
       >
         {hasPhoto ? (
           <div
             data-reveal
-            className="order-1 mx-auto w-full max-w-[18rem] sm:max-w-sm lg:order-2 lg:mx-0 lg:max-w-md lg:justify-self-end"
+            className="order-1 mx-auto w-full max-w-[22rem] sm:max-w-sm lg:order-2 lg:mx-0 lg:max-w-md lg:justify-self-end"
           >
-            <div className="relative">
-              <HeroTextRing />
-              <div className="relative z-10">
-                <HeroSwitcher
-                  photoUrl={settings.heroPhotoUrl as string}
-                  mode={settings.heroMode}
-                  enabled={settings.heroVariantsEnabled}
-                  pinned={settings.heroPinnedVariant}
-                  name={SITE.name}
-                />
-              </div>
-            </div>
+            <HeroSwitcher
+              photoUrl={settings.heroPhotoUrl as string}
+              mode={settings.heroMode}
+              enabled={settings.heroVariantsEnabled}
+              pinned={settings.heroPinnedVariant}
+              name={SITE.name}
+            />
           </div>
         ) : null}
 
