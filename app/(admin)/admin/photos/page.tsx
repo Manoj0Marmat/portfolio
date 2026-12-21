@@ -9,7 +9,7 @@ export default async function AdminPhotos() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">Photos</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Photography</h1>
         <Link
           href="/admin/photos/new"
           className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90"

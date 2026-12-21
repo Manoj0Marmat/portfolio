@@ -157,6 +157,11 @@ export default async function CvPage() {
           </section>
         ) : null}
 
+        <section className="mt-8">
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-neutral-500">Education</h2>
+          <p>B.E. in Computer Science &amp; Engineering · Sant Gadge Baba Amravati University · 2022</p>
+        </section>
+
         {/* skills */}
         {about.skills.length > 0 ? (
           <section className="mt-8">
@@ -172,7 +177,7 @@ export default async function CvPage() {
         <footer className="no-print mt-12 border-t border-neutral-200 pt-4 text-xs text-neutral-400">
           Generated from {settings.siteTitle}&apos;s live portfolio ·{" "}
           <Link href="/" className="underline-offset-2 hover:underline">
-            {settings.siteTitle.toLowerCase().replace(" ", "")}.dev
+            Back to portfolio
           </Link>
         </footer>
       </article>

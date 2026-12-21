@@ -9,7 +9,7 @@ export default async function AdminPosts() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">Writing</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Blogs</h1>
         <Link
           href="/admin/posts/new"
           className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90"

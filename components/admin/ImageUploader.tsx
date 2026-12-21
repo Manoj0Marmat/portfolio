@@ -1,6 +1,9 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { upload } from "@vercel/blob/client";
+import { formats, maxMediaBytes, mediaPath } from "@/lib/media";
+
+import { useCallback, useRef, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 
 /** Crop an image (from an object URL) to a jpeg Blob via canvas. */
@@ -52,6 +55,7 @@ export function ImageUploader({
   kind?: "image" | "audio";
   aspect?: number;
 }) {
+  const urlInput = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState(defaultValue ?? "");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -64,24 +68,25 @@ export function ImageUploader({
 
   const onCropComplete = useCallback((_: Area, px: Area) => setArea(px), []);
 
-  async function doUpload(body: Blob | File, filename: string) {
+  async function doUpload(body: Blob) {
+    urlInput.current?.setCustomValidity("Wait for the upload to finish.");
     setBusy(true);
     setErr("");
     try {
-      const fd = new FormData();
-      fd.append("file", body, filename);
-      const res = await fetch("/api/upload-file", { method: "POST", body: fd });
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || res.statusText);
-      }
-      const { url: uploaded } = (await res.json()) as { url: string };
-      setUrl(uploaded);
+      if (body.size > maxMediaBytes) throw new Error("Choose a file under 50 MB.");
+      const blob = await upload(mediaPath(body.type), body, {
+        access: "private",
+        contentType: body.type,
+        handleUploadUrl: "/api/upload",
+        multipart: body.size > 5 * 1024 * 1024,
+      });
+      setUrl("/api/media/" + blob.pathname.split("/").pop());
     } catch (e) {
       setErr(
         `Upload failed: ${(e as Error).message || "unknown error"}. You can paste a URL instead.`,
       );
     } finally {
+      urlInput.current?.setCustomValidity("");
       setBusy(false);
     }
   }
@@ -89,13 +94,18 @@ export function ImageUploader({
   function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    e.target.value = "";
+    if (!Object.hasOwn(formats, file.type) || !file.type.startsWith(kind + "/")) {
+      setErr("Unsupported file format. Choose a supported " + kind + " file.");
+      return;
+    }
     if (kind === "image" && aspect) {
       // open the crop step
       setCropSrc(URL.createObjectURL(file));
       setCrop({ x: 0, y: 0 });
       setZoom(1);
     } else {
-      void doUpload(file, file.name);
+      void doUpload(file);
     }
   }
 
@@ -104,7 +114,7 @@ export function ImageUploader({
     const blob = await getCroppedBlob(cropSrc, area);
     URL.revokeObjectURL(cropSrc);
     setCropSrc(null);
-    await doUpload(blob, `crop-${Date.now()}.jpg`);
+    await doUpload(blob);
   }
 
   function cancelCrop() {
@@ -132,20 +142,21 @@ export function ImageUploader({
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
           type="file"
-          accept={accept}
+          accept={accept === "image/*" ? "image/jpeg,image/png,image/webp,image/avif,image/gif" : accept}
           onChange={onFile}
           disabled={busy}
           className="text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-white/10 file:px-3 file:py-1.5 file:text-sm file:text-foreground"
         />
         <input
-          type="url"
+          type="text" inputMode="url" ref={urlInput}
           value={url}
-          onChange={(e) => setUrl(e.target.value)}
+          onChange={(e) => { if (!busy) setUrl(e.target.value); }}
           placeholder="or paste a URL"
           className="flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm outline-none focus:border-accent"
         />
       </div>
 
+      <p className="text-xs text-muted">Up to 50 MB. Anyone with the uploaded file link can view it.</p>
       {busy ? <p className="text-xs text-accent">Uploading…</p> : null}
       {err ? <p className="text-xs text-red-400">{err}</p> : null}
       <input type="hidden" name={name} value={url} />

@@ -31,8 +31,8 @@ export function CommandPalette({ playlists }: { playlists: PlaylistWithTracks[] 
     const nav: Cmd[] = [
       { id: "home", label: "Go: Home", run: go("/") },
       { id: "work", label: "Go: Work", run: go("/work") },
-      { id: "blog", label: "Go: Writing", run: go("/blog") },
-      { id: "photos", label: "Go: Photos", run: go("/photos") },
+      { id: "blog", label: "Go: Blogs", run: go("/blog") },
+      { id: "photos", label: "Go: Photography", run: go("/photos") },
       { id: "about", label: "Go: About", run: go("/about") },
       { id: "contact", label: "Go: Contact", run: go("/contact") },
       { id: "cv", label: "Go: Résumé (/cv)", hint: "formal", run: go("/cv") },

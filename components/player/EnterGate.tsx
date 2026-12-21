@@ -26,7 +26,7 @@ export function EnterGate({
   const playQueue = usePlayer((s) => s.playQueue);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !playlists.some(p => p.tracks.length)) return;
     const frame = requestAnimationFrame(() => {
       try {
         if (!sessionStorage.getItem("entered")) setShow(true);
@@ -35,7 +35,7 @@ export function EnterGate({
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [enabled]);
+  }, [enabled, playlists]);
 
   const ambient =
     playlists.find((p) => p.id === ambientPlaylistId) ?? playlists[0];

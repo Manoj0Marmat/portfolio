@@ -19,7 +19,7 @@ export function EasterEggs() {
   useEffect(() => {
     // Console greeting for the curious.
     console.log(
-      "%c> whoami\n%cManoj Marmat — I make slow things fast. Poke around.",
+      "%c> whoami\n%cManoj Marmat — Software Engineer · .NET & SQL Server",
       "color:#6366f1;font-family:monospace;font-weight:bold",
       "color:#888;font-family:monospace",
     );

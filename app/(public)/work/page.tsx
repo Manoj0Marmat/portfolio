@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Container } from "@/components/ui/Container";
@@ -29,7 +30,7 @@ export default async function WorkPage() {
           </div>
         ) : (
           <p className="rounded-lg border border-dashed border-white/10 p-8 text-center text-muted">
-            No projects yet — add them from the admin.
+            See my <Link href="/cv" className="underline">résumé</Link> for recent engineering work.
           </p>
         )}
       </Container>

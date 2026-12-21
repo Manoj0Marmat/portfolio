@@ -6,7 +6,6 @@ import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import styles from "./Hero.module.css";
 
 import { effectKeys, isEffect, type PhotoEffect } from "@/lib/photoEffects";
-import { HeroTextRing } from "@/components/flourish/HeroTextRing";
 
 export function HeroSwitcher({
   photoUrl, name, mode, enabled, pinned,
@@ -67,8 +66,7 @@ export function HeroSwitcher({
           event.currentTarget.style.removeProperty("--y");
         }}
       >
-        {!original && <HeroTextRing />}
-        <div className={styles.orbit} aria-hidden />
+        {!original && <div className={styles.grid} aria-hidden />}
         <div className={styles.photo} style={{
           width: original ? "100%" : width + "%",
           height: original ? "100%" : height + "%",
@@ -84,18 +82,7 @@ export function HeroSwitcher({
             <div className={styles.light} aria-hidden />
           </>}
         </div>
-        {!original && <>
-          <div className={styles.arc} aria-hidden />
-          <div className={styles.dust} aria-hidden>
-            {Array.from({ length: current === "particle" ? 66 : 9 }, (_, i) => (
-              <i key={i} style={{
-                left: (50 + Math.cos(i * 2.4) * (34 + i % 16)) + "%",
-                top: (50 + Math.sin(i * 2.4) * (32 + i % 17)) + "%",
-                animationDelay: -i * 0.37 + "s",
-              }} />
-            ))}
-          </div>
-        </>}
+        {!original && <span className={styles.label} aria-hidden>NASHIK &nbsp; / &nbsp; IN</span>}
       </div>
     </div>
   );

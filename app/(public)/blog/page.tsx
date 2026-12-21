@@ -6,7 +6,7 @@ import { getPublishedPosts } from "@/lib/db/queries";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
-  title: "Writing",
+  title: "Blogs",
   description: "Notes, essays, and things I've learned.",
 };
 
@@ -16,9 +16,9 @@ export default async function BlogPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Writing"
-        title="Notes & essays"
-        description="Performance work, cloud learning, and the occasional rabbit hole."
+        eyebrow="Blogs"
+        title="Engineering notes"
+        description="Notes on .NET, SQL Server and what I learn from production issues."
       />
       <Container className="pb-8">
         {posts.length > 0 ? (
@@ -29,7 +29,7 @@ export default async function BlogPage() {
           </div>
         ) : (
           <p className="rounded-lg border border-dashed border-white/10 p-8 text-center text-muted">
-            No posts yet — write one from the admin.
+            I haven’t published a post yet.
           </p>
         )}
       </Container>

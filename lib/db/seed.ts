@@ -3,6 +3,7 @@
  * Loads env via `tsx --env-file=.env.local` (see package.json).
  * Idempotent: singletons upsert id=1; the sample project upserts by slug.
  */
+import { FALLBACK_ABOUT, FALLBACK_SETTINGS } from "../site";
 import { getDb } from "./index";
 import { about, contact, projects, siteSettings } from "./schema";
 
@@ -13,47 +14,12 @@ async function main() {
 
   await db
     .insert(siteSettings)
-    .values({
-      id: 1,
-      siteTitle: "Manoj Marmat",
-      tagline: "Software & database-performance engineer",
-      seoDescription:
-        "Portfolio, writing, photography, and a few good tracks — by Manoj Marmat.",
-      githubUsername: "Manoj0Marmat",
-      formalHeadline: "Software & Database Performance Engineer",
-      formalSummary:
-        "SQL Server performance engineer building deep expertise in query optimization and cloud. I make slow things fast and explain how.",
-      metrics: [
-        { label: "Compile time", value: "230ms → 13ms" },
-        { label: "Production servers tuned", value: "14" },
-        { label: "Largest table", value: "1B+ rows" },
-      ],
-    })
+    .values(FALLBACK_SETTINGS)
     .onConflictDoNothing({ target: siteSettings.id });
 
   await db
     .insert(about)
-    .values({
-      id: 1,
-      headline: "I make slow queries fast — and teach the how.",
-      bioMd:
-        "SQL Server performance engineer. Strong fundamentals, actively building deep performance + cloud expertise. I care about *how to find* answers, not just the answer.",
-      skills: [
-        { name: "SQL Server", category: "database", level: 5 },
-        { name: "Query optimization", category: "database", level: 5 },
-        { name: "C# / .NET", category: "backend", level: 4 },
-        { name: "Azure", category: "cloud", level: 3 },
-      ],
-      experience: [
-        {
-          company: "RIB Software",
-          role: "Performance Engineer",
-          start: "2022",
-          summary:
-            "Multi-tenant spec management app — 14 production servers, billion-row tables.",
-        },
-      ],
-    })
+    .values(FALLBACK_ABOUT)
     .onConflictDoNothing({ target: about.id });
 
   await db

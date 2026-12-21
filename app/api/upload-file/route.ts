@@ -1,3 +1,4 @@
+import { mediaPath } from "@/lib/media";
 import { put } from "@vercel/blob";
 import { requireOwner } from "@/lib/auth-helpers";
 
@@ -14,12 +15,13 @@ export async function POST(request: Request): Promise<Response> {
     if (!(file instanceof File)) {
       return Response.json({ error: "No file provided." }, { status: 400 });
     }
-    const name = file.name && file.name !== "blob" ? file.name : `upload-${Date.now()}`;
+    const name = mediaPath(file.type);
     const blob = await put(name, file, {
-      access: "public",
-      addRandomSuffix: true,
+      access: "private",
+      contentType: file.type,
+      addRandomSuffix: false,
     });
-    return Response.json({ url: blob.url });
+    return Response.json({ url: "/api/media/" + blob.pathname.split("/").pop() });
   } catch (err) {
     return Response.json({ error: (err as Error).message }, { status: 400 });
   }

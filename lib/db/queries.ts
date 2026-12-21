@@ -48,14 +48,31 @@ async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
 export function getSettings(): Promise<SiteSettings> {
   return safe(async () => {
     const [row] = await getDb().select().from(siteSettings).limit(1);
-    return row ?? FALLBACK_SETTINGS;
+    if (!row) return FALLBACK_SETTINGS;
+    // Upgrade the original starter copy without overwriting saved customizations.
+    if (row.tagline === "Software & database-performance engineer") row.tagline = FALLBACK_SETTINGS.tagline;
+    if (row.formalSummary?.startsWith("SQL Server performance engineer building deep expertise")) {
+      row.formalSummary = FALLBACK_SETTINGS.formalSummary;
+    }
+    if (row.formalHeadline === "Software & Database Performance Engineer") row.formalHeadline = FALLBACK_SETTINGS.formalHeadline;
+    if (row.metrics.length === 3 && row.metrics[0].value === "230ms → 13ms") row.metrics = FALLBACK_SETTINGS.metrics;
+    if (!row.socialLinks.length && row.githubUsername === FALLBACK_SETTINGS.githubUsername) row.socialLinks = FALLBACK_SETTINGS.socialLinks;
+    return row;
   }, FALLBACK_SETTINGS);
 }
 
 export function getAbout(): Promise<About> {
   return safe(async () => {
     const [row] = await getDb().select().from(about).limit(1);
-    return row ?? FALLBACK_ABOUT;
+    if (!row) return FALLBACK_ABOUT;
+    if (row.headline?.startsWith("I make slow queries fast")) row.headline = FALLBACK_ABOUT.headline;
+    if (row.bioMd?.startsWith("SQL Server performance engineer. Strong fundamentals")) row.bioMd = FALLBACK_ABOUT.bioMd;
+    const [first] = row.experience;
+    if (row.experience.length === 1 && first.company === "RIB Software" && first.start === "2022" && first.role === "Performance Engineer") {
+      row.experience = FALLBACK_ABOUT.experience;
+    }
+    if (row.skills.map(skill => skill.name).join(",") === "SQL Server,Query optimization,C# / .NET,Azure") row.skills = FALLBACK_ABOUT.skills;
+    return row;
   }, FALLBACK_ABOUT);
 }
 

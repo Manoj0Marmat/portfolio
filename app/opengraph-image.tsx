@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import { SITE } from "@/lib/site";
 
-export const alt = `${SITE.name} — ${SITE.role}`;
+
+export const alt = "Manoj Marmat — Software Engineer, .NET Core & SQL Server";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,21 +16,21 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #0a0a0a 0%, #1a1130 60%, #0a0a0a 100%)",
+          background: "linear-gradient(135deg, #0a0a0a 0%, #202326 60%, #0a0a0a 100%)",
           color: "#ededed",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 28, color: "#6366f1", letterSpacing: 8, textTransform: "uppercase" }}>
-          {SITE.name}
+        <div style={{ fontSize: 28, color: "#ff863d", letterSpacing: 8, textTransform: "uppercase" }}>
+          Software Engineer
         </div>
         <div style={{ fontSize: 76, fontWeight: 700, marginTop: 24, lineHeight: 1.05 }}>
-          I make slow things fast —
+          Manoj Marmat
         </div>
-        <div style={{ fontSize: 76, fontWeight: 700, color: "#6366f1", lineHeight: 1.05 }}>
-          and explain how.
+        <div style={{ fontSize: 76, fontWeight: 700, color: "#ff863d", lineHeight: 1.05 }}>
+          .NET & SQL Server
         </div>
-        <div style={{ fontSize: 30, color: "#8a8a8a", marginTop: 32 }}>{SITE.role}</div>
+        <div style={{ fontSize: 30, color: "#8a8a8a", marginTop: 32 }}>Nashik, India</div>
       </div>
     ),
     size,

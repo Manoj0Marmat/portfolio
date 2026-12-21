@@ -1,3 +1,4 @@
+import { formats, maxMediaBytes, validMedia } from "@/lib/media";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { requireOwner } from "@/lib/auth-helpers";
 
@@ -12,28 +13,14 @@ export async function POST(request: Request): Promise<Response> {
     const result = await handleUpload({
       body,
       request,
-      onBeforeGenerateToken: async () => {
+      onBeforeGenerateToken: async (pathname) => {
         await requireOwner(); // the security gate
+        if (!validMedia(pathname)) throw new Error("Invalid portfolio media path.");
         return {
-          allowedContentTypes: [
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-            "image/avif",
-            "image/gif",
-            "audio/mpeg",
-            "audio/mp3",
-            "audio/wav",
-            "audio/ogg",
-            "audio/x-m4a",
-            "audio/mp4",
-          ],
-          maximumSizeInBytes: 50 * 1024 * 1024, // 50MB — covers audio
-          addRandomSuffix: true,
+          allowedContentTypes: Object.keys(formats),
+          maximumSizeInBytes: maxMediaBytes,
+          addRandomSuffix: false,
         };
-      },
-      onUploadCompleted: async () => {
-        /* no-op: the URL is returned to the client and saved with the form */
       },
     });
     return Response.json(result);

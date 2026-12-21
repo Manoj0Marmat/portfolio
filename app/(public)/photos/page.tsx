@@ -6,7 +6,7 @@ import { getAlbumPhotos, getAlbums } from "@/lib/db/queries";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
-  title: "Photos",
+  title: "Photography",
   description: "Photography — through the lens.",
 };
 
@@ -18,8 +18,8 @@ export default async function PhotosPage() {
     <>
       <PageHeader
         eyebrow="Photography"
-        title="Through the lens"
-        description="A side of me that isn't code."
+        title="Photo journal"
+        description="A collection of photos I take outside work."
       />
       <Container className="pb-8">
         {albums.length > 0 ? (
@@ -55,7 +55,7 @@ export default async function PhotosPage() {
           </div>
         ) : (
           <p className="rounded-lg border border-dashed border-white/10 p-8 text-center text-muted">
-            No albums yet — create one from the admin.
+            My first collection is coming soon.
           </p>
         )}
       </Container>

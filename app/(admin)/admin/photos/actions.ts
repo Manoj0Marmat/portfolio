@@ -10,6 +10,7 @@ import { bool, num, reqStr, str } from "@/lib/form";
 
 function revalidate() {
   revalidatePath("/photos");
+  revalidatePath("/photos/[album]", "page");
   revalidatePath("/admin/photos");
 }
 

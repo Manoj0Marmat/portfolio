@@ -15,17 +15,17 @@ const geistMono = Geist_Mono({
 
 const SITE_NAME = "Manoj Marmat";
 const SITE_DESC =
-  "Software & database performance engineer. Portfolio, writing, photography, and the occasional good track.";
+  "Software engineer at RIB Software working on .NET Core and SQL Server performance. Projects, engineering notes and photography.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://manojmarmat.dev"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "https://manoj-marmat.vercel.app")),
   title: {
-    default: `${SITE_NAME} — Engineer`,
+    default: `${SITE_NAME} — Software Engineer`,
     template: `%s — ${SITE_NAME}`,
   },
   description: SITE_DESC,
   openGraph: {
-    title: `${SITE_NAME} — Engineer`,
+    title: `${SITE_NAME} — Software Engineer`,
     description: SITE_DESC,
     type: "website",
   },

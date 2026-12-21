@@ -61,7 +61,7 @@ export function Atmosphere() {
       const sy = canvas.height / document.documentElement.scrollHeight;
       document.querySelectorAll("h1,h2,h3,p,img,footer,article,pre").forEach(node => {
         const box = node.getBoundingClientRect();
-        ctx.fillStyle = node.matches("img,pre") ? "#9887ff" : node.matches("h1,h2,h3") ? "#eeeeff" : "#ffffff44";
+        ctx.fillStyle = node.matches("img,pre") ? "#ff8943" : node.matches("h1,h2,h3") ? "#eeeeff" : "#ffffff44";
         ctx.fillRect(box.x * sx, (box.y + scrollY) * sy, box.width * sx, Math.max(2, box.height * sy));
       });
     };
