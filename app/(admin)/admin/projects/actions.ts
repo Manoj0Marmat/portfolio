@@ -25,11 +25,9 @@ function parse(fd: FormData) {
   };
 }
 
-function revalidate(slug?: string) {
-  revalidatePath("/");
-  revalidatePath("/work");
-  if (slug) revalidatePath(`/work/${slug}`);
-  revalidatePath("/admin/projects");
+function revalidate() {
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
 }
 
 export async function createProject(fd: FormData) {
@@ -37,7 +35,7 @@ export async function createProject(fd: FormData) {
   const data = parse(fd);
   if (!data.slug || !data.title) throw new Error("Slug and title are required.");
   await getDb().insert(projects).values(data);
-  revalidate(data.slug);
+  revalidate();
   redirect("/admin/projects");
 }
 
@@ -49,7 +47,7 @@ export async function updateProject(id: string, fd: FormData) {
     .update(projects)
     .set({ ...data, updatedAt: new Date() })
     .where(eq(projects.id, id));
-  revalidate(data.slug);
+  revalidate();
   redirect("/admin/projects");
 }
 

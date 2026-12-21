@@ -3,6 +3,7 @@ import { DeleteButton, Field, inputCls, SubmitButton } from "@/components/admin/
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { getAlbumById, getPhotosByAlbum } from "@/lib/db/admin";
 import { addPhoto, deleteAlbum, deletePhoto, updateAlbum } from "../actions";
+import { BatchPhotos } from "../BatchPhotos";
 import { AlbumForm } from "../AlbumForm";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +35,7 @@ export default async function EditAlbumPage({
       <section className="border-t border-white/8 pt-10">
         <h2 className="mb-5 text-xl font-semibold tracking-tight">Add photo</h2>
         <form action={add} className="flex flex-col gap-4 rounded-xl border border-white/8 p-5">
-          <ImageUploader name="imageUrl" label="Photo" />
+          <ImageUploader key={photos.length} required name="imageUrl" label="Photo" />
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Title">
               <input name="title" className={inputCls} />
@@ -49,6 +50,8 @@ export default async function EditAlbumPage({
           <SubmitButton>Add photo</SubmitButton>
         </form>
       </section>
+
+      <BatchPhotos albumId={id} start={photos.length} />
 
       {photos.length > 0 ? (
         <section className="border-t border-white/8 pt-10">

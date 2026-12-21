@@ -36,6 +36,7 @@ export type HeroVariants = {
   particle: boolean;
 };
 export type Flourishes = {
+  ambientTrackId?: string | null;
   commandPalette: boolean;
   githubFeed: boolean;
   easterEggs: boolean;
@@ -67,7 +68,7 @@ export const siteSettings = pgTable(
     // ambient music on entry (creative mode only)
     enterGateEnabled: boolean("enter_gate_enabled").notNull().default(true),
     ambientPlaylistId: uuid("ambient_playlist_id"),
-    ambientVolume: integer("ambient_volume").notNull().default(25), // 0-100
+    ambientVolume: integer("ambient_volume").notNull().default(30), // 0-100
 
     // formal (/cv) config
     formalHeadline: text("formal_headline"),

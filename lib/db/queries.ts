@@ -1,3 +1,4 @@
+import { opening } from "@/lib/opening";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import {
   FALLBACK_ABOUT,
@@ -49,14 +50,11 @@ export function getSettings(): Promise<SiteSettings> {
   return safe(async () => {
     const [row] = await getDb().select().from(siteSettings).limit(1);
     if (!row) return FALLBACK_SETTINGS;
-    // Upgrade the original starter copy without overwriting saved customizations.
-    if (row.tagline === "Software & database-performance engineer") row.tagline = FALLBACK_SETTINGS.tagline;
-    if (row.formalSummary?.startsWith("SQL Server performance engineer building deep expertise")) {
-      row.formalSummary = FALLBACK_SETTINGS.formalSummary;
+    // Older records predate track selection. Preserve an explicit playlist.
+    if (row.flourishes.ambientTrackId === undefined && !row.ambientPlaylistId) {
+      row.flourishes = { ...row.flourishes, ambientTrackId: opening.id };
+      if (row.ambientVolume === 25) row.ambientVolume = 30;
     }
-    if (row.formalHeadline === "Software & Database Performance Engineer") row.formalHeadline = FALLBACK_SETTINGS.formalHeadline;
-    if (row.metrics.length === 3 && row.metrics[0].value === "230ms → 13ms") row.metrics = FALLBACK_SETTINGS.metrics;
-    if (!row.socialLinks.length && row.githubUsername === FALLBACK_SETTINGS.githubUsername) row.socialLinks = FALLBACK_SETTINGS.socialLinks;
     return row;
   }, FALLBACK_SETTINGS);
 }
@@ -65,13 +63,6 @@ export function getAbout(): Promise<About> {
   return safe(async () => {
     const [row] = await getDb().select().from(about).limit(1);
     if (!row) return FALLBACK_ABOUT;
-    if (row.headline?.startsWith("I make slow queries fast")) row.headline = FALLBACK_ABOUT.headline;
-    if (row.bioMd?.startsWith("SQL Server performance engineer. Strong fundamentals")) row.bioMd = FALLBACK_ABOUT.bioMd;
-    const [first] = row.experience;
-    if (row.experience.length === 1 && first.company === "RIB Software" && first.start === "2022" && first.role === "Performance Engineer") {
-      row.experience = FALLBACK_ABOUT.experience;
-    }
-    if (row.skills.map(skill => skill.name).join(",") === "SQL Server,Query optimization,C# / .NET,Azure") row.skills = FALLBACK_ABOUT.skills;
     return row;
   }, FALLBACK_ABOUT);
 }
@@ -112,7 +103,7 @@ export function getFeaturedProjects(): Promise<Project[]> {
 export function getProjectsByIds(ids: string[]): Promise<Project[]> {
   if (ids.length === 0) return Promise.resolve([]);
   return safe(
-    () => getDb().select().from(projects).where(inArray(projects.id, ids)),
+    () => getDb().select().from(projects).where(and(inArray(projects.id, ids), eq(projects.status, "published"))),
     [],
   );
 }
@@ -122,7 +113,7 @@ export function getProject(slug: string): Promise<Project | null> {
     const [row] = await getDb()
       .select()
       .from(projects)
-      .where(eq(projects.slug, slug))
+      .where(and(eq(projects.slug, slug), eq(projects.status, "published")))
       .limit(1);
     return row ?? null;
   }, null);
@@ -144,7 +135,7 @@ export function getPublishedPosts(): Promise<Post[]> {
 
 export function getPost(slug: string): Promise<Post | null> {
   return safe(async () => {
-    const [row] = await getDb().select().from(posts).where(eq(posts.slug, slug)).limit(1);
+    const [row] = await getDb().select().from(posts).where(and(eq(posts.slug, slug), eq(posts.status, "published"))).limit(1);
     return row ?? null;
   }, null);
 }
@@ -165,7 +156,7 @@ export function getAlbums(): Promise<Album[]> {
 
 export function getAlbum(slug: string): Promise<Album | null> {
   return safe(async () => {
-    const [row] = await getDb().select().from(albums).where(eq(albums.slug, slug)).limit(1);
+    const [row] = await getDb().select().from(albums).where(and(eq(albums.slug, slug), eq(albums.published, true))).limit(1);
     return row ?? null;
   }, null);
 }
@@ -222,20 +213,23 @@ export function getPlaylistTracks(playlistId: string): Promise<Track[]> {
 export async function getPlaylistsWithTracks(): Promise<
   { id: string; name: string; category: string; tracks: Track[] }[]
 > {
-  const pls = await getPlaylists();
+  const [pls, published] = await Promise.all([getPlaylists(), getTracks()]);
   const withTracks = await Promise.all(
     pls.map(async (p) => ({
       id: p.id,
       name: p.name,
       category: p.category,
-      tracks: await getPlaylistTracks(p.id),
+      tracks: (await getPlaylistTracks(p.id)).filter(t => t.published),
     })),
   );
+  if (published.length) {
+    withTracks.push({ id: "library", name: "All tracks", category: "Library", tracks: published });
+  }
   return withTracks.filter((p) => p.tracks.length > 0);
 }
 
-export function getTracks(): Promise<Track[]> {
-  return safe(
+export async function getTracks(): Promise<Track[]> {
+  const published = await safe(
     () =>
       getDb()
         .select()
@@ -244,6 +238,7 @@ export function getTracks(): Promise<Track[]> {
         .orderBy(asc(tracks.sortOrder)),
     [],
   );
+  return [opening, ...published];
 }
 
 /* ── mutations (public) ────────────────────────────────────── */

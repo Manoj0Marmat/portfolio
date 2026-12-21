@@ -14,6 +14,8 @@ import { bool, jsonOr, num, reqStr, str } from "@/lib/form";
 
 export async function saveSettings(fd: FormData) {
   await requireOwner();
+  const source = str(fd, "ambientPlaylistId");
+  const trackId = source?.startsWith("track:") ? source.slice(6) : null;
   const effect = str(fd, "photoEffect");
   const fixed = isEffect(effect) || effect === "original";
   const values = {
@@ -35,14 +37,15 @@ export async function saveSettings(fd: FormData) {
       particle: bool(fd, "v_particle"),
     },
     enterGateEnabled: bool(fd, "enterGateEnabled"),
-    ambientPlaylistId: str(fd, "ambientPlaylistId"),
-    ambientVolume: num(fd, "ambientVolume", 25),
+    ambientPlaylistId: trackId ? null : source,
+    ambientVolume: Math.min(100, Math.max(0, Math.round(num(fd, "ambientVolume", 30)))),
     formalHeadline: str(fd, "formalHeadline"),
     formalSummary: str(fd, "formalSummary"),
     resumePdfUrl: str(fd, "resumePdfUrl"),
     metrics: jsonOr<Metric[]>(fd, "metrics", []),
     showMusicInFormal: bool(fd, "showMusicInFormal"),
     flourishes: {
+      ambientTrackId: trackId,
       commandPalette: bool(fd, "f_palette"),
       githubFeed: bool(fd, "f_github"),
       easterEggs: bool(fd, "f_easter"),
@@ -72,6 +75,6 @@ export async function saveContact(fd: FormData) {
     .values(values)
     .onConflictDoUpdate({ target: contact.id, set: values });
 
-  revalidatePath("/contact");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/settings");
 }

@@ -21,8 +21,9 @@ export function TrackForm({
       </div>
       <ImageUploader
         name="audioUrl"
-        label="Audio file (upload an mp3, or paste a URL)"
-        accept="audio/*"
+        required
+        label="Audio file or direct audio URL"
+        accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav,.mp3,.m4a,.wav,.ogg"
         kind="audio"
         defaultValue={track?.audioUrl}
       />
@@ -65,6 +66,7 @@ export function TrackForm({
         </label>
       </div>
 
+      <p className="text-sm text-muted">After publishing, select this track in Settings → Background music to loop it across the site.</p>
       <SubmitButton>{track ? "Update" : "Create"} track</SubmitButton>
     </form>
   );

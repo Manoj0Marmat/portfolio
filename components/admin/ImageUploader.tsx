@@ -6,6 +6,28 @@ import { formats, maxMediaBytes, mediaPath, serverUploadBytes } from "@/lib/medi
 import { useCallback, useRef, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 
+export async function uploadMedia(body: Blob): Promise<string> {
+  if (body.size > maxMediaBytes) throw new Error("Choose a file under 50 MB.");
+  if (!body.size) throw new Error("The selected file is empty.");
+  if (body.size <= serverUploadBytes) {
+    const form = new FormData();
+    form.set("file", body, "upload." + formats[body.type]);
+    const response = await fetch("/api/upload-file", { method: "POST", body: form });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result?.url) {
+      throw new Error(result?.error || "Upload server returned HTTP " + response.status);
+    }
+    return result.url;
+  }
+  const blob = await upload(mediaPath(body.type), body, {
+    access: "private",
+    contentType: body.type,
+    handleUploadUrl: "/api/upload",
+    multipart: body.size > 5 * 1024 * 1024,
+  });
+  return "/api/media/" + blob.pathname.split("/").pop();
+}
+
 /** Crop an image (from an object URL) to a jpeg Blob via canvas. */
 async function getCroppedBlob(src: string, crop: Area): Promise<Blob> {
   const image = await new Promise<HTMLImageElement>((res, rej) => {
@@ -45,6 +67,7 @@ export function ImageUploader({
   label,
   defaultValue = "",
   accept = "image/*",
+  required = false,
   kind = "image",
   aspect,
 }: {
@@ -52,6 +75,7 @@ export function ImageUploader({
   label: string;
   defaultValue?: string | null;
   accept?: string;
+  required?: boolean;
   kind?: "image" | "audio";
   aspect?: number;
 }) {
@@ -73,26 +97,7 @@ export function ImageUploader({
     setBusy(true);
     setErr("");
     try {
-      if (body.size > maxMediaBytes) throw new Error("Choose a file under 50 MB.");
-      if (!body.size) throw new Error("The selected file is empty.");
-      if (body.size <= serverUploadBytes) {
-        const form = new FormData();
-        form.set("file", body, "upload." + formats[body.type]);
-        const response = await fetch("/api/upload-file", { method: "POST", body: form });
-        const result = await response.json().catch(() => null);
-        if (!response.ok || !result?.url) {
-          throw new Error(result?.error || "Upload server returned HTTP " + response.status);
-        }
-        setUrl(result.url);
-        return;
-      }
-      const blob = await upload(mediaPath(body.type), body, {
-        access: "private",
-        contentType: body.type,
-        handleUploadUrl: "/api/upload",
-        multipart: body.size > 5 * 1024 * 1024,
-      });
-      setUrl("/api/media/" + blob.pathname.split("/").pop());
+      setUrl(await uploadMedia(body));
     } catch (e) {
       setErr(
         `Upload failed: ${(e as Error).message || "unknown error"}. You can paste a URL instead.`,
@@ -140,7 +145,7 @@ export function ImageUploader({
 
       {url ? (
         kind === "audio" ? (
-          <audio src={url} controls className="w-full max-w-sm" />
+          <audio src={url} onError={() => setErr("Unable to play this audio. Use a direct audio file link.")} onLoadedMetadata={() => setErr("")} controls className="w-full max-w-sm" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -162,7 +167,7 @@ export function ImageUploader({
           className="text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-white/10 file:px-3 file:py-1.5 file:text-sm file:text-foreground"
         />
         <input
-          type="text" inputMode="url" ref={urlInput}
+          type="text" required={required} inputMode="url" ref={urlInput}
           value={url}
           onChange={(e) => { if (!busy) setUrl(e.target.value); }}
           placeholder="or paste a URL"

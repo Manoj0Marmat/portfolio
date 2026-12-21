@@ -1,3 +1,4 @@
+import { opening } from "./opening";
 import type { About, Contact, SiteSettings } from "./db/schema";
 
 /** Static brand constants + navigation. */
@@ -12,6 +13,7 @@ export const NAV_LINKS = [
   { href: "/work", label: "Work" },
   { href: "/blog", label: "Blogs" },
   { href: "/photos", label: "Photography" },
+  { href: "/music", label: "Music" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -37,9 +39,9 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   heroMode: "random",
   heroVariantsEnabled: { ascii: true, terminal: true, webgl: true, particle: true },
   heroPinnedVariant: null,
-  enterGateEnabled: false,
+  enterGateEnabled: true,
   ambientPlaylistId: null,
-  ambientVolume: 25,
+  ambientVolume: 30,
   formalHeadline: SITE.role,
   formalSummary:
     "I build .NET applications and work on SQL Server performance at RIB Software. My recent work includes query tuning, production monitoring and automated index maintenance across 14 servers.",
@@ -51,7 +53,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
     { label: "Largest tables tuned", value: "1.7B rows" },
   ],
   showMusicInFormal: false,
-  flourishes: { commandPalette: true, githubFeed: true, easterEggs: true },
+  flourishes: { ambientTrackId: opening.id, commandPalette: true, githubFeed: true, easterEggs: true },
   createdAt: new Date(0),
   updatedAt: new Date(0),
 };

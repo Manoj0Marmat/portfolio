@@ -31,10 +31,9 @@ function parse(fd: FormData) {
   };
 }
 
-function revalidate(slug?: string) {
-  revalidatePath("/blog");
-  if (slug) revalidatePath(`/blog/${slug}`);
-  revalidatePath("/admin/posts");
+function revalidate() {
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
 }
 
 export async function createPost(fd: FormData) {
@@ -43,7 +42,7 @@ export async function createPost(fd: FormData) {
   if (!d.slug || !d.title) throw new Error("Slug and title are required.");
   const publishedAt = d.status === "published" ? new Date() : null;
   await getDb().insert(posts).values({ ...d, publishedAt });
-  revalidate(d.slug);
+  revalidate();
   redirect("/admin/posts");
 }
 
@@ -58,7 +57,7 @@ export async function updatePost(id: string, fd: FormData) {
     .update(posts)
     .set({ ...d, publishedAt, updatedAt: new Date() })
     .where(eq(posts.id, id));
-  revalidate(d.slug);
+  revalidate();
   redirect("/admin/posts");
 }
 

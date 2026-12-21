@@ -23,7 +23,6 @@ export async function saveAbout(fd: FormData) {
     .values(values)
     .onConflictDoUpdate({ target: about.id, set: values });
 
-  revalidatePath("/about");
-  revalidatePath("/cv");
-  revalidatePath("/admin/about");
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
 }

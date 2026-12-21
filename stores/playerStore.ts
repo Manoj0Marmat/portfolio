@@ -11,6 +11,7 @@ type PlayerState = {
   tracks: Track[];
   index: number;
   isPlaying: boolean;
+  problem: "blocked" | "failed" | null;
   currentTime: number;
   duration: number;
   volume: number; // 0..1
@@ -27,6 +28,7 @@ type PlayerActions = {
     autoplay: boolean,
     volume?: number,
   ) => void;
+  dispose: () => void;
   toggle: () => void;
   next: () => void;
   prev: () => void;
@@ -58,24 +60,35 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
     const { tracks, index, volume } = get();
     const track = tracks[index];
     if (!track) return;
+    stopRaf();
     howl?.unload();
-    howl = new Howl({
+    set({ problem: null, isPlaying: false, currentTime: 0, duration: 0 });
+    const sound = new Howl({
       src: [track.audioUrl],
       html5: true, // stream large files; enables Range requests (R2)
       volume,
+      onplayerror: () => {
+        if (howl === sound) set({ isPlaying: false, problem: "blocked" });
+      },
+      onloaderror: () => {
+        if (howl === sound) set({ isPlaying: false, problem: "failed" });
+      },
       onplay: () => {
-        set({ isPlaying: true, duration: howl?.duration() ?? 0 });
+        if (howl !== sound) return;
+        set({ problem: null, isPlaying: true, duration: howl?.duration() ?? 0 });
         startRaf();
       },
       onpause: () => {
+        if (howl !== sound) return;
         set({ isPlaying: false });
         stopRaf();
       },
-      onstop: () => set({ isPlaying: false }),
-      onend: () => get().next(),
-      onload: () => set({ duration: howl?.duration() ?? 0 }),
+      onstop: () => { if (howl === sound) set({ isPlaying: false }); },
+      onend: () => { if (howl === sound) get().next(); },
+      onload: () => { if (howl === sound) set({ duration: sound.duration() }); },
     });
-    if (autoplay) howl.play();
+    howl = sound;
+    if (autoplay) sound.play();
   }
 
   return {
@@ -84,7 +97,8 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
     isPlaying: false,
     currentTime: 0,
     duration: 0,
-    volume: 0.6,
+    volume: 0.3,
+    problem: null,
     favorites: [],
     playlistName: null,
 
@@ -100,13 +114,21 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
       playIndex(autoplay);
     },
 
+    dispose: () => {
+      stopRaf();
+      const old = howl;
+      howl = null;
+      old?.unload();
+      set({ tracks: [], index: 0, isPlaying: false, problem: null, currentTime: 0, duration: 0 });
+    },
+
     toggle: () => {
-      if (!howl) {
+      if (!howl || get().problem === "failed") {
         playIndex(true);
         return;
       }
       if (howl.playing()) howl.pause();
-      else howl.play();
+      else { set({ problem: null }); howl.play(); }
     },
 
     next: () => {
@@ -145,6 +167,7 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
         localStorage.setItem("player:favorites", JSON.stringify(nextFav));
       } catch {}
       // Cross-device sync (owner only; non-owners get 401 and we ignore it).
+      if (id === "opening-1") return;
       fetch("/api/favorites", {
         method: "POST",
         headers: { "content-type": "application/json" },

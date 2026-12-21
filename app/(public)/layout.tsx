@@ -22,6 +22,7 @@ export default async function PublicLayout({
   return (
     <PlayerProvider
       playlists={playlists}
+      ambientTrackId={settings.flourishes.ambientTrackId}
       ambientPlaylistId={settings.ambientPlaylistId}
       ambientVolume={settings.ambientVolume}
       enterGateEnabled={settings.enterGateEnabled}

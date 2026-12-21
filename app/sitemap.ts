@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAlbums(),
   ]);
 
-  const staticPaths = ["", "/work", "/blog", "/photos", "/about", "/contact", "/cv"];
+  const staticPaths = ["", "/work", "/blog", "/photos", "/music", "/about", "/contact", "/cv"];
   const entries: MetadataRoute.Sitemap = staticPaths.map((p) => ({
     url: `${base}${p}`,
     lastModified: new Date(),

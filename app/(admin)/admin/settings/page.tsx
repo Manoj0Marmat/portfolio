@@ -1,7 +1,8 @@
 import { Field, inputCls, SubmitButton } from "@/components/admin/form";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { getAllPlaylists } from "@/lib/db/admin";
-import { getContact, getSettings } from "@/lib/db/queries";
+import Link from "next/link";
+import { getContact, getSettings, getTracks } from "@/lib/db/queries";
 import { saveContact, saveSettings } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -9,10 +10,11 @@ export const dynamic = "force-dynamic";
 import { effectKeys, photoEffects } from "@/lib/photoEffects";
 
 export default async function AdminSettings() {
-  const [s, c, playlists] = await Promise.all([
+  const [s, c, playlists, tracks] = await Promise.all([
     getSettings(),
     getContact(),
     getAllPlaylists(),
+    getTracks(),
   ]);
 
   return (
@@ -68,23 +70,26 @@ export default async function AdminSettings() {
             </div>
           </fieldset>
 
-          <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-muted">Ambient music</h2>
+          <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-muted" id="music">Background music</h2>
           <div className="flex flex-wrap items-end gap-6">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" name="enterGateEnabled" defaultChecked={s.enterGateEnabled} />
-              Enter-gate on entry
+              Start music when the site opens
             </label>
-            <Field label="Ambient volume" hint="0–100">
-              <input type="number" name="ambientVolume" min={0} max={100} defaultValue={s.ambientVolume} className={inputCls} />
+            <Field label="Starting volume (%)" hint="0–100">
+              <input type="number" required name="ambientVolume" min={0} max={100} defaultValue={s.ambientVolume} className={inputCls} />
             </Field>
           </div>
-          <Field label="Ambient playlist" hint="plays low on entry">
+          <Field label="Background track or playlist" hint="A single track repeats. Browsers may require a tap.">
             <select
               name="ambientPlaylistId"
-              defaultValue={s.ambientPlaylistId ?? ""}
+              defaultValue={s.flourishes.ambientTrackId ? "track:" + s.flourishes.ambientTrackId : s.ambientPlaylistId ?? ""}
               className={inputCls}
             >
-              <option value="">— (first available)</option>
+              <option value="">First available playlist or all published tracks</option>
+              {tracks.map(track => (
+                <option key={track.id} value={"track:" + track.id}>Track · {track.title}</option>
+              ))}
               {playlists.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name} ({p.category})
@@ -92,6 +97,8 @@ export default async function AdminSettings() {
               ))}
             </select>
           </Field>
+
+          <Link href="/admin/music/tracks/new" className="text-sm underline">Upload an MP3 or add a direct audio URL</Link>
 
           <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-muted">Formal (/cv)</h2>
           <Field label="Formal headline">

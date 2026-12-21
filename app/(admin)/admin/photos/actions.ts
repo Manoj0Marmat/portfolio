@@ -1,5 +1,6 @@
 "use server";
 
+import { validMedia } from "@/lib/media";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -9,9 +10,8 @@ import { albums, photos } from "@/lib/db/schema";
 import { bool, num, reqStr, str } from "@/lib/form";
 
 function revalidate() {
-  revalidatePath("/photos");
-  revalidatePath("/photos/[album]", "page");
-  revalidatePath("/admin/photos");
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
 }
 
 export async function createAlbum(fd: FormData) {
@@ -73,6 +73,20 @@ export async function addPhoto(albumId: string, fd: FormData) {
   });
   revalidate();
   revalidatePath(`/admin/photos/${albumId}`);
+}
+
+export async function addBatch(albumId: string, urls: string[], start: number) {
+  await requireOwner();
+  if (!Number.isSafeInteger(start) || !Array.isArray(urls) || !urls.length || urls.length > 20 ||
+    !urls.every(url => typeof url === "string" && url.startsWith("/api/media/") &&
+      validMedia(url.replace("/api/media/", "portfolio-media/")) && /\.(jpg|png|webp|avif|gif)$/.test(url))) {
+    throw new Error("Invalid photo selection.");
+  }
+  await getDb().insert(photos).values(urls.map((imageUrl, i) => ({
+    albumId, imageUrl, sortOrder: start + i,
+  })));
+  revalidate();
+  revalidatePath("/admin/photos/" + albumId);
 }
 
 export async function deletePhoto(photoId: string, albumId: string) {

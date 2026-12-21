@@ -26,7 +26,7 @@ function parse(fd: FormData) {
 }
 
 function rev() {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/music");
 }
 

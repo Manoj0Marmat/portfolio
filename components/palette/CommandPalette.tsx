@@ -33,6 +33,7 @@ export function CommandPalette({ playlists }: { playlists: PlaylistWithTracks[] 
       { id: "work", label: "Go: Work", run: go("/work") },
       { id: "blog", label: "Go: Blogs", run: go("/blog") },
       { id: "photos", label: "Go: Photography", run: go("/photos") },
+      { id: "music", label: "Go: Music", run: go("/music") },
       { id: "about", label: "Go: About", run: go("/about") },
       { id: "contact", label: "Go: Contact", run: go("/contact") },
       { id: "cv", label: "Go: Résumé (/cv)", hint: "formal", run: go("/cv") },

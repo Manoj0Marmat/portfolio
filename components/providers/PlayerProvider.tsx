@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
-import { EnterGate } from "@/components/player/EnterGate";
+import { useEffect, useEffectEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { MiniPlayer } from "@/components/player/MiniPlayer";
 import type { Track } from "@/lib/db/schema";
 import { usePlayer } from "@/stores/playerStore";
@@ -15,49 +15,54 @@ export type PlaylistWithTracks = {
 
 export function PlayerProvider({
   playlists,
+  ambientTrackId,
   ambientPlaylistId,
   ambientVolume,
   enterGateEnabled,
   children,
 }: {
   playlists: PlaylistWithTracks[];
+  ambientTrackId?: string | null;
   ambientPlaylistId: string | null;
   ambientVolume: number;
   enterGateEnabled: boolean;
   children: ReactNode;
 }) {
-  const init = usePlayer((s) => s.init);
+  const router = useRouter();
+  const library = playlists.find(p => p.id === "library");
+  const track = library?.tracks.find(t => t.id === ambientTrackId);
+  const chosen = playlists.find(p => p.id === ambientPlaylistId);
+  const queue = track ? [track] : (chosen ?? playlists[0])?.tracks ?? [];
+  const name = track?.title ?? (chosen ?? playlists[0])?.name ?? "";
+  const autoplay = enterGateEnabled && (ambientTrackId ? !!track : !ambientPlaylistId || !!chosen);
 
-  // Restore volume + favorites from this device.
+  // Recheck content when returning from the admin tab. Keep an unchanged queue playing.
   useEffect(() => {
-    let volume: number | undefined;
-    let favorites: string[] | undefined;
-    try {
-      const v = localStorage.getItem("player:volume");
-      if (v) volume = Number(v);
-      const f = localStorage.getItem("player:favorites");
-      if (f) favorites = JSON.parse(f) as string[];
-    } catch {}
-    init({ volume, favorites });
-  }, [init]);
+    const refresh = () => { if (!document.hidden) router.refresh(); };
+    document.addEventListener("visibilitychange", refresh);
+    return () => document.removeEventListener("visibilitychange", refresh);
+  }, [router]);
 
-  const hasMusic = playlists.length > 0;
+  const signature = JSON.stringify([queue.map(t => [t.id, t.audioUrl, t.updatedAt]), name, autoplay, ambientVolume]);
+  const start = useEffectEvent(() => {
+    if (!queue.length) return;
+    const player = usePlayer.getState();
+    try {
+      const favorites = JSON.parse(localStorage.getItem("player:favorites") || "[]");
+      if (Array.isArray(favorites)) player.init({ favorites });
+    } catch {}
+    const volume = Math.max(0, Math.min(100, ambientVolume ?? 30)) / 100;
+    player.playQueue(queue, 0, name, autoplay && volume > 0, volume);
+  });
+  useEffect(() => {
+    start();
+    return usePlayer.getState().dispose;
+  }, [signature]);
 
   return (
     <>
       {children}
-      {hasMusic ? (
-        <>
-          <div aria-hidden className="h-20" />
-          <EnterGate
-            playlists={playlists}
-            ambientPlaylistId={ambientPlaylistId}
-            ambientVolume={ambientVolume}
-            enabled={enterGateEnabled}
-          />
-          <MiniPlayer playlists={playlists} />
-        </>
-      ) : null}
+      {queue.length > 0 && <MiniPlayer playlists={playlists} />}
     </>
   );
 }

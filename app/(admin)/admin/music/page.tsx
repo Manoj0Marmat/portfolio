@@ -8,6 +8,10 @@ export default async function AdminMusic() {
 
   return (
     <div className="space-y-12">
+      <div className="flex flex-wrap gap-5 text-sm text-accent">
+        <Link href="/admin/settings#music">Set background music and volume →</Link>
+        <Link href="/music">View music library ↗</Link>
+      </div>
       <section>
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold tracking-tight">Tracks</h1>
