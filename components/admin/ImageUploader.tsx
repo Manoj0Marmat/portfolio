@@ -1,7 +1,7 @@
 "use client";
 
 import { upload } from "@vercel/blob/client";
-import { formats, maxMediaBytes, mediaPath } from "@/lib/media";
+import { formats, maxMediaBytes, mediaPath, serverUploadBytes } from "@/lib/media";
 
 import { useCallback, useRef, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
@@ -74,6 +74,18 @@ export function ImageUploader({
     setErr("");
     try {
       if (body.size > maxMediaBytes) throw new Error("Choose a file under 50 MB.");
+      if (!body.size) throw new Error("The selected file is empty.");
+      if (body.size <= serverUploadBytes) {
+        const form = new FormData();
+        form.set("file", body, "upload." + formats[body.type]);
+        const response = await fetch("/api/upload-file", { method: "POST", body: form });
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result?.url) {
+          throw new Error(result?.error || "Upload server returned HTTP " + response.status);
+        }
+        setUrl(result.url);
+        return;
+      }
       const blob = await upload(mediaPath(body.type), body, {
         access: "private",
         contentType: body.type,
@@ -134,6 +146,8 @@ export function ImageUploader({
           <img
             src={url}
             alt="preview"
+            onError={() => setErr("Image preview failed. Check that the media URL opens before saving.")}
+            onLoad={() => setErr("")}
             className="h-32 w-full rounded-lg border border-white/10 object-cover sm:w-64"
           />
         )
