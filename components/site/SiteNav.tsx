@@ -16,8 +16,10 @@ export function SiteNav() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-background/70 backdrop-blur-md">
-      <nav className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
+    <>
+    <div aria-hidden className="h-20 shrink-0" />
+    <header className="fixed left-1/2 top-3 z-40 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 rounded-2xl border border-white/15 bg-neutral-950/85 shadow-xl backdrop-blur-xl">
+      <nav className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-5">
         <Link
           ref={logoRef}
           href="/"
@@ -30,13 +32,13 @@ export function SiteNav() {
         </Link>
 
         {/* desktop */}
-        <ul className="hidden items-center gap-6 sm:flex">
+        <ul className="hidden items-center gap-5 md:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
                 data-cursor
-                className={`relative text-sm transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:text-foreground hover:after:w-full ${
+                className={`relative font-mono text-xs uppercase transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:text-foreground hover:after:w-full ${
                   isActive(l.href) ? "text-foreground after:w-full" : "text-muted"
                 }`}
               >
@@ -62,7 +64,7 @@ export function SiteNav() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/5 sm:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/5 md:hidden"
         >
           <span className="relative block h-3 w-5">
             <span
@@ -86,7 +88,7 @@ export function SiteNav() {
 
       {/* mobile menu */}
       {open ? (
-        <ul className="flex flex-col gap-1 border-t border-white/5 px-5 py-3 sm:hidden">
+        <ul className="flex flex-col gap-1 border-t border-white/5 px-5 py-3 md:hidden">
           {[...NAV_LINKS, { href: "/cv", label: "CV" }].map((l) => (
             <li key={l.href}>
               <Link
@@ -105,5 +107,6 @@ export function SiteNav() {
         </ul>
       ) : null}
     </header>
+    </>
   );
 }

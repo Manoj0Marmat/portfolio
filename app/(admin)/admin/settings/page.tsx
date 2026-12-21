@@ -6,12 +6,7 @@ import { saveContact, saveSettings } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-const VARIANTS = [
-  ["v_ascii", "Prism"],
-  ["v_terminal", "Eclipse"],
-  ["v_webgl", "Ripple"],
-  ["v_particle", "Stardust"],
-] as const;
+import { effectKeys, photoEffects } from "@/lib/photoEffects";
 
 export default async function AdminSettings() {
   const [s, c, playlists] = await Promise.all([
@@ -53,39 +48,25 @@ export default async function AdminSettings() {
 
           <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-muted">Hero</h2>
           <ImageUploader name="heroPhotoUrl" label="Hero photo" defaultValue={s.heroPhotoUrl} />
-          <div className="grid grid-cols-2 gap-4">
-            <Field label="Hero mode">
-              <select name="heroMode" defaultValue={s.heroMode} className={inputCls}>
-                <option value="random">random</option>
-                <option value="pinned">pinned</option>
-              </select>
-            </Field>
-            <Field label="Pinned variant">
-              <select name="heroPinnedVariant" defaultValue={s.heroPinnedVariant ?? ""} className={inputCls}>
-                <option value="">—</option>
-                <option value="ascii">Prism</option>
-                <option value="terminal">Eclipse</option>
-                <option value="webgl">Ripple</option>
-                <option value="particle">Stardust</option>
-              </select>
-            </Field>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            {VARIANTS.map(([key, label]) => (
-              <label key={key} className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  name={key}
-                  defaultChecked={
-                    s.heroVariantsEnabled[
-                      key.replace("v_", "") as keyof typeof s.heroVariantsEnabled
-                    ]
-                  }
-                />
-                {label}
-              </label>
-            ))}
-          </div>
+          <Field label="Profile photo effect">
+            <select name="photoEffect" className={inputCls}
+              defaultValue={s.heroMode === "pinned" ? s.heroPinnedVariant || "original" : "random"}>
+              <option value="random">Random on each visit</option>
+              {effectKeys.map(key => <option key={key} value={key}>Always show {photoEffects[key]}</option>)}
+              <option value="original">Original photo without effects</option>
+            </select>
+          </Field>
+          <fieldset>
+            <legend className="mb-2 text-sm text-muted">Include in random rotation only (none shows the original)</legend>
+            <div className="flex flex-wrap gap-4">
+              {effectKeys.map(key => (
+                <label key={key} className="flex items-center gap-2 text-sm">
+                  <input type="checkbox" name={"v_" + key} defaultChecked={s.heroVariantsEnabled[key]} />
+                  {photoEffects[key]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
           <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-muted">Ambient music</h2>
           <div className="flex flex-wrap items-end gap-6">

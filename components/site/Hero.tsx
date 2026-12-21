@@ -11,10 +11,10 @@ export function Hero({ settings }: { settings: SiteSettings }) {
   const hasPhoto = Boolean(settings.heroPhotoUrl);
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden pt-20 pb-12 lg:py-24">
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden pt-12 pb-12 lg:py-20">
       <Aurora />
       <Container
-        className={`grid grid-cols-1 items-center gap-7 lg:gap-12 ${hasPhoto ? "lg:grid-cols-2" : ""}`}
+        className={`grid grid-cols-1 items-center gap-14 lg:gap-12 ${hasPhoto ? "lg:grid-cols-2" : ""}`}
       >
         {hasPhoto ? (
           <div

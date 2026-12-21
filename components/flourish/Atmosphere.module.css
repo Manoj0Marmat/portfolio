@@ -1,0 +1,68 @@
+.field, .field::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(#acb5ff30 .85px, transparent 1px) center / 22px 22px;
+}
+.field::before {
+  content: "";
+  background-image: radial-gradient(#8deaffab 1.4px, transparent 1.6px),
+    radial-gradient(closest-side, #6965ff25, transparent);
+  background-size: 22px 22px, 100% 100%;
+  mask-image: radial-gradient(240px at var(--px, 70%) var(--py, 35%), black, transparent);
+}
+.spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  width: 10px;
+  height: 2px;
+  margin: -1px -5px;
+  border-radius: 50%;
+  background: #ccffff;
+  box-shadow: 0 0 6px #827aff;
+}
+.map {
+  position: fixed;
+  right: 18px;
+  top: 14px;
+  z-index: 39;
+  width: 104px;
+  height: 66px;
+  overflow: hidden;
+  border: 1px solid #ffffff35;
+  border-radius: 6px;
+  background: #11111bee;
+  cursor: crosshair;
+}
+.map canvas { width: 100%; height: 100%; }
+.map span {
+  position: absolute;
+  inset-inline: 0;
+  border: 1px solid #a6eaffaa;
+  background: linear-gradient(transparent, #8481ff50);
+}
+.map:hover { border-color: #a6eaff; }
+.rings {
+  position: absolute;
+  width: 132%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  font-family: var(--font-geist-mono), monospace;
+  mask-image: linear-gradient(125deg, transparent 4%, black 40%, #0006 70%, black);
+}
+.rings svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: #dfdeff85;
+  animation: spin 90s linear infinite;
+}
+.rings svg:nth-child(2) { fill: var(--ice); opacity: .45; animation: spin 68s linear reverse infinite; }
+.rings svg:last-child { opacity: .5; animation-duration: 52s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 980px) { .map { display: none; } }
+@media (max-width: 640px) { .rings { width: 120%; } }
+@media (prefers-reduced-motion: reduce) { .rings svg { animation: none !important; } }
+@media print { .map, .field { display: none; } }

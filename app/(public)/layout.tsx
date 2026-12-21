@@ -1,3 +1,4 @@
+import { Atmosphere } from "@/components/flourish/Atmosphere";
 import { Cursor } from "@/components/flourish/Cursor";
 import { EasterEggs } from "@/components/flourish/EasterEggs";
 import { ScrollProgress } from "@/components/flourish/ScrollProgress";
@@ -27,6 +28,7 @@ export default async function PublicLayout({
     >
       <ScrollProgress />
       <Cursor />
+      <Atmosphere />
       <SiteNav />
       <LenisProvider>
         <div className="flex-1">{children}</div>

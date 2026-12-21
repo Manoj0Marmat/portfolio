@@ -5,15 +5,8 @@ import type { HeroVariants } from "@/lib/db/schema";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import styles from "./Hero.module.css";
 
-// Retain persisted variant keys for existing admin preferences.
-const effects = {
-  webgl: "Ripple",
-  ascii: "Prism",
-  terminal: "Eclipse",
-  particle: "Stardust",
-};
-type Variant = keyof typeof effects;
-const keys = Object.keys(effects) as Variant[];
+import { effectKeys, isEffect, type PhotoEffect } from "@/lib/photoEffects";
+import { HeroTextRing } from "@/components/flourish/HeroTextRing";
 
 export function HeroSwitcher({
   photoUrl, name, mode, enabled, pinned,
@@ -24,19 +17,18 @@ export function HeroSwitcher({
   enabled: HeroVariants;
   pinned: string | null;
 }) {
-  const options = keys.filter((key) => enabled[key]);
-  const initial = mode === "pinned" && options.includes(pinned as Variant)
-    ? pinned as Variant : options[0];
-  const [selection, select] = useState<Variant | "original">();
+  const [selection, select] = useState<PhotoEffect>();
   const [ratio, setRatio] = useState(0.8);
   const [failed, setFailed] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const current = selection ?? initial ?? "original";
+  const current = mode === "pinned"
+    ? (isEffect(pinned) ? pinned : "original")
+    : selection ?? "original";
 
   useEffect(() => {
     if (mode !== "random") return;
-    const choices = keys.filter((key) => enabled[key]);
+    const choices = effectKeys.filter((key) => enabled[key]);
     const id = requestAnimationFrame(() => {
       const pick = choices[Math.floor(Math.random() * choices.length)];
       select((previous) => previous ?? pick);
@@ -75,6 +67,7 @@ export function HeroSwitcher({
           event.currentTarget.style.removeProperty("--y");
         }}
       >
+        {!original && <HeroTextRing />}
         <div className={styles.orbit} aria-hidden />
         <div className={styles.photo} style={{
           width: original ? "100%" : width + "%",
@@ -104,16 +97,6 @@ export function HeroSwitcher({
           </div>
         </>}
       </div>
-      {options.length > 0 && (
-        <div className={styles.controls} role="group" aria-label="Photo effects">
-          {([...options, "original"] as const).map((key) => (
-            <button key={key} type="button" aria-pressed={current === key}
-              onClick={() => select(key)}>
-              {key === "original" ? "Original" : effects[key]}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

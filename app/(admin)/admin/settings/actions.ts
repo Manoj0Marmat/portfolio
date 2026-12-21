@@ -1,5 +1,6 @@
 "use server";
 
+import { isEffect } from "@/lib/photoEffects";
 import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/auth-helpers";
 import { getDb } from "@/lib/db";
@@ -13,6 +14,8 @@ import { bool, jsonOr, num, reqStr, str } from "@/lib/form";
 
 export async function saveSettings(fd: FormData) {
   await requireOwner();
+  const effect = str(fd, "photoEffect");
+  const fixed = isEffect(effect) || effect === "original";
   const values = {
     id: 1 as const,
     siteTitle: reqStr(fd, "siteTitle") || "Manoj Marmat",
@@ -23,8 +26,8 @@ export async function saveSettings(fd: FormData) {
     githubUsername: str(fd, "githubUsername"),
     socialLinks: jsonOr<SocialLink[]>(fd, "socialLinks", []),
     heroPhotoUrl: str(fd, "heroPhotoUrl"),
-    heroMode: reqStr(fd, "heroMode") || "random",
-    heroPinnedVariant: str(fd, "heroPinnedVariant"),
+    heroMode: fixed ? "pinned" : "random",
+    heroPinnedVariant: fixed ? effect : null,
     heroVariantsEnabled: {
       ascii: bool(fd, "v_ascii"),
       terminal: bool(fd, "v_terminal"),

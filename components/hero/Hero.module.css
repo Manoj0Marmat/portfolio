@@ -112,24 +112,6 @@
 .hero[data-effect="original"] .orbit { display: none; }
 .hero[data-effect="original"] .photo { animation: none; border-radius: 0; box-shadow: none; }
 .hero[data-effect="original"] img { object-fit: contain; object-position: center; }
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 1rem auto 0;
-  gap: 2px;
-}
-.controls button {
-  padding: 0 clamp(5px, 1.6vw, 11px);
-  min-height: 40px;
-  font-size: clamp(11px, 3vw, 13px);
-  color: #c1bfce;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.controls button:hover { color: white; background: #ffffff10; }
-.controls button[aria-pressed="true"] { color: var(--ice); background: #ffffff12; }
-.controls button:focus-visible { outline: 2px solid var(--ice); }
 @keyframes shape { to { border-radius: 68% 32% 38% 62% / 44% 32% 46% 56%; } }
 @keyframes orbit { to { transform: rotate(-16deg) scale(.97); } }
 @keyframes drift { from { opacity: .2; transform: translateY(9px) scale(.5); } to { transform: translateY(-18px); } }
@@ -138,4 +120,21 @@
 .stage[data-paused] * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .stage * { animation: none !important; }
+}
+
+.hero:not([data-effect="original"]) .photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(var(--ice) 1px, transparent 1.3px) 0 0 / 5px 5px;
+  mask-image: linear-gradient(115deg, transparent 28%, black 49%, transparent 65%);
+  mask-size: 300% 100%;
+  mask-position: 100% center;
+  mix-blend-mode: overlay;
+  transition: mask-position 1.2s ease;
+}
+.stage:hover .photo::after { mask-position: 0% center !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hero .stage .photo::after { display: none; }
 }
