@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 
 const LINKS = [
   { href: "/admin", label: "Dashboard" },
+  { href: "/admin/studio", label: "Interview studio" },
   { href: "/admin/inbox", label: "Inbox" },
   { href: "/admin/projects", label: "Projects" },
   { href: "/admin/posts", label: "Blogs" },
@@ -65,7 +66,7 @@ export function AdminShell({
       </aside>
 
       {/* mobile topbar */}
-      <div className="flex w-full flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-white/8 p-3 lg:hidden">
           <button
             type="button"

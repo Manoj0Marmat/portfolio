@@ -48,3 +48,19 @@ npm run dev                  # http://localhost:3000
 - `npm run lint` — ESLint
 
 Ships to Vercel phase by phase.
+
+## Private interview studio
+
+Open `/admin/studio` as the configured GitHub owner. Choose the private JSON pack
+once and wait for **Saved on server**. Never commit the pack, exports or backups.
+The app uses the existing Neon connection. First import creates the separate
+`owner_studio` table if absent. A database role without CREATE privileges needs
+the table provisioned first using the matching schema in `lib/db/schema.ts`.
+The private editor does not modify the public CV. PDF output supports Latin text.
+Use DOCX or TXT for other scripts.
+
+Use Export before restoring a backup. If two devices edit at once, the stale
+save is rejected. Download that copy, reload, then reconcile the changes.
+On a shared device sign out and remove downloaded files when finished.
+
+Run `node --test tests/studio.test.mjs` with Node 24 for model and export checks.

@@ -41,10 +41,11 @@ export default async function AdminDashboard() {
         ))}
       </div>
 
-      <div className="mt-10 rounded-xl border border-dashed border-white/10 p-6 text-sm text-muted">
-        More sections (projects, writing, photos, music, settings) unlock as they&apos;re
-        built. Content edits publish to the live site instantly.
-      </div>
+      <Link href="/admin/studio" className="mt-8 block rounded-2xl border border-orange-300/25 bg-orange-300/5 p-6 hover:border-orange-300">
+        <span className="text-xs font-semibold uppercase tracking-widest text-orange-300">Private · Owner only</span>
+        <h2 className="mt-2 text-xl font-semibold">Interview studio →</h2>
+        <p className="mt-2 text-sm text-muted">Resume a study session, practise interviews and tailor your résumé. Nothing here is published.</p>
+      </Link>
     </div>
   );
 }

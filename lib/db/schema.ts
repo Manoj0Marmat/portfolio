@@ -13,6 +13,13 @@ import {
 } from "drizzle-orm/pg-core";
 
 /* ── shared column helpers ─────────────────────────────────── */
+export const ownerStudio = pgTable("owner_studio", {
+  ownerId: text("owner_id").primaryKey(),
+  revision: integer("revision").default(1).notNull(),
+  library: jsonb("library").notNull(),
+  state: jsonb("state").notNull(),
+});
+
 const timestamps = {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
