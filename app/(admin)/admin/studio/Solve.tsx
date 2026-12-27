@@ -1,0 +1,225 @@
+"use client";
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import type { Props } from "./Studio";
+import { download } from "./Studio";
+import { contract, emptyDraft, kit, sameOutput } from "./practice-kit";
+import type { Draft } from "./model";
+
+const CodePad = dynamic(() => import("./CodePad"), {
+  ssr: false,
+  loading: () => <p>Loading editor…</p>,
+});
+type SolveProps = Props & { index: number };
+export function Solve({ s, update, lib, index }: SolveProps) {
+  const ex = lib.exercises[index],
+    sql = index >= 21;
+  const draft = s.drafts[index] ?? emptyDraft();
+  const [test, select] = useState(0);
+  const [reveal, show] = useState(false);
+  const [solutions, open] = useState(false);
+  const [epoch, reset] = useState(0);
+  const [input, output, why] = ex.cases[test];
+  const count = ex.cases.filter(([, out], i) =>
+    sameOutput(index, draft.answers[i], out),
+  ).length;
+  function patch(fields: Partial<Draft>) {
+    update({
+      ...s,
+      currentProblem: index,
+      drafts: {
+        ...s.drafts,
+        [index]: { ...draft, ...fields, modified: Date.now() },
+      },
+    });
+  }
+  function replace(code: string) {
+    if (
+      draft.code.trim() &&
+      !confirm(
+        "Replace this attempt? Your current code will become the previous draft.",
+      )
+    )
+      return;
+    patch({
+      ...emptyDraft(),
+      code,
+      attempts: draft.attempts,
+      previous: draft.code || draft.previous,
+    });
+    reset(epoch + 1);
+    select(0);
+    show(false);
+    open(false);
+  }
+  function file(tests: boolean) {
+    const text = tests ? kit(index, ex, draft.code) : draft.code;
+    download(
+      new Blob([text], { type: "text/plain" }),
+      "Exercise" +
+        (index + 1) +
+        (tests ? "Tests" : "") +
+        (sql ? ".sql" : ".cs"),
+    );
+  }
+  const signature = contract(index, ex);
+  const attempted = draft.code.trim().length > 0;
+  return (
+    <>
+      <div className="spread">
+        <small>
+          {sql ? "T-SQL" : "C#"} ·{" "}
+          {draft.solved
+            ? "Self-rated solved"
+            : attempted
+              ? "Draft in progress"
+              : "Ready to try"}{" "}
+          · {draft.attempts} attempts
+        </small>
+        <button onClick={() => replace("")}>Fresh attempt</button>
+      </div>
+      <div className="solveGrid">
+        <div className="brief">
+          <h3>Problem</h3>
+          <p>{ex.prompt}</p>
+          <p>{ex.legend}</p>
+          <pre>{signature}</pre>
+          <div className="spread">
+            <h3>Test cases</h3>
+            <span>{count}/6 predictions</span>
+          </div>
+          <div className="line">
+            {ex.cases.map(([, out], i) => (
+              <button
+                key={i}
+                aria-pressed={test === i}
+                onClick={() => {
+                  select(i);
+                  show(false);
+                }}
+              >
+                {i < 3 ? "Sample" : "Edge"} {(i % 3) + 1}
+                {sameOutput(index, draft.answers[i], out) ? " ✓" : ""}
+              </button>
+            ))}
+          </div>
+          <pre>Input {input}</pre>
+          <input
+            aria-label="Predict the output"
+            placeholder="Predict the output in JSON"
+            maxLength={512}
+            value={draft.answers[test]}
+            onChange={(e) =>
+              patch({
+                answers: draft.answers.map((a, i) =>
+                  i === test ? e.target.value : a,
+                ),
+              })
+            }
+          />
+          <button onClick={() => show(!reveal)}>
+            {reveal ? "Hide result" : "Check prediction"}
+          </button>
+          {reveal && (
+            <div className="target">
+              <b>
+                {sameOutput(index, draft.answers[test], output)
+                  ? "Correct prediction"
+                  : "Expected output"}
+              </b>
+              <pre>{output}</pre>
+              {why}
+            </div>
+          )}
+        </div>
+        <div className="workspace">
+          <CodePad
+            key={epoch}
+            value={draft.code}
+            isSql={sql}
+            onEdit={(code) => patch({ code, solved: false })}
+          />
+          <div className="line">
+            {!sql && !draft.code && (
+              <button onClick={() => replace(signature + "\n{\n    \n}")}>
+                Insert signature
+              </button>
+            )}
+            <button disabled={!attempted} onClick={() => file(false)}>
+              Download code
+            </button>
+            <button disabled={!attempted} onClick={() => file(true)}>
+              Code + 6 tests
+            </button>
+          </div>
+          <p className="help">
+            Predictions check your typed outputs only. Code runs locally,
+            outside this site.{" "}
+            {sql
+              ? "Use a fresh SQL Server test session and compare each result with the expected rows."
+              : "Write the Solve method above. Download Code + 6 tests, then in a clean folder with .NET 10 run "}
+            {!sql && <code>dotnet run --file Exercise{index + 1}Tests.cs</code>}
+          </p>
+          {draft.previous && (
+            <details>
+              <summary>Previous draft</summary>
+              <pre>{draft.previous}</pre>
+              <button onClick={() => replace(draft.previous ?? "")}>
+                Restore previous code
+              </button>
+            </details>
+          )}
+        </div>
+      </div>
+      <div className="spread finish">
+        <div>
+          <b>How did you do?</b>
+          <p className="help">
+            Self-assess after testing. A fresh attempt keeps one previous draft.
+          </p>
+        </div>
+        <div className="line">
+          <button
+            disabled={!attempted || draft.solved || draft.reviewed}
+            onClick={() =>
+              patch({ attempts: draft.attempts + 1, reviewed: true })
+            }
+          >
+            {draft.reviewed ? "Retry recorded" : "Needs practice"}
+          </button>
+          <button
+            className="primary"
+            disabled={!attempted || draft.solved}
+            onClick={() =>
+              patch({
+                attempts: draft.attempts + (draft.reviewed ? 0 : 1),
+                solved: true,
+                reviewed: false,
+              })
+            }
+          >
+            {draft.solved ? "Solved ✓" : "Mark solved"}
+          </button>
+        </div>
+      </div>
+      <button aria-expanded={solutions} onClick={() => open(!solutions)}>
+        {solutions ? "Hide solutions" : "Reveal walkthrough & solutions"}
+      </button>
+      {solutions && (
+        <div>
+          <p>{ex.example}</p>
+          {ex.solutions.map(([title, cost, why, code], j) => (
+            <details key={j}>
+              <summary>
+                {j + 1}. {title}
+              </summary>
+              <small>{cost}</small>
+              <p>{why}</p>
+              <pre>{code}</pre>
+            </details>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}

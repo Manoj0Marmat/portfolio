@@ -252,6 +252,95 @@
 .studio .paper .contact {
   font-size: 12px;
 }
+.studio .coding progress {
+  height: 6px;
+}
+.studio .solveGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  gap: 18px;
+  align-items: start;
+  margin: 16px 0;
+}
+.studio .workspace,
+.studio .brief {
+  min-width: 0;
+}
+.studio .brief pre {
+  font-size: 13px;
+  padding: 12px;
+}
+.studio .pad {
+  border: 1px solid #3a424d;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #1c2027;
+}
+.studio .pad .spread {
+  padding: 8px 12px;
+}
+.studio .pad .cm-editor {
+  font-size: 15px;
+}
+.studio .pad .cm-scroller {
+  font-family: var(--font-geist-mono), monospace;
+  height: clamp(300px, 43dvh, 520px);
+  overscroll-behavior: contain;
+}
+.studio .pad.tall .cm-scroller {
+  height: 72dvh;
+}
+.studio .pad .cm-content {
+  padding: 12px 0;
+  caret-color: #88e8cf;
+}
+.studio .pad .cm-line {
+  padding: 0 10px;
+  line-height: 1.6;
+}
+.studio .keys {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px;
+}
+.studio .keys button {
+  padding: 7px 11px;
+  min-width: 42px;
+  flex: none;
+}
+.studio .finish {
+  border-top: 1px solid #ffffff25;
+  margin: 12px 0;
+  padding-top: 18px;
+}
+.studio .help {
+  font-size: 13px;
+}
+.studio .workspace code {
+  color: var(--mint);
+}
+.studio .coding select {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 1150px) {
+  .studio .solveGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio .pad .cm-editor {
+    font-size: 16px;
+  }
+  .studio .pad .cm-scroller {
+    height: clamp(260px, 44dvh, 480px);
+  }
+  .studio .coding select {
+    flex-basis: 100%;
+  }
+  .studio .solveGrid button {
+    min-height: 44px;
+  }
+}
 @media (max-width: 850px) {
   .studio .two {
     grid-template-columns: 1fr;

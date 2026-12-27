@@ -64,3 +64,12 @@ save is rejected. Download that copy, reload, then reconcile the changes.
 On a shared device sign out and remove downloaded files when finished.
 
 Run `node --test tests/studio.test.mjs` with Node 24 for model and export checks.
+
+The Coding lab stores a current and previous draft per problem, attempt totals,
+self-assessments and case predictions alongside the study plan. Mock answers
+save per question. Existing owner data loads without a new import. Wait for
+"Saved on server" before leaving. Timers, cursor positions and disclosure panels
+are transient. Download a private JSON backup periodically and keep it safe.
+Prediction checks compare JSON values only. User code never runs on the server.
+For local testing, download Code + 6 tests and review it before running with
+.NET 10 or SQL Server in an isolated test environment.

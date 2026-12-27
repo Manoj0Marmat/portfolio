@@ -45,14 +45,26 @@ export async function PUT(req: Request) {
   )
     return error(403, "Invalid request origin.");
   const raw = await req.text();
-  if (Buffer.byteLength(raw) > 1500000)
+  if (Buffer.byteLength(raw) > 3500000)
     return error(
       413,
-      "Backup exceeds 1.5 MB. Reduce the number of drafts or shorten notes.",
+      "Save exceeds 3.5 MB. Download a backup and shorten notes.",
     );
   let input;
   try {
-    input = saveSchema.parse(JSON.parse(raw));
+    const body = JSON.parse(raw);
+    // An older, still-open tab does not understand code drafts. Never let it
+    // replace them with schema defaults after fetching a newer revision.
+    if (
+      body?.revision > 0 &&
+      (!body.state?.drafts || !body.state?.mockAnswers)
+    ) {
+      return error(
+        409,
+        "Studio updated. Export pending changes and reload this tab.",
+      );
+    }
+    input = saveSchema.parse(body);
   } catch {
     return error(400, "Invalid studio data.");
   }

@@ -41,7 +41,24 @@ export const progressSchema = z.object({
   passed: keys,
   jobs: z.string().max(80000),
 });
+const problemId = z.string().regex(/^([0-9]|1[0-9]|2[0-6])$/);
+const codingDraft = z.object({
+  code: text,
+  previous: text.optional(),
+  attempts: z.int().nonnegative(),
+  solved: z.boolean(),
+  modified: z.int().nonnegative(),
+  reviewed: z.boolean(),
+  answers: z.array(z.string().max(512)).length(6),
+});
+export type Draft = z.infer<typeof codingDraft>;
 export const stateSchema = progressSchema.extend({
+  drafts: z.record(problemId, codingDraft).default({}),
+  currentProblem: z.int().min(0).max(26).default(0),
+  mockAnswers: z
+    .record(z.string().regex(/^\d{1,3}$/), z.string().max(4000))
+    .default({}),
+  lastQuestion: z.int().min(1).max(140).default(1),
   resumes: z.array(resume).min(1).max(30),
   ratings: z.record(
     z.string().regex(/^\d{1,3}$/),

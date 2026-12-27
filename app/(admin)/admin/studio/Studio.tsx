@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   packSchema,
   progressSchema,
@@ -20,7 +20,7 @@ const endpoint = "/api/studio";
 const tabs = [
   "Study plan",
   "Mock interview",
-  "Workbook",
+  "Coding lab",
   "Applications",
   "Résumés",
 ];
@@ -52,6 +52,44 @@ export default function Studio() {
     busy: false,
     conflict: false,
   });
+  const flush = useCallback(async function savePending() {
+    const r = ref.current;
+    if (!r.pending || r.busy || r.conflict) return;
+    const current = r.pending;
+    r.busy = true;
+    setStatus("Saving…");
+    try {
+      if (!stateSchema.safeParse(current.state).success)
+        throw Error(
+          "A field is too long. Shorten the last edit before saving.",
+        );
+      const res = await fetch(endpoint, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "X-Studio": "1" },
+        body: JSON.stringify({
+          revision: r.version,
+          state: current.state,
+          ...(r.version ? {} : { library: current.library }),
+        }),
+      });
+      const data = await res.json();
+      if (res.status === 409) r.conflict = true;
+      if (!res.ok) throw Error(data.error);
+      r.version = data.revision;
+      setError("");
+      if (r.pending === current) {
+        r.pending = null;
+        setStatus("Saved on server");
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Save failed");
+      setStatus("Unsaved");
+      return;
+    } finally {
+      r.busy = false;
+    }
+    if (r.pending) void savePending();
+  }, []);
   useEffect(() => {
     const r = ref.current;
     const abort = new AbortController();
@@ -94,54 +132,25 @@ export default function Studio() {
         e.returnValue = true;
       }
     }
+    function visibility() {
+      if (document.hidden) void flush();
+      else void load();
+    }
     void load();
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("online", flush);
     window.addEventListener("focus", load);
     window.addEventListener("beforeunload", guard);
     return () => {
       abort.abort();
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("online", flush);
+      void flush();
       window.clearTimeout(r.timer);
       window.removeEventListener("focus", load);
       window.removeEventListener("beforeunload", guard);
     };
-  }, []);
-  async function flush() {
-    const r = ref.current;
-    if (!r.pending || r.busy || r.conflict) return;
-    const current = r.pending;
-    r.busy = true;
-    setStatus("Saving…");
-    try {
-      if (!stateSchema.safeParse(current.state).success)
-        throw Error(
-          "A field is too long. Shorten the last edit before saving.",
-        );
-      const res = await fetch(endpoint, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "X-Studio": "1" },
-        body: JSON.stringify({
-          revision: r.version,
-          state: current.state,
-          ...(r.version ? {} : { library: current.library }),
-        }),
-      });
-      const data = await res.json();
-      if (res.status === 409) r.conflict = true;
-      if (!res.ok) throw Error(data.error);
-      r.version = data.revision;
-      setError("");
-      if (r.pending === current) {
-        r.pending = null;
-        setStatus("Saved on server");
-      }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Save failed");
-      setStatus("Unsaved");
-      return;
-    } finally {
-      r.busy = false;
-    }
-    if (r.pending) void flush();
-  }
+  }, [flush]);
   function change(value: Pack, immediate = false) {
     const r = ref.current;
     r.pending = value;
@@ -153,7 +162,7 @@ export default function Studio() {
   }
   async function readFile(file: File) {
     try {
-      if (file.size > 1500000) throw Error();
+      if (file.size > 4100000) throw Error();
       const raw = JSON.parse(await file.text());
       if (!pack) {
         change(packSchema.parse(raw), true);
@@ -163,7 +172,7 @@ export default function Studio() {
           : { ...pack.state, ...progressSchema.parse(raw) };
         if (
           confirm(
-            "Replace saved progress with this backup? Full backups also replace résumé drafts and ratings.",
+            "Replace saved progress with this backup? Full backups also replace code, mock answers, résumé drafts and ratings.",
           )
         ) {
           change({ ...pack, state: replacement }, true);
@@ -173,7 +182,7 @@ export default function Studio() {
       setImportError("");
     } catch {
       setImportError(
-        "Choose the private study pack or a valid JSON backup under 1.5 MB.",
+        "Choose the private study pack or a valid JSON backup under 4.1 MB.",
       );
     }
   }
@@ -240,15 +249,18 @@ export default function Studio() {
               <button
                 key={t}
                 aria-pressed={tab === i}
-                onClick={() => setTab(i)}
+                onClick={() => {
+                  void flush();
+                  setTab(i);
+                }}
               >
                 {t}
               </button>
             ))}
           </nav>
           {tab === 0 && <Plan key={generation} {...props} />}
-          {tab === 1 && <Practice {...props} />}
-          {tab === 2 && <Library {...props} />}
+          {tab === 1 && <Practice key={generation} {...props} />}
+          {tab === 2 && <Library key={generation} {...props} />}
           {tab === 3 && (
             <section>
               <small>India · Japan · Other countries</small>
@@ -272,9 +284,12 @@ export default function Studio() {
           <details className="backups">
             <summary>Backups &amp; offline tracker import</summary>
             <p>
-              Backups include all personal data. Keep the file private. An older
-              tracker export restores only study progress, notes and
-              applications. Wait for “Saved on server” before switching devices.
+              Download a dated backup monthly and before restoring. It includes
+              your library, code, mock answers, ratings, progress, notes and
+              résumés. Keep it private. Timers and open panels reset when you
+              leave. An older tracker export restores only study progress, notes
+              and applications. Wait for “Saved on server” before switching
+              devices.
             </p>
             <div className="line">
               <button
@@ -283,7 +298,9 @@ export default function Studio() {
                     new Blob([JSON.stringify(pack)], {
                       type: "application/json",
                     }),
-                    "private-studio-backup.json",
+                    "private-studio-" +
+                      new Date().toISOString().slice(0, 10) +
+                      ".json",
                   )
                 }
               >

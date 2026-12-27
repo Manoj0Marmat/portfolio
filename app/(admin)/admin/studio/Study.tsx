@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { Solve } from "./Solve";
 import type { Props } from "./Studio";
-import { next, count, score, type Card, type Exercise } from "./model";
+import { next, count, score, type Card } from "./model";
 
 function Clock({ seconds }: { seconds: number }) {
   const [left, setLeft] = useState(seconds);
@@ -48,69 +49,6 @@ function Answer({ card }: { card: Card }) {
         <b>Follow-up</b> · {card[4]}
       </p>
     </details>
-  );
-}
-function Problem({ ex }: { ex: Exercise }) {
-  const [guess, setGuess] = useState("");
-  const [test, setTest] = useState(0);
-  const [show, setShow] = useState(false);
-  const [input, output, why] = ex.cases[test];
-  return (
-    <>
-      <p>{ex.prompt}</p>
-      <div className="lab">
-        <small>Predict the result</small>
-        <p>{ex.legend}</p>
-        <div className="line">
-          {ex.cases.map((_, i) => (
-            <button
-              key={i}
-              aria-pressed={test === i}
-              onClick={() => {
-                setTest(i);
-                setGuess("");
-                setShow(false);
-              }}
-            >
-              {i < 3 ? "Sample" : "Edge"} {(i % 3) + 1}
-            </button>
-          ))}
-        </div>
-        <pre>Input {input}</pre>
-        <input
-          aria-label="Predicted output"
-          placeholder="Your prediction"
-          value={guess}
-          onChange={(e) => setGuess(e.target.value)}
-        />
-        <button onClick={() => setShow(!show)}>
-          {show ? "Hide" : "Show"} expected output
-        </button>
-        {show && (
-          <>
-            <pre>Output {output}</pre>
-            <p>{why}</p>
-          </>
-        )}
-      </div>
-      <p>Compare your approach after trying it yourself.</p>
-      {ex.solutions.map(([title, cost, note, code], i) => (
-        <details key={title}>
-          <summary>
-            {i + 1}. {title}
-          </summary>
-          <small>{cost}</small>
-          <p>{note}</p>
-          <pre>
-            <code>{code}</code>
-          </pre>
-        </details>
-      ))}
-      <details>
-        <summary>Walkthrough</summary>
-        <p>{ex.example}</p>
-      </details>
-    </>
   );
 }
 export function Plan({ s, lib, update }: Props) {
@@ -254,7 +192,9 @@ export function Plan({ s, lib, update }: Props) {
         )}
         <h2>{headings[b]}</h2>
         {b === 0 && <Answer card={card} />}
-        {b === 1 && <Problem ex={exercise} />}
+        {b === 1 && (
+          <Solve key={key} index={page - 2} s={s} update={update} lib={lib} />
+        )}
         {b < 3 && (
           <>
             <div className="target">
@@ -318,35 +258,53 @@ export function Plan({ s, lib, update }: Props) {
     </>
   );
 }
-export function Library({ lib }: Props) {
-  const [index, setIndex] = useState(0);
-  const ex = lib.exercises[index];
+export function Library(props: Props) {
+  const { s, lib, update } = props;
+  const index = s.currentProblem;
+  const solved = Object.values(s.drafts).filter((v) => v.solved).length;
+  function choose(n: number) {
+    update({ ...s, currentProblem: n });
+  }
   return (
-    <section>
-      <small>27 exercises · 81 approaches · 162 test cases</small>
-      <select
-        aria-label="Exercise"
-        value={index}
-        onChange={(e) => setIndex(+e.target.value)}
-      >
-        {lib.exercises.map((v, i) => (
-          <option key={i} value={i}>
-            {i < 21 ? "C#" : "SQL"} · {v.title}
-          </option>
-        ))}
-      </select>
-      <h2>{ex.title}</h2>
-      <Problem key={index} ex={ex} />
-      <button onClick={() => setIndex((index + 1) % 27)}>Next problem →</button>
+    <section className="coding">
+      <div className="spread">
+        <small>Independent practice · {solved} of 27 solved</small>
+        <Clock key={index} seconds={1800} />
+      </div>
+      <progress max={27} value={solved} />
+      <div className="line">
+        <select
+          aria-label="Exercise"
+          value={index}
+          onChange={(e) => choose(+e.target.value)}
+        >
+          {lib.exercises.map((v, i) => (
+            <option key={i} value={i}>
+              {s.drafts[i]?.solved ? "✓ " : s.drafts[i]?.code ? "• " : ""}
+              {i + 1}. {i < 21 ? "C#" : "SQL"} · {v.title}
+            </option>
+          ))}
+        </select>
+        <button
+          onClick={() =>
+            choose((index + 1 + Math.floor(Math.random() * 26)) % 27)
+          }
+        >
+          Shuffle
+        </button>
+        <button onClick={() => choose((index + 1) % 27)}>Next →</button>
+      </div>
+      <h2>{lib.exercises[index].title}</h2>
+      <Solve key={index} {...props} index={index} />
     </section>
   );
 }
 export function Practice({ s, lib, update }: Props) {
   const [search, setSearch] = useState(""),
     [filter, setFilter] = useState("All"),
-    [i, pick] = useState(0);
+    [i, pick] = useState(s.lastQuestion - 1);
   const [now, setNow] = useState(() => Date.now());
-  const [response, setResponse] = useState("");
+
   const matches = lib.cards.filter(([n, , q]) => {
     const r = s.ratings[n];
     return (
@@ -362,7 +320,6 @@ export function Practice({ s, lib, update }: Props) {
   const due = Object.values(s.ratings).filter((r) => r.due <= now).length;
   function move(to: number) {
     pick(to);
-    setResponse("");
   }
   return (
     <section>
@@ -414,11 +371,18 @@ export function Practice({ s, lib, update }: Props) {
             Q{card[0]} · {card[2]}
           </h2>
           <textarea
-            placeholder="Speak first, or draft an answer here. This scratchpad clears on the next question."
+            placeholder="Speak first or write your answer. Saved privately for this question."
             rows={4}
             aria-label="Practice answer"
-            value={response}
-            onChange={(e) => setResponse(e.target.value)}
+            maxLength={4000}
+            value={s.mockAnswers[card[0]] ?? ""}
+            onChange={(e) =>
+              update({
+                ...s,
+                lastQuestion: card[0],
+                mockAnswers: { ...s.mockAnswers, [card[0]]: e.target.value },
+              })
+            }
           />
           <Answer card={card} />
           <p>
@@ -433,7 +397,10 @@ export function Practice({ s, lib, update }: Props) {
                 onClick={() => {
                   const time = Date.now();
                   setNow(time);
-                  update(score(s, card[0], g, time));
+                  update({
+                    ...score(s, card[0], g, time),
+                    lastQuestion: matches[(i + 1) % matches.length][0],
+                  });
                   move(
                     filter === "All" ||
                       (filter === "Weak" && g < 2) ||
