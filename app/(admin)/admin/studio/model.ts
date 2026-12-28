@@ -83,6 +83,23 @@ const codingDraft = z.object({
 export type Draft = z.infer<typeof codingDraft>;
 export const stateSchema = progressSchema.extend({
   drafts: z.record(problemId, codingDraft).default({}),
+  lastCs: z.int().min(0).max(20).optional(),
+  lastSql: z.int().min(21).max(26).optional(),
+  syntax: z
+    .object({
+      language: z.enum(["cs", "sql"]),
+      cs: z.string().max(80),
+      sql: z.string().max(80),
+      reviews: z.record(
+        z.string().regex(/^(cs|sql)-[a-z0-9-]{1,70}$/),
+        z.object({
+          stage: z.int().min(0).max(5),
+          due: z.int().nonnegative(),
+          star: z.boolean(),
+        }),
+      ),
+    })
+    .optional(),
   currentProblem: z.int().min(0).max(26).default(0),
   mockAnswers: z
     .record(z.string().regex(/^\d{1,3}$/), z.string().max(4000))

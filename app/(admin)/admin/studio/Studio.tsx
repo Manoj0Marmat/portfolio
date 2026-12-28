@@ -8,6 +8,7 @@ import {
   type State,
 } from "./model";
 import { Plan, Practice, Library } from "./Study";
+import { Syntax } from "./Syntax";
 import { Editor } from "./Editor";
 import "./studio.css";
 
@@ -20,7 +21,9 @@ const endpoint = "/api/studio";
 const tabs = [
   "Study plan",
   "Mock interview",
-  "Coding lab",
+  "C# practice",
+  "SQL practice",
+  "Syntax trainer",
   "Applications",
   "Résumés",
 ];
@@ -261,7 +264,9 @@ export default function Studio() {
           {tab === 0 && <Plan key={generation} {...props} />}
           {tab === 1 && <Practice key={generation} {...props} />}
           {tab === 2 && <Library key={generation} {...props} />}
-          {tab === 3 && (
+          {tab === 3 && <Library sql key={generation} {...props} />}
+          {tab === 4 && <Syntax key={generation} {...props} />}
+          {tab === 5 && (
             <section>
               <small>India · Japan · Other countries</small>
               <h2>Application log</h2>
@@ -280,7 +285,7 @@ export default function Studio() {
               />
             </section>
           )}
-          {tab === 4 && <Editor {...props} />}
+          {tab === 6 && <Editor {...props} />}
           <details className="backups">
             <summary>Backups &amp; offline tracker import</summary>
             <p>

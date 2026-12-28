@@ -258,26 +258,41 @@ export function Plan({ s, lib, update }: Props) {
     </>
   );
 }
-export function Library(props: Props) {
+export function Library(props: Props & { sql?: boolean }) {
   const { s, lib, update } = props;
-  const index = s.currentProblem;
-  const solved = Object.values(s.drafts).filter((v) => v.solved).length;
+  const start = props.sql ? 21 : 0,
+    size = props.sql ? 6 : 21;
+  const saved = props.sql ? s.lastSql : s.lastCs;
+  const index =
+    saved ??
+    (s.currentProblem >= start && s.currentProblem < start + size
+      ? s.currentProblem
+      : start);
+  const list = Array.from({ length: size }, (_, j) => start + j);
+  const solved = list.filter((i) => s.drafts[i]?.solved).length;
+  const nextOpen = list
+    .map((_, j) => start + ((index - start + j + 1) % size))
+    .find((i) => !s.drafts[i]?.solved);
   function choose(n: number) {
-    update({ ...s, currentProblem: n });
+    update({ ...s, currentProblem: n, [props.sql ? "lastSql" : "lastCs"]: n });
   }
   return (
     <section className="coding">
       <div className="spread">
-        <small>Independent practice · {solved} of 27 solved</small>
+        <small>
+          {props.sql ? "SQL queries" : "C# coding"} · {solved} of {size} solved
+        </small>
         <Clock key={index} seconds={1800} />
       </div>
-      {Object.values(s.drafts).some((d) => d.debug?.notes.length) && (
+      {list.some((i) => s.drafts[i]?.debug?.notes.length) && (
         <details>
           <summary>Mistake notebook · review in Debug</summary>
-          {lib.exercises.map((ex, i) =>
+          {list.map((i) =>
             s.drafts[i]?.debug?.notes.map((n, j) => (
               <p key={i + "-" + j}>
-                <button onClick={() => choose(i)}>{ex.title}</button>{" "}
+                <button onClick={() => choose(i)}>
+                  {lib.exercises[i].title}
+                </button>{" "}
                 {n.category} ·{" "}
                 {n.stage === 3
                   ? "Reviewed"
@@ -290,28 +305,43 @@ export function Library(props: Props) {
           )}
         </details>
       )}
-      <progress max={27} value={solved} />
+      {props.sql && (
+        <p className="help">
+          Run and Debug use SQLite. Download SQL Server tests for T-SQL. Syntax
+          trainer teaches SQL Server.
+        </p>
+      )}
+      <progress max={size} value={solved} />
       <div className="line">
         <select
           aria-label="Exercise"
           value={index}
           onChange={(e) => choose(+e.target.value)}
         >
-          {lib.exercises.map((v, i) => (
+          {list.map((i) => (
             <option key={i} value={i}>
               {s.drafts[i]?.solved ? "✓ " : s.drafts[i]?.code ? "• " : ""}
-              {i + 1}. {i < 21 ? "C#" : "SQL"} · {v.title}
+              {i - start + 1}. {lib.exercises[i].title}
             </option>
           ))}
         </select>
         <button
           onClick={() =>
-            choose((index + 1 + Math.floor(Math.random() * 26)) % 27)
+            choose(
+              start +
+                ((index - start + 1 + Math.floor(Math.random() * (size - 1))) %
+                  size),
+            )
           }
         >
           Shuffle
         </button>
-        <button onClick={() => choose((index + 1) % 27)}>Next →</button>
+        <button onClick={() => choose(start + ((index - start + 1) % size))}>
+          Next →
+        </button>
+        {nextOpen !== undefined && nextOpen !== index && (
+          <button onClick={() => choose(nextOpen)}>Next unsolved</button>
+        )}
       </div>
       <h2>{lib.exercises[index].title}</h2>
       <Solve key={index} {...props} index={index} />

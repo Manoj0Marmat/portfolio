@@ -557,3 +557,88 @@
     z-index: 2;
   }
 }
+
+.studio .syntax {
+  max-width: 780px;
+  margin: auto;
+}
+.studio .lessonFilters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  margin: 16px 0;
+}
+.studio .syntax article {
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid #3b5259;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #142527, #13161d 50%);
+}
+.studio .syntax article h2 {
+  margin-top: 22px;
+}
+.studio .syntax pre {
+  margin: 18px 0;
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio .syntax mark {
+  background: #1b403a;
+  color: #a6ffe4;
+  border-radius: 5px;
+  box-decoration-break: clone;
+  padding: 3px 1px;
+}
+.studio .lessonResult {
+  padding: 6px 14px;
+  border-left: 3px solid var(--mint);
+  background: #ffffff05;
+}
+.studio .lessonTip {
+  color: #c8d2dd;
+  margin: 16px 0;
+}
+.studio .syntax input {
+  min-width: 0;
+}
+.studio .syntax form input {
+  font-family: monospace;
+  margin-top: 6px;
+}
+.studio .syntax :is(button, select) {
+  min-height: 44px;
+}
+.studio .syntax article > .spread:last-of-type {
+  border-top: 1px solid #ffffff20;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.studio .syntax details {
+  margin-top: 18px;
+}
+@media (max-width: 640px) {
+  .studio .lessonFilters {
+    grid-template-columns: minmax(0, 1fr) minmax(82px, 30%);
+  }
+  .studio .lessonFilters input {
+    grid-column: 1/-1;
+  }
+  .studio .syntax .spread {
+    gap: 6px;
+  }
+  .studio .syntax button {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+.studio .pattern {
+  margin-top: 18px;
+}
+.studio .pattern code {
+  display: block;
+  margin-top: 4px;
+  color: #bee3ff;
+  overflow-wrap: anywhere;
+}
