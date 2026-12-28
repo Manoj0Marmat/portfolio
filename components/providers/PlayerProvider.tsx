@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useEffectEvent, type ReactNode } from "react";
+import { Weather } from "@/components/flourish/Weather";
+import { type Scene } from "@/lib/weather";
+import { soundscape } from "@/lib/soundscape";
+import { useEffect, useState, useEffectEvent, type ReactNode } from "react";
 import { opening } from "@/lib/opening";
 import { useRouter } from "next/navigation";
 import { MiniPlayer } from "@/components/player/MiniPlayer";
@@ -16,6 +19,7 @@ export type PlaylistWithTracks = {
 
 export function PlayerProvider({
   playlists,
+  weatherMusic,
   ambientTrackId,
   ambientPlaylistId,
   ambientVolume,
@@ -23,6 +27,7 @@ export function PlayerProvider({
   children,
 }: {
   playlists: PlaylistWithTracks[];
+  weatherMusic: boolean;
   ambientTrackId?: string | null;
   ambientPlaylistId: string | null;
   ambientVolume: number;
@@ -33,11 +38,29 @@ export function PlayerProvider({
   const library = playlists.find((p) => p.id === "library");
   const track = library?.tracks.find((t) => t.id === ambientTrackId);
   const chosen = playlists.find((p) => p.id === ambientPlaylistId);
-  const queue = track ? [track] : ((chosen ?? playlists[0])?.tracks ?? []);
-  const name = track?.title ?? (chosen ?? playlists[0])?.name ?? "";
+  const [scene, setScene] = useState<Scene | null>(null);
+  const [hour, setHour] = useState(12);
+  useEffect(() => {
+    const refresh = () => setHour(new Date().getHours());
+    const first=requestAnimationFrame(refresh);
+    const id = setInterval(refresh, 60000);
+    return () => {cancelAnimationFrame(first);clearInterval(id)};
+  }, []);
+  const ambient = soundscape(scene ?? "sun", hour);
+  const queue = weatherMusic
+    ? scene
+      ? [ambient]
+      : []
+    : track
+      ? [track]
+      : ((chosen ?? playlists[0])?.tracks ?? []);
+  const name = weatherMusic
+    ? "Weather radio"
+    : (track?.title ?? (chosen ?? playlists[0])?.name ?? "");
   const autoplay =
     enterGateEnabled &&
-    (ambientTrackId ? !!track : !ambientPlaylistId || !!chosen);
+    (weatherMusic ||
+      (ambientTrackId ? !!track : !ambientPlaylistId || !!chosen));
 
   // Recheck content when returning from the admin tab. Keep an unchanged queue playing.
   useEffect(() => {
@@ -103,6 +126,15 @@ export function PlayerProvider({
           ),
         });
     } catch {}
+    if (
+      weatherMusic &&
+      player.tracks.length &&
+      player.playlistName !== "Weather radio"
+    )
+      return;
+    const resume = player.tracks.length
+      ? player.isPlaying || player.problem === "blocked"
+      : autoplay;
     let volume = Math.max(0, Math.min(100, ambientVolume ?? 30)) / 100;
     try {
       const saved = localStorage.getItem("player:volume");
@@ -113,19 +145,36 @@ export function PlayerProvider({
       queue,
       0,
       name,
-      autoplay && ambientVolume > 0 && volume > 0,
+      resume && ambientVolume > 0 && volume > 0,
       volume,
     );
   });
   useEffect(() => {
     start();
-    return usePlayer.getState().dispose;
   }, [signature]);
+  useEffect(() => usePlayer.getState().dispose, []);
 
   return (
     <>
+      <Weather onScene={setScene} />
       {children}
-      {queue.length > 0 && <MiniPlayer playlists={playlists} />}
+      {queue.length > 0 && (
+        <MiniPlayer
+          playlists={
+            weatherMusic
+              ? [
+                  ...playlists,
+                  {
+                    id: "weather",
+                    name: "Weather radio",
+                    category: "Ambient",
+                    tracks: [ambient],
+                  },
+                ]
+              : playlists
+          }
+        />
+      )}
     </>
   );
 }

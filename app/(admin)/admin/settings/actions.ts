@@ -38,7 +38,10 @@ export async function saveSettings(fd: FormData) {
     },
     enterGateEnabled: bool(fd, "enterGateEnabled"),
     ambientPlaylistId: trackId ? null : source,
-    ambientVolume: Math.min(100, Math.max(0, Math.round(num(fd, "ambientVolume", 30)))),
+    ambientVolume: Math.min(
+      100,
+      Math.max(0, Math.round(num(fd, "ambientVolume", 30))),
+    ),
     formalHeadline: str(fd, "formalHeadline"),
     formalSummary: str(fd, "formalSummary"),
     resumePdfUrl: str(fd, "resumePdfUrl"),
@@ -46,6 +49,7 @@ export async function saveSettings(fd: FormData) {
     showMusicInFormal: bool(fd, "showMusicInFormal"),
     flourishes: {
       ambientTrackId: trackId,
+      weatherMusic: bool(fd, "weatherMusic"),
       commandPalette: bool(fd, "f_palette"),
       githubFeed: bool(fd, "f_github"),
       easterEggs: bool(fd, "f_easter"),

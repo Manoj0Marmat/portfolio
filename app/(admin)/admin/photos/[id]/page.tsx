@@ -5,7 +5,9 @@ import {
   inputCls,
   SubmitButton,
 } from "@/components/admin/form";
-import { ImageUploader } from "@/components/admin/ImageUploader";
+import { GallerySource } from "@/components/admin/GallerySource";
+import { GalleryTile } from "@/components/site/GalleryTile";
+import { mediaLabel } from "@/lib/gallery";
 import { getAlbumById, getPhotosByAlbum } from "@/lib/db/admin";
 import {
   addPhoto,
@@ -43,7 +45,7 @@ export default async function EditAlbumPage({
           Edit album
         </h1>
         <div className="mb-6 flex gap-5 text-accent">
-          <a href="#gallery">Manage {photos.length} photos ↓</a>
+          <a href="#gallery">Manage gallery ({photos.length}) ↓</a>
           {album.published && (
             <a href={"/photos/" + album.slug}>View album ↗</a>
           )}
@@ -55,17 +57,14 @@ export default async function EditAlbumPage({
       </section>
 
       <section className="border-t border-white/8 pt-10">
-        <h2 className="mb-5 text-xl font-semibold tracking-tight">Add photo</h2>
+        <h2 className="mb-5 text-xl font-semibold tracking-tight">
+          Add to gallery
+        </h2>
         <form
           action={add}
           className="flex flex-col gap-4 rounded-xl border border-white/8 p-5"
         >
-          <ImageUploader
-            key={photos.length}
-            required
-            name="imageUrl"
-            label="Photo"
-          />
+          <GallerySource key={photos.length} />
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Title">
               <input name="title" className={inputCls} />
@@ -85,7 +84,7 @@ export default async function EditAlbumPage({
           <label>
             <input type="checkbox" name="published" defaultChecked /> Published
           </label>
-          <SubmitButton>Add photo</SubmitButton>
+          <SubmitButton>Add to gallery</SubmitButton>
         </form>
       </section>
 
@@ -95,11 +94,11 @@ export default async function EditAlbumPage({
         {photos.length > 0 ? (
           <section className="border-t border-white/8 pt-10">
             <h2 className="mb-5 text-xl font-semibold tracking-tight">
-              Photos ({photos.length})
+              Gallery ({photos.length})
             </h2>
             {saved && photos.some((p) => p.id === saved) && (
               <p role="status" className="mb-4 text-green-300">
-                Photo updated.
+                Gallery updated.
               </p>
             )}
             <div className="space-y-4">
@@ -109,12 +108,14 @@ export default async function EditAlbumPage({
                   className="rounded-xl border border-white/10 p-4"
                 >
                   <div className="flex items-center gap-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.imageUrl}
-                      alt={p.title ?? ""}
-                      className="size-20 rounded-lg object-cover"
-                    />
+                    <div className="size-24 shrink-0 overflow-hidden rounded-lg">
+                      <GalleryTile
+                        cover
+                        url={p.imageUrl}
+                        poster={p.thumbUrl}
+                        title={p.title}
+                      />
+                    </div>
                     <div className="min-w-0">
                       <h3 className="truncate font-semibold">
                         {p.title || "Untitled"}
@@ -128,26 +129,21 @@ export default async function EditAlbumPage({
                   </div>
                   <details className="mt-3">
                     <summary className="cursor-pointer py-2 text-accent">
-                      Edit photo
+                      Edit {mediaLabel(p.imageUrl).toLowerCase()}
                     </summary>
                     <form
                       action={updatePhoto.bind(null, p.id, id)}
                       className="grid min-w-0 gap-4 py-4"
                     >
-                      <ImageUploader
-                        required
-                        name="imageUrl"
-                        label="Replace image"
-                        defaultValue={p.imageUrl}
-                      />
-                      <Field label="Photo title">
+                      <GallerySource url={p.imageUrl} poster={p.thumbUrl} />
+                      <Field label="Title">
                         <input
                           className={inputCls}
                           name="title"
                           defaultValue={p.title ?? ""}
                         />
                       </Field>
-                      <Field label="Photo caption">
+                      <Field label="Caption">
                         <textarea
                           className={inputCls}
                           name="caption"
@@ -178,11 +174,11 @@ export default async function EditAlbumPage({
                         />{" "}
                         Use as album cover when published
                       </label>
-                      <SubmitButton>Update photo</SubmitButton>
+                      <SubmitButton>Save changes</SubmitButton>
                     </form>
                     <details>
                       <summary className="cursor-pointer py-2 text-red-400">
-                        Remove photo…
+                        Remove item…
                       </summary>
                       <form
                         action={deletePhoto.bind(null, p.id, id)}
@@ -202,7 +198,7 @@ export default async function EditAlbumPage({
             </div>
           </section>
         ) : (
-          <p className="text-muted">Add a photo above to start the gallery.</p>
+          <p className="text-muted">Add an item above to start the gallery.</p>
         )}
       </div>
     </div>

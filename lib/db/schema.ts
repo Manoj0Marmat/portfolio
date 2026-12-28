@@ -21,8 +21,12 @@ export const ownerStudio = pgTable("owner_studio", {
 });
 
 const timestamps = {
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
 };
 
 /* ── shared JSON shapes ────────────────────────────────────── */
@@ -43,6 +47,7 @@ export type HeroVariants = {
   particle: boolean;
 };
 export type Flourishes = {
+  weatherMusic?: boolean;
   ambientTrackId?: string | null;
   commandPalette: boolean;
   githubFeed: boolean;
@@ -60,7 +65,10 @@ export const siteSettings = pgTable(
     accentColor: text("accent_color").notNull().default("#6366f1"),
     seoDescription: text("seo_description"),
     ogImageUrl: text("og_image_url"),
-    socialLinks: jsonb("social_links").$type<SocialLink[]>().notNull().default([]),
+    socialLinks: jsonb("social_links")
+      .$type<SocialLink[]>()
+      .notNull()
+      .default([]),
     githubUsername: text("github_username"),
 
     // hero variant engine
@@ -81,7 +89,10 @@ export const siteSettings = pgTable(
     formalHeadline: text("formal_headline"),
     formalSummary: text("formal_summary"),
     resumePdfUrl: text("resume_pdf_url"),
-    formalFeaturedIds: jsonb("formal_featured_ids").$type<string[]>().notNull().default([]),
+    formalFeaturedIds: jsonb("formal_featured_ids")
+      .$type<string[]>()
+      .notNull()
+      .default([]),
     metrics: jsonb("metrics").$type<Metric[]>().notNull().default([]),
     showMusicInFormal: boolean("show_music_in_formal").notNull().default(false),
 
@@ -136,7 +147,10 @@ export const projects = pgTable(
     bodyMd: text("body_md"),
     coverUrl: text("cover_url"), // null -> GenerativeCover fallback
     gallery: jsonb("gallery").$type<string[]>().notNull().default([]),
-    techStack: text("tech_stack").array().notNull().default(sql`'{}'::text[]`),
+    techStack: text("tech_stack")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     repoUrl: text("repo_url"),
     liveUrl: text("live_url"),
     featured: boolean("featured").notNull().default(false),
@@ -146,7 +160,9 @@ export const projects = pgTable(
   },
   (t) => [
     index("projects_status_sort_idx").on(t.status, t.sortOrder),
-    index("projects_featured_idx").on(t.featured).where(sql`${t.featured}`),
+    index("projects_featured_idx")
+      .on(t.featured)
+      .where(sql`${t.featured}`),
   ],
 );
 
@@ -161,7 +177,10 @@ export const posts = pgTable(
     excerpt: text("excerpt"),
     bodyMd: text("body_md"),
     coverUrl: text("cover_url"), // null -> GenerativeCover fallback
-    tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
+    tags: text("tags")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     status: text("status").notNull().default("draft"), // 'draft' | 'published'
     publishedAt: timestamp("published_at", { withTimezone: true }),
     readingTime: integer("reading_time"),
@@ -182,7 +201,9 @@ export const messages = pgTable(
     email: text("email"),
     body: text("body"),
     read: boolean("read").notNull().default(false),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [index("messages_read_created_idx").on(t.read, t.createdAt)],
 );
@@ -286,7 +307,9 @@ export const favorites = pgTable(
     trackId: uuid("track_id")
       .notNull()
       .references(() => tracks.id, { onDelete: "cascade" }),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.trackId] })],
 );

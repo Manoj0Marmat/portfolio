@@ -67,7 +67,11 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
     const sound = new Howl({
       src: [track.audioUrl],
       preload: autoplay ? true : "metadata",
-      html5: true, // stream large files; enables Range requests (R2)
+      loop: track.id.startsWith("weather-"),
+      rate: track.id.startsWith("weather-")
+        ? Number(track.id.split("-").at(-1)) / 100
+        : 1,
+      html5: !track.id.startsWith("weather-"), // stream large files; enables Range requests (R2)
       volume,
       onplayerror: () => {
         if (howl === sound) set({ isPlaying: false, problem: "blocked" });
@@ -93,7 +97,7 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
         if (howl === sound) set({ isPlaying: false });
       },
       onend: () => {
-        if (howl === sound) get().next();
+        if (howl === sound && !track.id.startsWith("weather-")) get().next();
       },
       onload: () => {
         if (howl === sound) set({ duration: sound.duration() });
@@ -194,7 +198,7 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
         localStorage.setItem("player:favorites", JSON.stringify(nextFav));
       } catch {}
       // Cross-device sync (owner only; non-owners get 401 and we ignore it).
-      if (id === opening.id) return;
+      if (id === opening.id || id.startsWith("weather-")) return;
       fetch("/api/favorites", {
         method: "POST",
         headers: { "content-type": "application/json" },

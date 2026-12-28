@@ -25,7 +25,11 @@ export default async function PublicLayout({
       ambientTrackId={settings.flourishes.ambientTrackId}
       ambientPlaylistId={settings.ambientPlaylistId}
       ambientVolume={settings.ambientVolume}
-      enterGateEnabled={settings.enterGateEnabled}
+      weatherMusic={settings.flourishes.weatherMusic ?? true}
+      enterGateEnabled={
+        settings.flourishes.weatherMusic === undefined ||
+        settings.enterGateEnabled
+      }
     >
       <ScrollProgress />
       <Cursor />

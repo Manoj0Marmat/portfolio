@@ -90,7 +90,7 @@ export function ImageUploader({
   defaultValue?: string | null;
   accept?: string;
   required?: boolean;
-  kind?: "image" | "audio";
+  kind?: "image" | "audio" | "video";
   aspect?: number;
 }) {
   const urlInput = useRef<HTMLInputElement>(null);
@@ -161,7 +161,21 @@ export function ImageUploader({
       <span className="text-sm text-muted">{label}</span>
 
       {url ? (
-        kind === "audio" ? (
+        kind === "video" ? (
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            src={url}
+            onError={() =>
+              setErr(
+                "Cannot preview this video. Check the direct MP4 or WebM link.",
+              )
+            }
+            onLoadedMetadata={() => setErr("")}
+            className="max-h-64 w-full"
+          />
+        ) : kind === "audio" ? (
           <audio
             preload="metadata"
             src={url}
@@ -205,6 +219,14 @@ export function ImageUploader({
           aria-label={label + " URL"}
           type="text"
           required={required}
+          pattern={
+            kind === "video"
+              ? "(?:https://.+|/api/media/.+)[.](?:[mM][pP]4|[wW][eE][bB][mM])(?:[?#].*)?"
+              : undefined
+          }
+          title={
+            kind === "video" ? "Enter a direct MP4 or WebM URL" : undefined
+          }
           inputMode="url"
           ref={urlInput}
           value={url}

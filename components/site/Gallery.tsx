@@ -1,41 +1,37 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
+import { GalleryTile } from "./GalleryTile";
+import { instagram, kindOf, mediaLabel } from "@/lib/gallery";
+import { usePlayer } from "@/stores/playerStore";
 
-import { useCallback, useEffect, useState } from "react";
-
-type GalleryPhoto = {
+type Item = {
   id: string;
   imageUrl: string;
+  thumbUrl: string | null;
   title: string | null;
   caption: string | null;
 };
-
-export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
-  const [idx, setIdx] = useState<number | null>(null);
-
-  const close = useCallback(() => setIdx(null), []);
-  const prev = useCallback(
-    () =>
-      setIdx((i) => (i === null ? i : (i + photos.length - 1) % photos.length)),
-    [photos.length],
-  );
-  const next = useCallback(
-    () => setIdx((i) => (i === null ? i : (i + 1) % photos.length)),
-    [photos.length],
-  );
-
-  useEffect(() => {
-    if (idx === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft") prev();
-      else if (e.key === "ArrowRight") next();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [idx, close, prev, next]);
-
+export function Gallery({ photos }: { photos: Item[] }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [idx, set] = useState<number | null>(null);
   const active = idx === null ? null : photos[idx];
-
+  const post = active && instagram(active.imageUrl);
+  function choose(i: number) {
+    const index = (i + photos.length) % photos.length;
+    const player = usePlayer.getState();
+    if (kindOf(photos[index].imageUrl) !== "photo" && player.isPlaying)
+      player.toggle();
+    set(index);
+    dialog.current?.showModal();
+  }
+  useEffect(() => {
+    if (!active) return;
+    const old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = old;
+    };
+  }, [active]);
   return (
     <>
       <div
@@ -49,16 +45,14 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           <button
             key={p.id}
             type="button"
-            onClick={() => setIdx(i)}
-            className="block w-full overflow-hidden rounded-lg border border-white/8"
+            data-music-control
+            aria-label={
+              "Open " + mediaLabel(p.imageUrl) + " · " + (p.title || i + 1)
+            }
+            onClick={() => choose(i)}
+            className="group block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 hover:border-orange-300/50"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={p.imageUrl}
-              alt={p.title ?? ""}
-              loading="lazy"
-              className="max-h-[72svh] w-full object-contain transition-transform duration-500 hover:scale-[1.03]"
-            />
+            <GalleryTile url={p.imageUrl} poster={p.thumbUrl} title={p.title} />
             {(p.title || p.caption) && (
               <span className="block bg-white/5 p-3 text-left">
                 <span className="block font-medium">{p.title}</span>
@@ -72,65 +66,101 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           </button>
         ))}
       </div>
-
-      {active ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          onClick={close}
-        >
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            className="absolute right-4 top-4 h-10 w-10 rounded-full text-2xl text-white/70 hover:text-white"
-          >
-            ×
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              prev();
-            }}
-            aria-label="Previous"
-            className="absolute left-4 h-12 w-12 rounded-full text-3xl text-white/70 hover:text-white"
-          >
-            ‹
-          </button>
-          <figure
-            className="max-h-full max-w-4xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={active.imageUrl}
-              alt={active.title ?? ""}
-              className="max-h-[82vh] w-auto rounded-lg object-contain"
-            />
-            {active.title || active.caption ? (
-              <figcaption className="mt-3 text-center text-sm text-white/70">
-                {active.title ? (
-                  <span className="font-medium">{active.title}</span>
-                ) : null}
-                {active.caption ? (
-                  <span className="block text-white/50">{active.caption}</span>
-                ) : null}
+      <dialog
+        ref={dialog}
+        data-music-control
+        data-lenis-prevent=""
+        aria-label="Gallery viewer"
+        className="fixed inset-0 m-auto h-dvh max-h-none w-screen max-w-none overflow-auto bg-black/95 text-white backdrop:bg-black/80"
+        onClose={() => set(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
+        onKeyDown={(e) => {
+          if (e.target instanceof HTMLVideoElement || idx === null) return;
+          if (e.key === "ArrowRight") choose(idx + 1);
+          if (e.key === "ArrowLeft") choose(idx - 1);
+        }}
+      >
+        {active && idx !== null && (
+          <>
+            <div className="sticky top-0 z-10 flex items-center justify-center gap-3 bg-black/90 py-1">
+              {photos.length > 1 && (
+                <>
+                  <button
+                    className="size-11 text-3xl"
+                    aria-label="Previous"
+                    onClick={() => choose(idx - 1)}
+                  >
+                    ‹
+                  </button>
+                  <span>
+                    {idx + 1} / {photos.length}
+                  </span>
+                  <button
+                    className="size-11 text-3xl"
+                    aria-label="Next"
+                    onClick={() => choose(idx + 1)}
+                  >
+                    ›
+                  </button>
+                </>
+              )}
+              <button
+                className="h-11 px-4"
+                onClick={() => dialog.current?.close()}
+              >
+                Close ×
+              </button>
+            </div>
+            <figure
+              key={active.id}
+              className="mx-auto mt-3 w-fit max-w-full px-2 pb-10 text-center"
+            >
+              {post ? (
+                <>
+                  <iframe
+                    title={active.title || post.label}
+                    src={post.embed}
+                    allow="fullscreen; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    referrerPolicy="no-referrer"
+                    className="h-[min(70dvh,820px)] w-[min(96vw,470px)] rounded-xl bg-white"
+                  />
+                  <a
+                    href={post.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    className="inline-block py-3 text-orange-300"
+                  >
+                    Open on Instagram ↗
+                  </a>
+                </>
+              ) : kindOf(active.imageUrl) === "video" ? (
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  src={active.imageUrl}
+                  poster={active.thumbUrl ?? undefined}
+                  className="max-h-[75dvh] w-[min(92vw,1000px)] rounded-xl"
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={active.imageUrl}
+                  alt={active.title ?? ""}
+                  className="mx-auto max-h-[76dvh] max-w-[94vw] rounded-xl object-contain"
+                />
+              )}
+              <figcaption className="mx-auto mt-2 max-w-lg text-sm">
+                {active.title}
+                <span className="mt-1 block text-muted">{active.caption}</span>
               </figcaption>
-            ) : null}
-          </figure>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              next();
-            }}
-            aria-label="Next"
-            className="absolute right-4 h-12 w-12 rounded-full text-3xl text-white/70 hover:text-white"
-          >
-            ›
-          </button>
-        </div>
-      ) : null}
+            </figure>
+          </>
+        )}
+      </dialog>
     </>
   );
 }

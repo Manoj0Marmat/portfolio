@@ -1,5 +1,6 @@
 "use server";
 
+import { galleryUrl } from "@/lib/gallery";
 import { validMedia } from "@/lib/media";
 import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -9,6 +10,15 @@ import { getDb } from "@/lib/db";
 import { albums, photos } from "@/lib/db/schema";
 import { bool, num, reqStr, str } from "@/lib/form";
 
+function source(fd: FormData) {
+  const kind = str(fd, "kind") ?? "photo";
+  const imageUrl = galleryUrl(reqStr(fd, "imageUrl"), kind);
+  const thumb = str(fd, "thumbUrl");
+  const thumbUrl = thumb ? galleryUrl(thumb, "photo") : null;
+  if (!imageUrl || (thumb && !thumbUrl))
+    throw Error("Choose a supported gallery source and preview.");
+  return { imageUrl, thumbUrl };
+}
 function revalidate() {
   revalidatePath("/", "layout");
   revalidatePath("/sitemap.xml");
@@ -62,13 +72,13 @@ export async function deleteAlbum(id: string) {
 
 export async function addPhoto(albumId: string, fd: FormData) {
   await requireOwner();
-  const imageUrl = reqStr(fd, "imageUrl");
-  if (!imageUrl) throw new Error("An image is required.");
+  const { imageUrl, thumbUrl } = source(fd);
   await getDb()
     .insert(photos)
     .values({
       albumId,
       imageUrl,
+      thumbUrl,
       published: bool(fd, "published"),
       title: str(fd, "title"),
       caption: str(fd, "caption"),
@@ -114,8 +124,7 @@ export async function updatePhoto(
   fd: FormData,
 ) {
   await requireOwner();
-  const imageUrl = reqStr(fd, "imageUrl");
-  if (!imageUrl) throw Error("Choose an image first.");
+  const { imageUrl, thumbUrl } = source(fd);
   const db = getDb(),
     published = bool(fd, "published");
   const cover = published && bool(fd, "cover");
@@ -130,7 +139,7 @@ export async function updatePhoto(
         sortOrder: num(fd, "sortOrder"),
         published,
         updatedAt: new Date(),
-        thumbUrl: sql`case when ${photos.imageUrl} = ${imageUrl} then ${photos.thumbUrl} else null end`,
+        thumbUrl,
       })
       .where(match),
     db

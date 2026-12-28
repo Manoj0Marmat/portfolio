@@ -46,12 +46,13 @@ export default async function AlbumPage({
             photos={photos.map((p) => ({
               id: p.id,
               imageUrl: p.imageUrl,
+              thumbUrl: p.thumbUrl,
               title: p.title,
               caption: p.caption,
             }))}
           />
         ) : (
-          <p className="text-muted">No photos in this album yet.</p>
+          <p className="text-muted">No items in this album yet.</p>
         )}
       </Container>
     </>

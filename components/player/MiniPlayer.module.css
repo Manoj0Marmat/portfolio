@@ -236,3 +236,55 @@
     display: none;
   }
 }
+.dock .bar {
+  width: fit-content;
+  padding: 2px 4px;
+  border-radius: 99px;
+  background: #141417eb;
+  box-shadow: 0 6px 24px #0003;
+}
+.bar .play {
+  background: transparent;
+  color: var(--hot);
+}
+.bar .play:hover {
+  background: #ffffff10;
+}
+.bar .play svg {
+  width: 16px;
+}
+.bar .compact {
+  gap: 9px;
+  padding: 0 8px;
+}
+.compact svg {
+  width: 14px;
+  color: #bdbdc0;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.wave i {
+  width: 2px;
+  background: #d5d5dc;
+  border-radius: 2px;
+}
+.bar .progress {
+  height: 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dock[data-playing="true"] .wave i {
+    animation: pulse 0.75s alternate infinite ease-in-out;
+    background: var(--hot);
+  }
+}
+@keyframes pulse {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1.15);
+  }
+}

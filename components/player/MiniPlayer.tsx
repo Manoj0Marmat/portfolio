@@ -85,8 +85,7 @@ function Timeline({ expanded }: { expanded: boolean }) {
   );
 }
 export function MiniPlayer({ playlists }: { playlists: PlaylistWithTracks[] }) {
-  const [open, expand] = useState(false),
-    [small, minimize] = useState(false);
+  const [open, expand] = useState(false);
   const previousVolume = useRef(0.35);
   const playing = usePlayer((p) => p.isPlaying),
     track = usePlayer((p) => p.tracks[p.index]),
@@ -117,15 +116,7 @@ export function MiniPlayer({ playlists }: { playlists: PlaylistWithTracks[] }) {
         if (e.key === "Escape") expand(false);
       }}
     >
-      {small ? (
-        <button
-          className={s.launch}
-          aria-label="Show music player"
-          onClick={() => minimize(false)}
-        >
-          <Artwork track={track} />
-        </button>
-      ) : open ? (
+      {open ? (
         <div className={s.panel} data-lenis-prevent="">
           <div className={s.row}>
             <span className={s.label}>
@@ -224,47 +215,22 @@ export function MiniPlayer({ playlists }: { playlists: PlaylistWithTracks[] }) {
         </div>
       ) : (
         <div className={s.bar}>
+          {button}
           <button
-            className={s.info}
-            aria-label="Expand music player"
-            aria-expanded={false}
+            className={s.compact}
+            title={track.title + " · Music controls"}
+            aria-label={"Music controls · " + track.title}
             onClick={() => expand(true)}
           >
-            <Artwork track={track} />
-            <span className={s.meta}>
-              <strong>{track.title}</strong>
-              <span>
-                {problem === "failed"
-                  ? "Audio unavailable"
-                  : track.artist || "Music"}
-              </span>
+            <span className={s.wave} aria-hidden>
+              {[7, 14, 10, 18, 8].map((n, i) => (
+                <i
+                  key={i}
+                  style={{ height: n, animationDelay: -i * 0.17 + "s" }}
+                />
+              ))}
             </span>
-          </button>
-          {button}
-          {library.length > 1 && (
-            <button
-              aria-label="Next song"
-              onClick={() =>
-                playQueue(
-                  library,
-                  (library.findIndex((t) => t.id === track.id) + 1) %
-                    library.length,
-                  "All tracks",
-                  true,
-                )
-              }
-            >
-              <Icon name="next" fill />
-            </button>
-          )}
-          <button aria-label="Music controls" onClick={() => expand(true)}>
             <Icon name="up" />
-          </button>
-          <button
-            aria-label="Minimize music player"
-            onClick={() => minimize(true)}
-          >
-            <Icon name="collapse" />
           </button>
           <Timeline expanded={false} />
         </div>
