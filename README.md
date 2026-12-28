@@ -73,3 +73,13 @@ are transient. Download a private JSON backup periodically and keep it safe.
 Prediction checks compare JSON values only. User code never runs on the server.
 For local testing, download Code + 6 tests and review it before running with
 .NET 10 or SQL Server in an isolated test environment.
+
+Run checks three samples in a disposable browser worker. Submit checks all six
+and stores the latest verdict with the current draft. Use trusted code only.
+The compiler is Roslyn on .NET 10 WebAssembly. SQL uses SQLite with ISO dates
+and optional # prefixes. SQL Server-specific syntax requires the offline kit.
+Rebuild runtime assets from the repository root with .NET SDK 10.0.301:
+    dotnet publish judge -c Release -o judge/browser
+    node judge/package.mjs
+    node judge/check.mjs
+The runtime folder includes Microsoft .NET and Roslyn (MIT) and sql.js (MIT).

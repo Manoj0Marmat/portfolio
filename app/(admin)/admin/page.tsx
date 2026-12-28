@@ -1,3 +1,4 @@
+import {publishProfile} from "./publish";
 import Link from "next/link";
 import {
   getAlbums,
@@ -41,6 +42,15 @@ export default async function AdminDashboard() {
         ))}
       </div>
 
+      <details className="mt-8 rounded-xl border border-white/15 p-5">
+        <summary className="cursor-pointer">Import public portfolio</summary>
+        <form action={publishProfile} className="mt-4 grid gap-4">
+          <p>Use only your own reviewed portfolio JSON. Updates About, CV, social links and contact copy, enables the form, disables autoplay and publishes one project, article and album. Use new slugs. Private backups are rejected.</p>
+          <input required type="file" aria-label="Public portfolio JSON" name="profile" accept=".json"/>
+          <label><input type="checkbox" name="publish" required/> Publish these updates on my public website</label>
+          <button className="rounded-lg border p-3">Publish portfolio and view CV</button>
+        </form>
+      </details>
       <Link href="/admin/studio" className="mt-8 block rounded-2xl border border-orange-300/25 bg-orange-300/5 p-6 hover:border-orange-300">
         <span className="text-xs font-semibold uppercase tracking-widest text-orange-300">Private · Owner only</span>
         <h2 className="mt-2 text-xl font-semibold">Interview studio →</h2>

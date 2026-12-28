@@ -48,7 +48,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   resumePdfUrl: null,
   formalFeaturedIds: [],
   metrics: [
-    { label: "Database work on one API", value: "~74% less" },
+    { label: "Production servers", value: "14" },
     { label: "Daily user timeouts", value: "~53% fewer" },
     { label: "Largest tables tuned", value: "1.7B rows" },
   ],
@@ -62,7 +62,7 @@ export const FALLBACK_ABOUT: About = {
   id: 1,
   headline: "Manoj Marmat",
   bioMd:
-    "I’m a software engineer based in Nashik, India. At RIB Software, I work on the .NET and SQL Server side of a multi-tenant application. I like following a request from the browser to the database to see where time goes.\n\nOne investigation led to two fixes. We changed the queries and indexes behind a core API and removed duplicate requests from the UI. Database work for that API fell by about 74%, and users saw roughly 53% fewer timeouts per day.\n\nI received RIB’s Rising Star Award in February 2026 and led an internal SQL Server workshop in March. Outside work, I take photos and write engineering notes.",
+    "I’m a software engineer based in Nashik, India. At RIB Software, I work on the .NET and SQL Server side of a multi-tenant application. I like following a request from the browser to the database to see where time goes.\n\nOne investigation led to two fixes. We changed the queries and indexes behind a core API and removed duplicate requests from the UI. Users saw roughly 53% fewer timeouts per day.\n\nI received RIB’s Rising Star Award in February 2026 and led an internal SQL Server workshop in March. Outside work, I take photos and write engineering notes.",
   avatarUrl: null,
   resumeUrl: null,
   skills: [

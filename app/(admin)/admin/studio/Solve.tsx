@@ -1,4 +1,5 @@
 "use client";
+import { Judge } from "./Judge";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import type { Props } from "./Studio";
@@ -43,6 +44,7 @@ export function Solve({ s, update, lib, index }: SolveProps) {
       return;
     patch({
       ...emptyDraft(),
+      verdict: undefined,
       code,
       attempts: draft.attempts,
       previous: draft.code || draft.previous,
@@ -70,7 +72,9 @@ export function Solve({ s, update, lib, index }: SolveProps) {
         <small>
           {sql ? "T-SQL" : "C#"} ·{" "}
           {draft.solved
-            ? "Self-rated solved"
+            ? draft.verdict
+              ? "Solved"
+              : "Self-rated solved"
             : attempted
               ? "Draft in progress"
               : "Ready to try"}{" "}
@@ -137,7 +141,14 @@ export function Solve({ s, update, lib, index }: SolveProps) {
             key={epoch}
             value={draft.code}
             isSql={sql}
-            onEdit={(code) => patch({ code, solved: false })}
+            onEdit={(code) =>
+              patch({
+                code,
+                solved: false,
+                reviewed: false,
+                verdict: undefined,
+              })
+            }
           />
           <div className="line">
             {!sql && !draft.code && (
@@ -152,14 +163,13 @@ export function Solve({ s, update, lib, index }: SolveProps) {
               Code + 6 tests
             </button>
           </div>
-          <p className="help">
-            Predictions check your typed outputs only. Code runs locally,
-            outside this site.{" "}
-            {sql
-              ? "Use a fresh SQL Server test session and compare each result with the expected rows."
-              : "Write the Solve method above. Download Code + 6 tests, then in a clean folder with .NET 10 run "}
-            {!sql && <code>dotnet run --file Exercise{index + 1}Tests.cs</code>}
-          </p>
+          <Judge
+            key={epoch + "-" + draft.code}
+            index={index}
+            ex={ex}
+            draft={draft}
+            patch={patch}
+          />
           {draft.previous && (
             <details>
               <summary>Previous draft</summary>
@@ -171,37 +181,40 @@ export function Solve({ s, update, lib, index }: SolveProps) {
           )}
         </div>
       </div>
-      <div className="spread finish">
-        <div>
-          <b>How did you do?</b>
-          <p className="help">
-            Self-assess after testing. A fresh attempt keeps one previous draft.
-          </p>
+      {!draft.verdict && (
+        <div className="spread finish">
+          <div>
+            <b>How did you do?</b>
+            <p className="help">
+              Self-assess after testing. A fresh attempt keeps one previous
+              draft.
+            </p>
+          </div>
+          <div className="line">
+            <button
+              disabled={!attempted || draft.solved || draft.reviewed}
+              onClick={() =>
+                patch({ attempts: draft.attempts + 1, reviewed: true })
+              }
+            >
+              {draft.reviewed ? "Retry recorded" : "Needs practice"}
+            </button>
+            <button
+              className="primary"
+              disabled={!attempted || draft.solved}
+              onClick={() =>
+                patch({
+                  attempts: draft.attempts + (draft.reviewed ? 0 : 1),
+                  solved: true,
+                  reviewed: false,
+                })
+              }
+            >
+              {draft.solved ? "Solved ✓" : "Mark solved"}
+            </button>
+          </div>
         </div>
-        <div className="line">
-          <button
-            disabled={!attempted || draft.solved || draft.reviewed}
-            onClick={() =>
-              patch({ attempts: draft.attempts + 1, reviewed: true })
-            }
-          >
-            {draft.reviewed ? "Retry recorded" : "Needs practice"}
-          </button>
-          <button
-            className="primary"
-            disabled={!attempted || draft.solved}
-            onClick={() =>
-              patch({
-                attempts: draft.attempts + (draft.reviewed ? 0 : 1),
-                solved: true,
-                reviewed: false,
-              })
-            }
-          >
-            {draft.solved ? "Solved ✓" : "Mark solved"}
-          </button>
-        </div>
-      </div>
+      )}
       <button aria-expanded={solutions} onClick={() => open(!solutions)}>
         {solutions ? "Hide solutions" : "Reveal walkthrough & solutions"}
       </button>

@@ -62,12 +62,12 @@ export default async function AboutPage() {
                       <span className="font-mono text-[0.65rem] text-muted">{s.category}</span>
                     ) : null}
                   </div>
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-white/8">
+                  {s.level && <div className="h-1 w-full overflow-hidden rounded-full bg-white/8">
                     <div
                       className="h-full rounded-full bg-accent"
                       style={{ width: `${((s.level ?? 3) / 5) * 100}%` }}
                     />
-                  </div>
+                  </div>}
                 </li>
               ))}
             </ul>

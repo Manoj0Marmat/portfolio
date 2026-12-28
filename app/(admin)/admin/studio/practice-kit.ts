@@ -146,7 +146,7 @@ function literal(v: unknown): string {
     return JSON.stringify(v);
   throw Error("Invalid case");
 }
-export function kit(index: number, ex: Exercise, code: string) {
+export function kit(index: number, ex: Exercise, code: string, online = false) {
   if (index >= 21) return sqlKit(index, ex, code);
   const tests = ex.cases.map(([input, expected], i) => {
     const a = JSON.parse("[" + input + "]") as unknown[];
@@ -166,6 +166,8 @@ export function kit(index: number, ex: Exercise, code: string) {
     if ([6, 7, 9].includes(index)) call = "Values(" + call + ")";
     if (index === 0) call = "Pair(" + call + ")";
     if (index === 14) call += ".Select(x => new int[]{x.Item1,x.Item2})";
+    if (online)
+      return "case " + i + ": return JsonSerializer.Serialize(" + call + ");";
     return (
       "        Check(" +
       (i + 1) +
@@ -225,11 +227,27 @@ class Exercise
         Console.WriteLine($"Case {i} {(ok?"PASS":"FAIL")}   {actual}   expected {expected}");
     }
 
+${online ? '#line 1 "Solution.cs"' : ""}
 ${code}
-    static void Main()
+${
+  online
+    ? "#line default\n public static string Test(int id){switch(id){" +
+      tests.join("\n") +
+      "default:throw new ArgumentException();}}"
+    : `static void Main()
     {
 ${tests.join("\n")}
-    }
+    }`
+}
 }
 `;
+}
+
+export function sqlSetups(index: number, ex: Exercise) {
+  const [schema, ...cases] = sqlKit(index, ex, "").split("\nGO\n");
+  return cases
+    .slice(0, 6)
+    .map(
+      (c) => schema.split("SET NOCOUNT ON;")[1] + "\n" + c.split("-- Case ")[0],
+    );
 }

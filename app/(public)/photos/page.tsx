@@ -11,15 +11,17 @@ export const metadata: Metadata = {
 };
 
 export default async function PhotosPage() {
-  const albums = await getAlbums();
-  const covers = await Promise.all(albums.map((a) => getAlbumPhotos(a.id)));
+  const all = await getAlbums();
+  const groups = await Promise.all(all.map((a) => getAlbumPhotos(a.id)));
+  const albums = all.filter((_,i)=>groups[i].length);
+  const covers = groups.filter(group=>group.length);
 
   return (
     <>
       <PageHeader
         eyebrow="Photography"
         title="Photo journal"
-        description="A collection of photos I take outside work."
+        description="Landscapes and visual studies."
       />
       <Container className="pb-8">
         {albums.length > 0 ? (

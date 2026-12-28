@@ -36,10 +36,10 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             data-reveal
             className="text-balance text-6xl font-semibold leading-[0.96] tracking-[-0.065em] sm:text-7xl lg:text-[5.8rem]"
           >
-            {SITE.name}<span className="text-accent">.</span>
+            {settings.siteTitle}<span className="text-accent">.</span>
           </h1>
           <p data-reveal className="max-w-xl text-pretty text-base leading-7 text-muted sm:text-lg">
-            I build .NET applications at RIB Software. Most days, I’m working on SQL Server performance, tracing timeouts or automating database maintenance.
+            {settings.formalSummary || settings.seoDescription}
           </p>
 
           <div className="mt-2 flex flex-wrap items-center gap-3">

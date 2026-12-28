@@ -358,3 +358,8 @@
     padding: 9px 10px;
   }
 }
+.studio .judge {border-top:1px solid #364044;margin-top:18px;padding-top:16px}
+.studio .judge .correct {color:var(--mint)}
+.studio .judge .wrong {color:#ffac99}
+.studio .judge pre {white-space:pre-wrap;overflow-wrap:anywhere}
+.studio .judge summary {min-height:44px;padding:10px 0}

@@ -13,24 +13,30 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import { getSettings } from "@/lib/db/queries";
 const SITE_NAME = "Manoj Marmat";
 const SITE_DESC =
   "Software engineer at RIB Software working on .NET Core and SQL Server performance. Projects, engineering notes and photography.";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const settings=await getSettings();
+  const title=settings.siteTitle || SITE_NAME;
+  const description=settings.seoDescription || SITE_DESC;
+  return {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "https://manoj-marmat.vercel.app")),
   title: {
-    default: `${SITE_NAME} — Software Engineer`,
+    default: `${title} — .NET & SQL Server`,
     template: `%s — ${SITE_NAME}`,
   },
-  description: SITE_DESC,
+  description,
   openGraph: {
-    title: `${SITE_NAME} — Software Engineer`,
-    description: SITE_DESC,
+    title: `${title} — .NET & SQL Server`,
+    description,
     type: "website",
   },
 };
 
+}
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
   width: "device-width",

@@ -45,6 +45,7 @@ const problemId = z.string().regex(/^([0-9]|1[0-9]|2[0-6])$/);
 const codingDraft = z.object({
   code: text,
   previous: text.optional(),
+  verdict: z.array(z.string().max(512)).length(6).optional(),
   attempts: z.int().nonnegative(),
   solved: z.boolean(),
   modified: z.int().nonnegative(),
@@ -115,3 +116,4 @@ export function score(s: State, n: number, grade: number, now: number) {
     },
   };
 }
+

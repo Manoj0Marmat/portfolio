@@ -53,7 +53,7 @@ export default async function CvPage() {
         </div>
       </div>
 
-      <article className="mx-auto max-w-3xl px-6 py-12 print:py-0">
+      <article className="public-cv mx-auto max-w-3xl px-6 py-12 print:py-0">
         {/* header */}
         <header className="border-b border-neutral-200 pb-6">
           <h1 className="text-3xl font-bold tracking-tight">{settings.siteTitle}</h1>
@@ -74,6 +74,7 @@ export default async function CvPage() {
                 {s.platform}
               </a>
             ))}
+            <Link className="underline" href="/contact">Contact me</Link>
           </div>
         </header>
 
@@ -105,7 +106,7 @@ export default async function CvPage() {
             <div className="space-y-4">
               {about.experience.map((e, i) => (
                 <div key={i}>
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                     <p className="font-semibold">
                       {e.role} · <span className="font-normal text-neutral-600">{e.company}</span>
                     </p>
@@ -132,8 +133,8 @@ export default async function CvPage() {
             <div className="space-y-4">
               {projects.map((p) => (
                 <div key={p.id}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <p className="font-semibold">{p.title}</p>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <Link className="font-semibold underline" href={`/work/${p.slug}`}>{p.title}</Link>
                     {p.repoUrl ? (
                       <a
                         href={p.repoUrl}
