@@ -52,21 +52,13 @@ test("debug SQL uses the same result and isolates each database", async () => {
   assert.equal(actual, "[[3,2]]");
   assert.deepEqual(
     steps.map((s) => s[1][0]),
-    [
-      "A",
-      "SQLite query plan",
-      "FROM / JOIN",
-      "WHERE",
-      "GROUP BY",
-      "HAVING",
-      "Query result",
-    ],
+    ["Input · A", "FROM", "WHERE", "GROUP BY", "HAVING", "SELECT"],
   );
-  assert.equal(steps[4][2].rows.length, 2);
+  assert.equal(steps[3][2].rows.length, 2);
   assert.equal(
     run(setup, "WITH C AS (SELECT * FROM A) SELECT * FROM C", 21, inspect).steps
       .length,
-    3,
+    4,
   );
 });
 test("browser C# debugger records real values, handles recursion and leaves normal judging intact", async () => {
@@ -129,4 +121,53 @@ test("browser C# debugger records real values, handles recursion and leaves norm
   );
   assert.equal(p.Compile(source("static int Solve(int[] a,int k)=>k;")), "");
   assert.equal(p.Run(0), "5");
+});
+
+test("SQL stops map to original editor columns through comments, joins and multiline clauses", async () => {
+  const run = await sqlRunner();
+  const setup =
+    "CREATE TABLE #Customers(Id int); INSERT #Customers VALUES(1),(2); CREATE TABLE #Orders(CustomerId int); INSERT #Orders VALUES(2);";
+  const source =
+    "\n-- SELECT ignored\nSELECT c.Id,\n  'WHERE' AS label\nFROM #Customers c LEFT JOIN #Orders o\n  ON o.CustomerId=c.Id\nWHERE c.Id > 0 /* ORDER BY */ ORDER BY c.Id LIMIT 1;";
+  const { steps, plan, actual } = run(setup, source, 21, inspect);
+  assert.equal(actual, run(setup, source, 21));
+  assert.ok(plan.rows.length);
+  assert.deepEqual(
+    steps.map(([line, , , { from, to }]) => [
+      line,
+      source.split("\n")[line - 1].slice(from, to),
+    ]),
+    [
+      [5, "#Customers"],
+      [5, "#Orders"],
+      [5, "FROM #Customers c"],
+      [5, "LEFT JOIN #Orders o"],
+      [6, "ON o.CustomerId=c.Id"],
+      [7, "WHERE c.Id > 0"],
+      [3, "SELECT c.Id,"],
+      [4, "'WHERE' AS label"],
+      [7, "ORDER BY c.Id"],
+      [7, "LIMIT 1"],
+    ],
+  );
+  assert.equal(steps[3][3].total, 2);
+  assert.equal(steps[4][3].part, 2);
+  assert.equal(steps.at(-1)[2].rows.length, 1);
+});
+test("CTE and window previews keep nested ORDER BY separate from outer sorting", async () => {
+  const run = await sqlRunner();
+  const query =
+    ";WITH c AS (SELECT x FROM A),\nd AS (SELECT x FROM c WHERE x>0)\nSELECT ROW_NUMBER() OVER (ORDER BY x) AS n, x\nFROM d\nORDER BY n DESC;";
+  const { steps } = run(
+    "CREATE TABLE A(x int);INSERT INTO A VALUES(1),(2);",
+    query,
+    21,
+    inspect,
+  );
+  assert.deepEqual(
+    steps.map((s) => s[1][0]),
+    ["Input · A", "CTE · c", "CTE · d", "FROM", "SELECT", "ORDER BY"],
+  );
+  assert.equal(steps.at(-1)[2].rows[0][0], 2);
+  assert.ok(steps.every((s) => s[0] > 0 && !s[2].unavailable));
 });

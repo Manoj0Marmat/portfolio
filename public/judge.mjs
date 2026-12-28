@@ -1,5 +1,5 @@
 import { compiler } from "./compiler.mjs";
-import { sqlRunner } from "./sql-runner.mjs?v=3";
+import { sqlRunner } from "./sql-runner.mjs?v=4";
 // Leave onmessage unset so .NET detects a standalone Web Worker, not a pthread.
 self.addEventListener(
   "message",
@@ -29,7 +29,7 @@ self.addEventListener(
       } else {
         const sql = await sqlRunner();
         if (debug) {
-          const { inspect } = await import("./sql-debug.mjs");
+          const { inspect } = await import("./sql-debug.mjs?v=2");
           self.postMessage({ progress: "Running SQL previews…" });
           self.postMessage(sql(setups[0], source, index, inspect));
           return;

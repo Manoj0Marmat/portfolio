@@ -642,3 +642,54 @@
   color: #bee3ff;
   overflow-wrap: anywhere;
 }
+
+.studio .sqlFocus {
+  border-left: 3px solid var(--mint);
+  padding: 10px 14px;
+  background: #152b2a;
+  margin: 12px 0;
+}
+.studio .sqlFocus strong {
+  color: var(--mint);
+}
+.studio .sqlFocus p {
+  margin: 4px 0;
+  color: #d0dfdd;
+}
+.studio .sqlSource button {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  width: 100%;
+  padding-left: 6ch;
+  text-indent: -6ch;
+}
+.studio .sqlSource button span {
+  text-indent: 0;
+}
+.studio .sqlSource button.current mark {
+  background: #9ef6d6;
+  color: #09251f;
+  border-radius: 3px;
+  padding: 2px 0;
+  box-decoration-break: clone;
+}
+.studio .sqlSource button.current span {
+  color: var(--mint);
+}
+.studio .sqlRows table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #e8eef5;
+}
+.studio .sqlRows th {
+  text-align: left;
+  color: var(--mint);
+  background: #152b2a;
+}
+.studio .sqlRows td {
+  color: #e8eef5;
+  font-variant-numeric: tabular-nums;
+}
+.studio .sqlRows tr:nth-child(even) td {
+  background: #141c28;
+}

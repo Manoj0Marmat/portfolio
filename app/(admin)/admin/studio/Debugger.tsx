@@ -4,7 +4,12 @@ import type { DebugSettings, Draft, Exercise } from "./model";
 import { kit, sqlSetups, sameOutput } from "./practice-kit";
 import { advance, validate, type Step } from "./debug-tools";
 
-type Result = { steps: Step[]; actual: string; console?: string };
+type Result = {
+  steps: Step[];
+  actual: string;
+  console?: string;
+  plan?: Record<string, unknown>;
+};
 const empty: Step[] = [];
 type Props = {
   jump: number;
@@ -160,7 +165,7 @@ export default function Debugger({
     ? [cfg.input, cfg.expected]
     : ex.cases[cfg.selected];
   const steps = result?.steps ?? empty;
-  const [line, stack, vars] = steps[pos] ?? [0, [], {}];
+  const [line, stack, vars, range] = steps[pos] ?? [0, [], {}];
   const prior = steps[pos - 1]?.[2] ?? {};
   const end = steps.length - 1;
   const valid =
@@ -179,7 +184,15 @@ export default function Debugger({
     if (el?.parentElement)
       el.parentElement.scrollTop =
         el.offsetTop - el.parentElement.clientHeight * 0.38;
-  }, [line, file]);
+    if (el?.parentElement && sql) {
+      const mark = el.querySelector("mark");
+      if (mark)
+        el.parentElement.scrollLeft = Math.max(
+          0,
+          mark.offsetLeft - el.parentElement.clientWidth * 0.2,
+        );
+    }
+  }, [line, file, range, sql]);
   useEffect(() => {
     if (!playing || pos >= end) return;
     const timer = setTimeout(() => {
@@ -217,7 +230,7 @@ export default function Debugger({
     view(0);
     try {
       const source = program();
-      const worker = new Worker("/judge.mjs?v=debug4", { type: "module" });
+      const worker = new Worker("/judge.mjs?v=debug5", { type: "module" });
       let closed = false;
       status("Loading runner…");
       let timer = setTimeout(
@@ -468,7 +481,13 @@ export default function Debugger({
                   {a === "continue" ? "Continue" : "Step " + a}
                 </button>
               ))}
-            <button disabled={pos === end} onClick={() => play(!playing)}>
+            <button
+              disabled={pos === end}
+              onClick={() => {
+                view(0);
+                play(!playing);
+              }}
+            >
               {playing ? "Pause" : "Play"}
             </button>
             <select
@@ -486,7 +505,14 @@ export default function Debugger({
       )}
       <div className="line">
         {files.map((f, i) => (
-          <button key={f} aria-pressed={file === i} onClick={() => view(i)}>
+          <button
+            key={f}
+            aria-pressed={file === i}
+            onClick={() => {
+              play(false);
+              view(i);
+            }}
+          >
             {f}
           </button>
         ))}
@@ -507,39 +533,73 @@ export default function Debugger({
           <button onClick={() => copy(null)}>Close scratchpad</button>
         </div>
       )}
+      {sql && range && (
+        <div className="sqlFocus" aria-live={playing ? "off" : "polite"}>
+          <strong>
+            {stack[0]} · Line {line}
+          </strong>
+          {range.total > 1 && (
+            <small>
+              {" "}
+              · {range.part}/{range.total} lines · shared preview
+            </small>
+          )}
+          <p>{range.why}</p>
+        </div>
+      )}
       <div className="inspectGrid">
         <div>
           {file ? (
             <pre className="fileView">{contents()}</pre>
           ) : (
-            <div className="traceCode">
+            <div className={sql ? "traceCode sqlSource" : "traceCode"}>
               {draft.code.split("\n").map((text, i) => (
                 <button
                   key={i}
                   ref={line === i + 1 ? active : null}
                   className={line === i + 1 ? "current" : ""}
                   aria-pressed={cfg.breaks.includes(i + 1)}
-                  disabled={sql}
-                  onClick={() =>
+                  disabled={sql && !steps.some((step) => step[0] === i + 1)}
+                  aria-current={line === i + 1 ? "step" : undefined}
+                  onClick={() => {
+                    if (sql) {
+                      const next = steps.findIndex(
+                        (step, j) => step[0] === i + 1 && j > pos,
+                      );
+                      go(
+                        next >= 0
+                          ? next
+                          : steps.findIndex((step) => step[0] === i + 1),
+                      );
+                      return;
+                    }
                     save({
                       breaks: cfg.breaks.includes(i + 1)
                         ? cfg.breaks.filter((b) => b !== i + 1)
                         : [...cfg.breaks, i + 1].slice(-100),
-                    })
-                  }
+                    });
+                  }}
                 >
                   <span>
                     {cfg.breaks.includes(i + 1) ? "● " : ""}
                     {i + 1}
                   </span>
-                  {text || " "}
+                  {sql && range && line === i + 1 ? (
+                    <>
+                      {text.slice(0, range.from)}
+                      <mark>{text.slice(range.from, range.to)}</mark>
+                      {text.slice(range.to)}
+                    </>
+                  ) : (
+                    text || " "
+                  )}
                 </button>
               ))}
             </div>
           )}
           <small>
             {sql
-              ? "Logical previews for flat SELECT queries. CTEs and window functions use tables, plan and result."
+              ? "Tap a line to jump to it. Tap again to cycle through clauses on that line. This is logical SQL order. SQLite may execute a different plan."
               : "Tap a line to toggle a replay breakpoint. Steps show values before each recorded statement. Method bodies need braces. Expressions and lambdas may run as one step."}
           </small>
           {!sql && cfg.breaks.length > 0 && (
@@ -629,6 +689,12 @@ export default function Debugger({
             Next →
           </button>
         </div>
+      )}
+      {sql && result?.plan && (
+        <details>
+          <summary>SQLite query plan</summary>
+          <Table vars={result.plan} />
+        </details>
       )}
       {!!steps.length && (
         <details>

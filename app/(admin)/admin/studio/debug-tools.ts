@@ -1,4 +1,9 @@
-export type Step = [number, string[], Record<string, unknown>];
+export type Step = [
+  number,
+  string[],
+  Record<string, unknown>,
+  { from: number; to: number; why: string; part: number; total: number }?,
+];
 export function advance(
   steps: Step[],
   position: number,

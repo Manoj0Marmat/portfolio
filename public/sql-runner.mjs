@@ -39,7 +39,7 @@ export async function sqlRunner() {
       if (!stmt.getColumnNames().length) throw Error("Return rows with SELECT");
       stmt.free();
       const actual = JSON.stringify(rows);
-      return inspect ? { actual, steps: inspect(db, query) } : actual;
+      return inspect ? { actual, ...inspect(db, query, code, adapt) } : actual;
     } finally {
       db.close();
     }
