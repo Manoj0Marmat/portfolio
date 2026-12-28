@@ -271,6 +271,25 @@ export function Library(props: Props) {
         <small>Independent practice · {solved} of 27 solved</small>
         <Clock key={index} seconds={1800} />
       </div>
+      {Object.values(s.drafts).some((d) => d.debug?.notes.length) && (
+        <details>
+          <summary>Mistake notebook · review in Debug</summary>
+          {lib.exercises.map((ex, i) =>
+            s.drafts[i]?.debug?.notes.map((n, j) => (
+              <p key={i + "-" + j}>
+                <button onClick={() => choose(i)}>{ex.title}</button>{" "}
+                {n.category} ·{" "}
+                {n.stage === 3
+                  ? "Reviewed"
+                  : new Date(
+                      n.day + [1, 7, 30][n.stage] * 86400000,
+                    ).toLocaleDateString()}{" "}
+                · {n.text}
+              </p>
+            )),
+          )}
+        </details>
+      )}
       <progress max={27} value={solved} />
       <div className="line">
         <select

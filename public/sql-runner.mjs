@@ -9,7 +9,7 @@ export async function sqlRunner() {
         ? "public/runtime/sql-wasm.wasm"
         : new URL("./runtime/sql-wasm.wasm", import.meta.url).href,
   });
-  return (setup, code, index) => {
+  return (setup, code, index, inspect) => {
     const db = new SQL.Database();
     try {
       const adapt = (s) =>
@@ -23,7 +23,8 @@ export async function sqlRunner() {
         ),
       );
       db.run("PRAGMA query_only=ON");
-      const stmt = db.prepare(adapt(code.trim().replace(/^;+\s*/, "")));
+      const query = adapt(code.trim().replace(/^;+\s*/, ""));
+      const stmt = db.prepare(query);
       const rows = [];
       while (stmt.step()) {
         if (rows.length >= 100) throw Error("Too many rows");
@@ -37,7 +38,8 @@ export async function sqlRunner() {
       }
       if (!stmt.getColumnNames().length) throw Error("Return rows with SELECT");
       stmt.free();
-      return JSON.stringify(rows);
+      const actual = JSON.stringify(rows);
+      return inspect ? { actual, steps: inspect(db, query) } : actual;
     } finally {
       db.close();
     }

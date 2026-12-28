@@ -42,7 +42,35 @@ export const progressSchema = z.object({
   jobs: z.string().max(80000),
 });
 const problemId = z.string().regex(/^([0-9]|1[0-9]|2[0-6])$/);
+const debugSettings = z.object({
+  selected: z.int().min(0).max(6),
+  input: z.string().max(4096),
+  expected: z.string().max(1024),
+  breaks: z.array(z.int().positive()).max(100),
+  watches: z.string().max(256),
+  checkpoint: z.int().min(0).max(1500),
+  notes: z
+    .array(
+      z.object({
+        text: z.string().max(1200),
+        category: z.string().max(60),
+        input: z.string().max(4096),
+        day: z.int(),
+        stage: z.int().min(0).max(3),
+      }),
+    )
+    .max(12),
+  failure: z
+    .object({
+      input: z.string().max(4096),
+      actual: z.string().max(512),
+      expected: z.string().max(1024),
+    })
+    .optional(),
+});
+export type DebugSettings = z.infer<typeof debugSettings>;
 const codingDraft = z.object({
+  debug: debugSettings.optional(),
   code: text,
   previous: text.optional(),
   verdict: z.array(z.string().max(512)).length(6).optional(),
@@ -116,4 +144,3 @@ export function score(s: State, n: number, grade: number, now: number) {
     },
   };
 }
-

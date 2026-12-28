@@ -358,8 +358,202 @@
     padding: 9px 10px;
   }
 }
-.studio .judge {border-top:1px solid #364044;margin-top:18px;padding-top:16px}
-.studio .judge .correct {color:var(--mint)}
-.studio .judge .wrong {color:#ffac99}
-.studio .judge pre {white-space:pre-wrap;overflow-wrap:anywhere}
-.studio .judge summary {min-height:44px;padding:10px 0}
+.studio .judge {
+  border-top: 1px solid #364044;
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.studio .judge .correct {
+  color: var(--mint);
+}
+.studio .judge .wrong {
+  color: #ffac99;
+}
+.studio .judge pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio .judge summary {
+  min-height: 44px;
+  padding: 10px 0;
+}
+
+/* Private practice debugger */
+.studio .debugLab {
+  scroll-margin-top: 24px;
+  min-width: 0;
+  margin: 22px 0;
+  padding: clamp(12px, 2vw, 24px);
+  border-radius: 18px;
+  border: 1px solid #395553;
+  background: linear-gradient(145deg, #112223, #11141b 26%);
+}
+.studio .debugLab :is(button, select) {
+  min-height: 44px;
+  max-width: 100%;
+}
+.studio .debugLab .correct {
+  color: var(--mint);
+}
+.studio .debugLab .wrong {
+  color: #ffad99;
+}
+.studio .debugLab .transport {
+  background: #1a202a;
+  border-radius: 14px;
+  padding: 12px;
+}
+.studio .transport input {
+  accent-color: var(--mint);
+  padding: 0;
+  min-height: 32px;
+}
+.studio .inspectGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.studio .inspectGrid > * {
+  min-width: 0;
+}
+.studio .inspectGrid aside,
+.studio .fileView,
+.studio .traceCode,
+.studio .historyList {
+  position: relative;
+  max-height: min(55dvh, 520px);
+  overflow: auto;
+  background: #0a0e14;
+  border: 1px solid #313c49;
+  border-radius: 12px;
+  padding: 12px;
+}
+.studio .traceCode {
+  padding: 6px 0;
+  scrollbar-gutter: stable;
+}
+.studio .traceCode button {
+  display: block;
+  white-space: pre;
+  min-width: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  padding: 4px 10px;
+  font: 14px/1.55 monospace;
+  color: #d8dee9;
+  min-height: 30px;
+}
+.studio .traceCode button:disabled {
+  opacity: 1;
+}
+.studio .traceCode button span {
+  display: inline-block;
+  min-width: 4ch;
+  margin-right: 12px;
+  text-align: right;
+  color: #8998ad;
+}
+.studio .traceCode button[aria-pressed="true"] span {
+  color: #ff997e;
+}
+.studio .traceCode button.current {
+  background: #183e3a;
+  box-shadow: inset 3px 0 var(--mint);
+  color: #baffed;
+}
+.studio .traceCode button:hover {
+  background: #243241;
+}
+.studio .debugLab .variable {
+  margin-top: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #273141;
+}
+.studio .variable b {
+  margin-right: 12px;
+}
+.studio .cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.studio .cells > div {
+  border: 1px solid #384352;
+  border-radius: 8px;
+  min-width: 40px;
+  max-width: 100%;
+  text-align: center;
+  padding: 5px;
+}
+.studio .cells small {
+  display: block;
+  color: #9babc0;
+}
+.studio .cells .changed {
+  background: #193935;
+  border-color: #49786c;
+}
+.studio .historyList button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.studio .sqlRows {
+  overflow: auto;
+}
+.studio .sqlRows :is(td, th) {
+  white-space: nowrap;
+  border-bottom: 1px solid #273141;
+  padding: 6px 10px;
+}
+.studio .debugLab summary {
+  padding: 12px 0;
+  cursor: pointer;
+}
+.studio .debugLab article {
+  border-top: 1px solid #39404f;
+  margin-top: 1em;
+  padding: 10px;
+}
+@media (max-width: 800px) {
+  .studio .inspectGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio .debugLab .traceCode {
+    max-height: 30dvh;
+  }
+  .studio .traceCode button {
+    min-height: 40px;
+  }
+  .studio .debugLab .line button {
+    flex: auto;
+  }
+  .studio .debugLab .transport {
+    padding: 8px;
+  }
+}
+.studio .mobileStep {
+  display: none;
+}
+.studio .delta {
+  font-size: 13px;
+  border-left: 2px solid var(--mint);
+  padding: 0 10px;
+  margin-bottom: 12px;
+}
+@media (max-width: 800px) {
+  .studio .mobileStep {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    bottom: 0;
+    background: #10161e;
+    padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+    z-index: 2;
+  }
+}

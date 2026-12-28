@@ -4,11 +4,13 @@ import type { Draft, Exercise } from "./model";
 import { kit, sameOutput, sqlSetups } from "./practice-kit";
 
 export function Judge({
+  debugCase,
   index,
   ex,
   draft,
   patch,
 }: {
+  debugCase: (i: number) => void;
   index: number;
   ex: Exercise;
   draft: Draft;
@@ -136,6 +138,7 @@ export function Judge({
             {"\n"}Expected {ex.cases[i][1]}
             {"\n"}Actual {value}
           </pre>
+          <button onClick={() => debugCase(i)}>Debug this case</button>
         </details>
       ))}
     </section>

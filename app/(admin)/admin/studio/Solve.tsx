@@ -7,6 +7,7 @@ import { download } from "./Studio";
 import { contract, emptyDraft, kit, sameOutput } from "./practice-kit";
 import type { Draft } from "./model";
 
+const Debugger = dynamic(() => import("./Debugger"), { ssr: false });
 const CodePad = dynamic(() => import("./CodePad"), {
   ssr: false,
   loading: () => <p>Loading editor…</p>,
@@ -16,9 +17,16 @@ export function Solve({ s, update, lib, index }: SolveProps) {
   const ex = lib.exercises[index],
     sql = index >= 21;
   const draft = s.drafts[index] ?? emptyDraft();
-  const [test, select] = useState(0);
+  const [test, select] = useState(
+    draft.debug && draft.debug.selected < 6 ? draft.debug.selected : 0,
+  );
+  const [jump, focusDebug] = useState(0);
   const [reveal, show] = useState(false);
-  const [solutions, open] = useState(false);
+  const [mode, setMode] = useState<"Interview" | "Debug" | "Learn">(
+    draft.debug?.checkpoint ? "Debug" : "Interview",
+  );
+  const solutions = mode === "Learn";
+  const debugging = mode === "Debug";
   const [epoch, reset] = useState(0);
   const [input, output, why] = ex.cases[test];
   const count = ex.cases.filter(([, out], i) =>
@@ -44,6 +52,7 @@ export function Solve({ s, update, lib, index }: SolveProps) {
       return;
     patch({
       ...emptyDraft(),
+      debug: draft.debug && { ...draft.debug, checkpoint: 0, breaks: [] },
       verdict: undefined,
       code,
       attempts: draft.attempts,
@@ -52,7 +61,7 @@ export function Solve({ s, update, lib, index }: SolveProps) {
     reset(epoch + 1);
     select(0);
     show(false);
-    open(false);
+    setMode("Interview");
   }
   function file(tests: boolean) {
     const text = tests ? kit(index, ex, draft.code) : draft.code;
@@ -82,7 +91,21 @@ export function Solve({ s, update, lib, index }: SolveProps) {
         </small>
         <button onClick={() => replace("")}>Fresh attempt</button>
       </div>
-      <div className="solveGrid">
+      <div className="line" aria-label="Practice mode">
+        {(["Interview", "Debug", "Learn"] as const).map((name) => (
+          <button
+            key={name}
+            aria-pressed={name === mode}
+            onClick={() => {
+              setMode(name);
+              if (name === "Debug") focusDebug(jump + 1);
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div id="practice-source" className="solveGrid">
         <div className="brief">
           <h3>Problem</h3>
           <p>{ex.prompt}</p>
@@ -99,6 +122,11 @@ export function Solve({ s, update, lib, index }: SolveProps) {
                 aria-pressed={test === i}
                 onClick={() => {
                   select(i);
+                  if (debugging) focusDebug(jump + 1);
+                  if (draft.debug)
+                    patch({
+                      debug: { ...draft.debug, selected: i, checkpoint: 0 },
+                    });
                   show(false);
                 }}
               >
@@ -144,6 +172,7 @@ export function Solve({ s, update, lib, index }: SolveProps) {
             onEdit={(code) =>
               patch({
                 code,
+                debug: draft.debug && { ...draft.debug, checkpoint: 0 },
                 solved: false,
                 reviewed: false,
                 verdict: undefined,
@@ -151,6 +180,11 @@ export function Solve({ s, update, lib, index }: SolveProps) {
             }
           />
           <div className="line">
+            {debugging && (
+              <button onClick={() => focusDebug(jump + 1)}>
+                Inspect code ↓
+              </button>
+            )}
             {!sql && !draft.code && (
               <button onClick={() => replace(signature + "\n{\n    \n}")}>
                 Insert signature
@@ -164,6 +198,23 @@ export function Solve({ s, update, lib, index }: SolveProps) {
             </button>
           </div>
           <Judge
+            debugCase={(i) => {
+              select(i);
+              focusDebug(jump + 1);
+              setMode("Debug");
+              patch({
+                debug: {
+                  input: "",
+                  expected: "",
+                  breaks: [],
+                  watches: "",
+                  notes: [],
+                  ...draft.debug,
+                  selected: i,
+                  checkpoint: 0,
+                },
+              });
+            }}
             key={epoch + "-" + draft.code}
             index={index}
             ex={ex}
@@ -181,7 +232,18 @@ export function Solve({ s, update, lib, index }: SolveProps) {
           )}
         </div>
       </div>
-      {!draft.verdict && (
+      {debugging && (
+        <Debugger
+          jump={jump}
+          key={epoch + "-" + jump + "-" + draft.code}
+          index={index}
+          ex={ex}
+          draft={draft}
+          patch={patch}
+          initial={test}
+        />
+      )}
+      {!draft.verdict && !debugging && (
         <div className="spread finish">
           <div>
             <b>How did you do?</b>
@@ -215,7 +277,10 @@ export function Solve({ s, update, lib, index }: SolveProps) {
           </div>
         </div>
       )}
-      <button aria-expanded={solutions} onClick={() => open(!solutions)}>
+      <button
+        aria-expanded={solutions}
+        onClick={() => setMode(solutions ? "Interview" : "Learn")}
+      >
         {solutions ? "Hide solutions" : "Reveal walkthrough & solutions"}
       </button>
       {solutions && (
