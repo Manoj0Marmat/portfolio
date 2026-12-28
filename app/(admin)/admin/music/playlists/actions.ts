@@ -5,7 +5,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireOwner } from "@/lib/auth-helpers";
 import { getDb } from "@/lib/db";
-import { playlists, playlistTracks } from "@/lib/db/schema";
+import { opening } from "@/lib/opening";
+import { tracks, playlists, playlistTracks } from "@/lib/db/schema";
 import { bool, num, reqStr, str } from "@/lib/form";
 
 function parse(fd: FormData) {
@@ -29,7 +30,10 @@ export async function createPlaylist(fd: FormData) {
   await requireOwner();
   const d = parse(fd);
   if (!d.name || !d.slug) throw new Error("Name and slug are required.");
-  const [row] = await getDb().insert(playlists).values(d).returning({ id: playlists.id });
+  const [row] = await getDb()
+    .insert(playlists)
+    .values(d)
+    .returning({ id: playlists.id });
   rev();
   redirect(`/admin/music/playlists/${row.id}`);
 }
@@ -57,6 +61,8 @@ export async function addTrackToPlaylist(playlistId: string, fd: FormData) {
   await requireOwner();
   const trackId = reqStr(fd, "trackId");
   if (!trackId) return;
+  if (trackId === opening.id)
+    await getDb().insert(tracks).values(opening).onConflictDoNothing();
   const [{ c }] = await getDb()
     .select({ c: sql<number>`count(*)` })
     .from(playlistTracks)
@@ -69,12 +75,18 @@ export async function addTrackToPlaylist(playlistId: string, fd: FormData) {
   revalidatePath(`/admin/music/playlists/${playlistId}`);
 }
 
-export async function removeTrackFromPlaylist(playlistId: string, trackId: string) {
+export async function removeTrackFromPlaylist(
+  playlistId: string,
+  trackId: string,
+) {
   await requireOwner();
   await getDb()
     .delete(playlistTracks)
     .where(
-      and(eq(playlistTracks.playlistId, playlistId), eq(playlistTracks.trackId, trackId)),
+      and(
+        eq(playlistTracks.playlistId, playlistId),
+        eq(playlistTracks.trackId, trackId),
+      ),
     );
   rev();
   revalidatePath(`/admin/music/playlists/${playlistId}`);

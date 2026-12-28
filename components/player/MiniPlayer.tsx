@@ -1,88 +1,274 @@
 "use client";
-
-import { useState } from "react";
+import { useState, useRef } from "react";
+import Link from "next/link";
 import type { PlaylistWithTracks } from "@/components/providers/PlayerProvider";
+import type { Track } from "@/lib/db/schema";
 import { usePlayer } from "@/stores/playerStore";
-import styles from "./MiniPlayer.module.css";
+import s from "./MiniPlayer.module.css";
 
-function Progress() {
-  const seconds = usePlayer(s => s.currentTime);
-  const duration = usePlayer(s => s.duration);
-  const seek = usePlayer(s => s.seek);
-  return <input aria-label="Seek" className="w-full accent-accent" type="range" min={0}
-    max={duration || 1} value={Math.min(seconds, duration || 1)} step={0.1}
-    onChange={e => seek(Number(e.target.value))} />;
+const paths = {
+  play: "M6 4L20 12L6 20Z",
+  pause: "M6 5H10V19H6ZM14 5H18V19H14Z",
+  next: "M5 5L15 12L5 19ZM19 5V19",
+  prev: "M19 5L9 12L19 19ZM5 5V19",
+  up: "M5 15L12 8L19 15",
+  down: "M5 9L12 16L19 9",
+  heart: "M12 21L3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z",
+  sound: "M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19",
+  mute: "M3 9H7L12 5V19L7 15H3ZM16 10L21 15M16 15L21 10",
+  collapse: "M5 12H19",
+};
+function Icon({
+  name,
+  fill = false,
+}: {
+  name: keyof typeof paths;
+  fill?: boolean;
+}) {
+  return (
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      aria-hidden
+      fill={fill ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[name]} />
+    </svg>
+  );
 }
-
+export function Artwork({ track }: { track: Track }) {
+  return track.coverUrl ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className={s.art} alt="" src={track.coverUrl} />
+  ) : (
+    <span className={s.art} aria-hidden>
+      <span className={s.record} />
+    </span>
+  );
+}
+function clock(t: number) {
+  return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+}
+function Timeline({ expanded }: { expanded: boolean }) {
+  const t = usePlayer((p) => p.currentTime),
+    duration = usePlayer((p) => p.duration),
+    seek = usePlayer((p) => p.seek);
+  const max = Number.isFinite(duration) ? duration : 0;
+  const current = Math.min(t, max);
+  if (!expanded)
+    return (
+      <div className={s.progress}>
+        <i style={{ width: (max ? (100 * current) / max : 0) + "%" }} />
+      </div>
+    );
+  return (
+    <div className={s.timeline}>
+      <input
+        type="range"
+        min="0"
+        max={max || 1}
+        step=".1"
+        value={current}
+        disabled={!max}
+        aria-label="Seek"
+        aria-valuetext={clock(current)}
+        onChange={(e) => seek(Number(e.target.value))}
+      />
+      <span>{clock(current)}</span>
+      <span>{max ? clock(max) : "–:––"}</span>
+    </div>
+  );
+}
 export function MiniPlayer({ playlists }: { playlists: PlaylistWithTracks[] }) {
-  const [open, setOpen] = useState(false);
-  const playing = usePlayer(s => s.isPlaying);
-  const track = usePlayer(s => s.tracks[s.index]);
-  const problem = usePlayer(s => s.problem);
-  const volume = usePlayer(s => s.volume);
-  const favorite = usePlayer(s => !!track && s.favorites.includes(track.id));
-  const { toggle, next, prev, setVolume, playQueue, toggleFavorite } = usePlayer.getState();
+  const [open, expand] = useState(false),
+    [small, minimize] = useState(false);
+  const previousVolume = useRef(0.35);
+  const playing = usePlayer((p) => p.isPlaying),
+    track = usePlayer((p) => p.tracks[p.index]),
+    volume = usePlayer((p) => p.volume),
+    problem = usePlayer((p) => p.problem);
+  const favorite = usePlayer((p) => !!track && p.favorites.includes(track.id));
+  const { next, prev, playQueue, toggle, setVolume, toggleFavorite } =
+    usePlayer.getState();
   if (!track) return null;
   const action = playing ? "Pause" : problem === "failed" ? "Retry" : "Play";
-
+  const library = playlists.find((list) => list.id === "library")?.tracks ?? [];
+  const button = (
+    <button
+      className={s.play}
+      aria-label={action + " " + track.title}
+      onClick={toggle}
+    >
+      <Icon name={playing ? "pause" : "play"} fill />
+    </button>
+  );
   return (
-    <aside data-music-control aria-label="Background music" className={styles.dock} data-playing={playing}
-      onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
-      {open && (
-        <div className="mb-2 w-[min(18rem,90vw)] rounded-2xl border border-white/15 bg-neutral-950/95 p-4 shadow-xl">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{track.title}</p>
-              <p className="truncate text-xs text-muted">{track.artist}</p>
+    <aside
+      className={s.dock}
+      data-playing={playing}
+      data-music-control
+      aria-label="Music player"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") expand(false);
+      }}
+    >
+      {small ? (
+        <button
+          className={s.launch}
+          aria-label="Show music player"
+          onClick={() => minimize(false)}
+        >
+          <Artwork track={track} />
+        </button>
+      ) : open ? (
+        <div className={s.panel} data-lenis-prevent="">
+          <div className={s.row}>
+            <span className={s.label}>
+              {playing ? "Now playing" : "Music player"}
+            </span>
+            <Link href="/music" onClick={() => expand(false)}>
+              Library ↗
+            </Link>
+            <button
+              aria-label="Collapse music player"
+              onClick={() => expand(false)}
+            >
+              <Icon name="down" />
+            </button>
+          </div>
+          <div className={s.info}>
+            <Artwork track={track} />
+            <div className={s.meta}>
+              <strong>{track.title}</strong>
+              <span>{track.artist || track.album || "Music"}</span>
             </div>
-            <button aria-label="Close music controls" onClick={() => setOpen(false)}>✕</button>
+            <button
+              aria-label="Favorite"
+              aria-pressed={favorite}
+              onClick={() => toggleFavorite(track.id)}
+            >
+              <Icon name="heart" fill={favorite} />
+            </button>
           </div>
-          {problem === "failed" && <p role="alert" className="text-xs text-accent">Audio unavailable. Retry or select another track.</p>}
-          <Progress />
-          <div className="flex items-center justify-between py-2">
-            <button aria-label="Previous track" onClick={prev}>⏮</button>
-            <button className="rounded-full bg-foreground px-5 py-2 text-xs text-background" onClick={toggle}>{action}</button>
-            <button aria-label="Next track" onClick={next}>⏭</button>
-            <button aria-label="Favorite" aria-pressed={favorite} onClick={() => toggleFavorite(track.id)}>{favorite ? "♥" : "♡"}</button>
+          {problem === "failed" && (
+            <p role="alert">
+              Could not load this recording. Retry or choose another track.
+            </p>
+          )}
+          <Timeline expanded />
+          <div className={s.transport}>
+            <button aria-label="Previous track" onClick={prev}>
+              <Icon name="prev" fill />
+            </button>
+            {button}
+            <button aria-label="Next track" onClick={next}>
+              <Icon name="next" fill />
+            </button>
           </div>
-          <label className="flex items-center gap-2 py-2 text-xs">
-            Volume
-            <input className="min-w-0 flex-1 accent-accent" type="range" min="0" max="100"
-              value={Math.round(volume * 100)} onChange={e => setVolume(Number(e.target.value) / 100)} />
-            {Math.round(volume * 100)}%
-          </label>
-          <select aria-label="Play a playlist" className="mt-2 w-full rounded-md bg-neutral-800 p-2 text-xs" value=""
-            onChange={e => {
-              const list = playlists.find(p => p.id === e.target.value);
-              if (list) playQueue(list.tracks, 0, list.name, true);
-            }}>
-            <option value="">Choose playlist</option>
-            {playlists.map(list => <option key={list.id} value={list.id}>{list.name}</option>)}
-          </select>
+          <div className={s.row}>
+            <button
+              aria-label={volume ? "Mute" : "Unmute"}
+              onClick={() => {
+                if (volume) previousVolume.current = volume;
+                setVolume(volume ? 0 : previousVolume.current);
+              }}
+            >
+              <Icon name={volume ? "sound" : "mute"} />
+            </button>
+            <input
+              aria-label="Volume"
+              type="range"
+              min="0"
+              max="100"
+              value={Math.round(volume * 100)}
+              onChange={(e) => setVolume(+e.target.value / 100)}
+            />
+            <span>{Math.round(volume * 100)}%</span>
+          </div>
+          {playlists.length > 1 && (
+            <select
+              aria-label="Play a playlist"
+              value=""
+              onChange={(e) => {
+                const list = playlists.find((l) => l.id === e.target.value);
+                if (list) playQueue(list.tracks, 0, list.name, true);
+              }}
+            >
+              <option value="">Choose playlist</option>
+              {playlists.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+          )}
+          {library.length > 1 && (
+            <div className={s.list}>
+              {library.map((item, i) => (
+                <button
+                  key={item.id}
+                  aria-current={item.id === track.id}
+                  onClick={() => playQueue(library, i, "All tracks", true)}
+                >
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <strong>{item.title}</strong>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className={s.bar}>
+          <button
+            className={s.info}
+            aria-label="Expand music player"
+            aria-expanded={false}
+            onClick={() => expand(true)}
+          >
+            <Artwork track={track} />
+            <span className={s.meta}>
+              <strong>{track.title}</strong>
+              <span>
+                {problem === "failed"
+                  ? "Audio unavailable"
+                  : track.artist || "Music"}
+              </span>
+            </span>
+          </button>
+          {button}
+          {library.length > 1 && (
+            <button
+              aria-label="Next song"
+              onClick={() =>
+                playQueue(
+                  library,
+                  (library.findIndex((t) => t.id === track.id) + 1) %
+                    library.length,
+                  "All tracks",
+                  true,
+                )
+              }
+            >
+              <Icon name="next" fill />
+            </button>
+          )}
+          <button aria-label="Music controls" onClick={() => expand(true)}>
+            <Icon name="up" />
+          </button>
+          <button
+            aria-label="Minimize music player"
+            onClick={() => minimize(true)}
+          >
+            <Icon name="collapse" />
+          </button>
+          <Timeline expanded={false} />
         </div>
       )}
-      <div className="flex w-fit items-center rounded-full border border-white/15 bg-neutral-950/95 shadow-lg">
-        <button onClick={toggle} aria-label={action + " " + track.title} title={action + " " + track.title}
-          className="flex min-h-12 items-center gap-1 pl-1">
-          <svg aria-hidden viewBox="0 0 54 55" width="48" height="50">
-            <path fill="#34353c" stroke="#9a9ba1" d="M11 50l2-12 14-7 14 7 2 12-9-1-7-4-7 4z"/>
-            <path fill="#ff8647" d="M18 38l9 4 9-4-9 11z"/>
-            <g className={styles.head}>
-              <path fill="#252932" stroke="#ff8748" strokeWidth="3" d="M8 27V19Q9 5 27 5T46 19V27"/>
-              <path fill="#474c57" d="M10 17l2-9 9 5 12 0 10-5 1 12-1 14-16 7-16-7z"/>
-              <path fill="#080c10" d="M12 21l15-4 15 4-2 10-13 5-13-5z"/>
-              <path stroke="#98fff1" strokeWidth="3" d="M17 24l7 3m6 0 7-3"/>
-              <path stroke="#ff8748" strokeWidth="6" strokeLinecap="round" d="M7 21v10m40-10v10"/>
-              <path stroke="#c8cbd0" fill="none" strokeWidth="2" d="M46 31q-2 7-12 6"/>
-              <circle cx="33" cy="37" r="2" fill="white"/>
-            </g>
-          </svg>
-          {playing ? <span className={styles.meter} aria-hidden><i/><i/><i/><i/></span>
-            : <span className="text-xs text-accent">{problem === "failed" ? "Retry" : "▶ Play"}</span>}
-        </button>
-        <button aria-label="Music controls" aria-expanded={open} className="h-11 w-9 text-muted"
-          onClick={() => setOpen(!open)}>{open ? "⌄" : "⋯"}</button>
-      </div>
     </aside>
   );
 }

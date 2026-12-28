@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default async function PhotosPage() {
   const all = await getAlbums();
   const groups = await Promise.all(all.map((a) => getAlbumPhotos(a.id)));
-  const albums = all.filter((_,i)=>groups[i].length);
-  const covers = groups.filter(group=>group.length);
+  const albums = all.filter((_, i) => groups[i].length);
+  const covers = groups.filter((group) => group.length);
 
   return (
     <>
@@ -27,7 +27,10 @@ export default async function PhotosPage() {
         {albums.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {albums.map((a, i) => {
-              const cover = covers[i][0]?.imageUrl;
+              const cover = (
+                covers[i].find((photo) => photo.id === a.coverPhotoId) ??
+                covers[i][0]
+              )?.imageUrl;
               return (
                 <Link
                   key={a.id}
@@ -47,7 +50,8 @@ export default async function PhotosPage() {
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                       <p className="font-medium">{a.title}</p>
                       <p className="font-mono text-xs text-white/60">
-                        {covers[i].length} photo{covers[i].length === 1 ? "" : "s"}
+                        {covers[i].length} photo
+                        {covers[i].length === 1 ? "" : "s"}
                       </p>
                     </div>
                   </div>

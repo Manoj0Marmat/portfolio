@@ -1,3 +1,4 @@
+import { opening, withOpening } from "../opening";
 import { asc, desc, eq } from "drizzle-orm";
 import { getDb } from "./index";
 import {
@@ -30,7 +31,11 @@ export async function getAllProjects(): Promise<Project[]> {
 
 export async function getProjectById(id: string): Promise<Project | null> {
   try {
-    const [row] = await getDb().select().from(projects).where(eq(projects.id, id)).limit(1);
+    const [row] = await getDb()
+      .select()
+      .from(projects)
+      .where(eq(projects.id, id))
+      .limit(1);
     return row ?? null;
   } catch {
     return null;
@@ -47,7 +52,11 @@ export async function getAllPosts(): Promise<Post[]> {
 
 export async function getPostById(id: string): Promise<Post | null> {
   try {
-    const [row] = await getDb().select().from(posts).where(eq(posts.id, id)).limit(1);
+    const [row] = await getDb()
+      .select()
+      .from(posts)
+      .where(eq(posts.id, id))
+      .limit(1);
     return row ?? null;
   } catch {
     return null;
@@ -64,7 +73,11 @@ export async function getAllAlbums(): Promise<Album[]> {
 
 export async function getAlbumById(id: string): Promise<Album | null> {
   try {
-    const [row] = await getDb().select().from(albums).where(eq(albums.id, id)).limit(1);
+    const [row] = await getDb()
+      .select()
+      .from(albums)
+      .where(eq(albums.id, id))
+      .limit(1);
     return row ?? null;
   } catch {
     return null;
@@ -85,7 +98,9 @@ export async function getPhotosByAlbum(albumId: string): Promise<Photo[]> {
 
 export async function getAllTracks(): Promise<Track[]> {
   try {
-    return await getDb().select().from(tracks).orderBy(asc(tracks.sortOrder));
+    return withOpening(
+      await getDb().select().from(tracks).orderBy(asc(tracks.sortOrder)),
+    );
   } catch {
     return [];
   }
@@ -93,8 +108,12 @@ export async function getAllTracks(): Promise<Track[]> {
 
 export async function getTrackById(id: string): Promise<Track | null> {
   try {
-    const [row] = await getDb().select().from(tracks).where(eq(tracks.id, id)).limit(1);
-    return row ?? null;
+    const [row] = await getDb()
+      .select()
+      .from(tracks)
+      .where(eq(tracks.id, id))
+      .limit(1);
+    return row ?? (id === opening.id ? opening : null);
   } catch {
     return null;
   }
@@ -102,7 +121,10 @@ export async function getTrackById(id: string): Promise<Track | null> {
 
 export async function getAllPlaylists(): Promise<Playlist[]> {
   try {
-    return await getDb().select().from(playlists).orderBy(asc(playlists.sortOrder));
+    return await getDb()
+      .select()
+      .from(playlists)
+      .orderBy(asc(playlists.sortOrder));
   } catch {
     return [];
   }
@@ -110,7 +132,11 @@ export async function getAllPlaylists(): Promise<Playlist[]> {
 
 export async function getPlaylistById(id: string): Promise<Playlist | null> {
   try {
-    const [row] = await getDb().select().from(playlists).where(eq(playlists.id, id)).limit(1);
+    const [row] = await getDb()
+      .select()
+      .from(playlists)
+      .where(eq(playlists.id, id))
+      .limit(1);
     return row ?? null;
   } catch {
     return null;

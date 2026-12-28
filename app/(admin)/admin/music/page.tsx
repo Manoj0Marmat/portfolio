@@ -3,13 +3,28 @@ import { getAllPlaylists, getAllTracks } from "@/lib/db/admin";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminMusic() {
-  const [tracks, playlists] = await Promise.all([getAllTracks(), getAllPlaylists()]);
+export default async function AdminMusic({
+  searchParams,
+}: {
+  searchParams: Promise<{ saved?: string }>;
+}) {
+  const { saved } = await searchParams;
+  const [tracks, playlists] = await Promise.all([
+    getAllTracks(),
+    getAllPlaylists(),
+  ]);
 
   return (
     <div className="space-y-12">
+      {saved && (
+        <p role="status" className="text-green-300">
+          Track {saved === "created" ? "added" : "updated"}.
+        </p>
+      )}
       <div className="flex flex-wrap gap-5 text-sm text-accent">
-        <Link href="/admin/settings#music">Set background music and volume →</Link>
+        <Link href="/admin/settings#music">
+          Set background music and volume →
+        </Link>
         <Link href="/music">View music library ↗</Link>
       </div>
       <section>
@@ -34,9 +49,14 @@ export default async function AdminMusic() {
                 >
                   <span className="min-w-0 truncate">
                     {t.title}
-                    {t.artist ? <span className="text-muted"> · {t.artist}</span> : null}
+                    {t.artist ? (
+                      <span className="text-muted"> · {t.artist}</span>
+                    ) : null}
                   </span>
-                  <span className="font-mono text-xs text-muted">{t.license}</span>
+                  <span className="shrink-0 text-xs text-muted">
+                    {t.published ? "Published" : "Hidden"}{" "}
+                    <span className="ml-2 text-accent">Edit →</span>
+                  </span>
                 </Link>
               </li>
             ))
@@ -65,7 +85,9 @@ export default async function AdminMusic() {
                   className="flex items-center justify-between gap-4 p-4 hover:bg-white/[0.03]"
                 >
                   <span className="min-w-0 truncate font-medium">{p.name}</span>
-                  <span className="font-mono text-xs text-accent">{p.category}</span>
+                  <span className="font-mono text-xs text-accent">
+                    {p.category}
+                  </span>
                 </Link>
               </li>
             ))

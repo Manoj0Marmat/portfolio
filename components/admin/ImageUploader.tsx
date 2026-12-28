@@ -1,7 +1,12 @@
 "use client";
 
 import { upload } from "@vercel/blob/client";
-import { formats, maxMediaBytes, mediaPath, serverUploadBytes } from "@/lib/media";
+import {
+  formats,
+  maxMediaBytes,
+  mediaPath,
+  serverUploadBytes,
+} from "@/lib/media";
 
 import { useCallback, useRef, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
@@ -12,10 +17,15 @@ export async function uploadMedia(body: Blob): Promise<string> {
   if (body.size <= serverUploadBytes) {
     const form = new FormData();
     form.set("file", body, "upload." + formats[body.type]);
-    const response = await fetch("/api/upload-file", { method: "POST", body: form });
+    const response = await fetch("/api/upload-file", {
+      method: "POST",
+      body: form,
+    });
     const result = await response.json().catch(() => null);
     if (!response.ok || !result?.url) {
-      throw new Error(result?.error || "Upload server returned HTTP " + response.status);
+      throw new Error(
+        result?.error || "Upload server returned HTTP " + response.status,
+      );
     }
     return result.url;
   }
@@ -53,7 +63,11 @@ async function getCroppedBlob(src: string, crop: Area): Promise<Blob> {
     crop.height,
   );
   return new Promise((res, rej) =>
-    canvas.toBlob((b) => (b ? res(b) : rej(new Error("crop failed"))), "image/jpeg", 0.92),
+    canvas.toBlob(
+      (b) => (b ? res(b) : rej(new Error("crop failed"))),
+      "image/jpeg",
+      0.92,
+    ),
   );
 }
 
@@ -112,7 +126,10 @@ export function ImageUploader({
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
-    if (!Object.hasOwn(formats, file.type) || !file.type.startsWith(kind + "/")) {
+    if (
+      !Object.hasOwn(formats, file.type) ||
+      !file.type.startsWith(kind + "/")
+    ) {
       setErr("Unsupported file format. Choose a supported " + kind + " file.");
       return;
     }
@@ -145,13 +162,26 @@ export function ImageUploader({
 
       {url ? (
         kind === "audio" ? (
-          <audio src={url} onError={() => setErr("Unable to play this audio. Use a direct audio file link.")} onLoadedMetadata={() => setErr("")} controls className="w-full max-w-sm" />
+          <audio
+            preload="metadata"
+            src={url}
+            onError={() =>
+              setErr("Unable to play this audio. Use a direct audio file link.")
+            }
+            onLoadedMetadata={() => setErr("")}
+            controls
+            className="w-full max-w-sm"
+          />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={url}
             alt="preview"
-            onError={() => setErr("Image preview failed. Check that the media URL opens before saving.")}
+            onError={() =>
+              setErr(
+                "Image preview failed. Check that the media URL opens before saving.",
+              )
+            }
             onLoad={() => setErr("")}
             className="h-32 w-full rounded-lg border border-white/10 object-cover sm:w-64"
           />
@@ -160,22 +190,35 @@ export function ImageUploader({
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
+          aria-label={"Upload " + label}
           type="file"
-          accept={accept === "image/*" ? "image/jpeg,image/png,image/webp,image/avif,image/gif" : accept}
+          accept={
+            accept === "image/*"
+              ? "image/jpeg,image/png,image/webp,image/avif,image/gif"
+              : accept
+          }
           onChange={onFile}
           disabled={busy}
-          className="text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-white/10 file:px-3 file:py-1.5 file:text-sm file:text-foreground"
+          className="min-w-0 max-w-full text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-white/10 file:px-3 file:py-1.5 file:text-sm file:text-foreground"
         />
         <input
-          type="text" required={required} inputMode="url" ref={urlInput}
+          aria-label={label + " URL"}
+          type="text"
+          required={required}
+          inputMode="url"
+          ref={urlInput}
           value={url}
-          onChange={(e) => { if (!busy) setUrl(e.target.value); }}
+          onChange={(e) => {
+            if (!busy) setUrl(e.target.value);
+          }}
           placeholder="or paste a URL"
-          className="flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm outline-none focus:border-accent"
+          className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm outline-none focus:border-accent"
         />
       </div>
 
-      <p className="text-xs text-muted">Up to 50 MB. Anyone with the uploaded file link can view it.</p>
+      <p className="text-xs text-muted">
+        Up to 50 MB. Anyone with the uploaded file link can view it.
+      </p>
       {busy ? <p className="text-xs text-accent">Uploading…</p> : null}
       {err ? <p className="text-xs text-red-400">{err}</p> : null}
       <input type="hidden" name={name} value={url} />

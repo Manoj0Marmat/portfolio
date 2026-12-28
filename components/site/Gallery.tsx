@@ -14,7 +14,8 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
 
   const close = useCallback(() => setIdx(null), []);
   const prev = useCallback(
-    () => setIdx((i) => (i === null ? i : (i + photos.length - 1) % photos.length)),
+    () =>
+      setIdx((i) => (i === null ? i : (i + photos.length - 1) % photos.length)),
     [photos.length],
   );
   const next = useCallback(
@@ -37,7 +38,13 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
 
   return (
     <>
-      <div className="columns-2 gap-3 sm:columns-3 [&>*]:mb-3">
+      <div
+        className={
+          photos.length === 1
+            ? "mx-auto max-w-3xl"
+            : "columns-2 gap-3 sm:columns-3 [&>*]:mb-3"
+        }
+      >
         {photos.map((p, i) => (
           <button
             key={p.id}
@@ -50,8 +57,18 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
               src={p.imageUrl}
               alt={p.title ?? ""}
               loading="lazy"
-              className="w-full transition-transform duration-500 hover:scale-[1.03]"
+              className="max-h-[72svh] w-full object-contain transition-transform duration-500 hover:scale-[1.03]"
             />
+            {(p.title || p.caption) && (
+              <span className="block bg-white/5 p-3 text-left">
+                <span className="block font-medium">{p.title}</span>
+                {p.caption && (
+                  <span className="mt-1 block text-sm text-muted">
+                    {p.caption}
+                  </span>
+                )}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -80,7 +97,10 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           >
             ‹
           </button>
-          <figure className="max-h-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+          <figure
+            className="max-h-full max-w-4xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={active.imageUrl}
@@ -89,8 +109,12 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
             />
             {active.title || active.caption ? (
               <figcaption className="mt-3 text-center text-sm text-white/70">
-                {active.title ? <span className="font-medium">{active.title}</span> : null}
-                {active.caption ? <span className="block text-white/50">{active.caption}</span> : null}
+                {active.title ? (
+                  <span className="font-medium">{active.title}</span>
+                ) : null}
+                {active.caption ? (
+                  <span className="block text-white/50">{active.caption}</span>
+                ) : null}
               </figcaption>
             ) : null}
           </figure>

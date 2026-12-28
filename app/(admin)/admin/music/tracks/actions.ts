@@ -1,5 +1,6 @@
 "use server";
 
+import { opening } from "@/lib/opening";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -17,7 +18,7 @@ function parse(fd: FormData) {
     audioUrl: reqStr(fd, "audioUrl"),
     coverUrl: str(fd, "coverUrl"),
     durationSec: duration > 0 ? duration : null,
-    license: reqStr(fd, "license") || "owned",
+    license: reqStr(fd, "license"),
     licenseUrl: str(fd, "licenseUrl"),
     attribution: str(fd, "attribution"),
     sortOrder: num(fd, "sortOrder"),
@@ -33,27 +34,41 @@ function rev() {
 export async function createTrack(fd: FormData) {
   await requireOwner();
   const d = parse(fd);
-  if (!d.title || !d.audioUrl) throw new Error("Title and audio URL are required.");
+  if (!d.title || !d.audioUrl)
+    throw new Error("Title and audio URL are required.");
   if (!d.license) throw new Error("A license is required for public audio.");
   await getDb().insert(tracks).values(d);
   rev();
-  redirect("/admin/music");
+  redirect("/admin/music?saved=created");
 }
 
 export async function updateTrack(id: string, fd: FormData) {
   await requireOwner();
   const d = parse(fd);
-  if (!d.title || !d.audioUrl) throw new Error("Title and audio URL are required.");
-  await getDb()
-    .update(tracks)
-    .set({ ...d, updatedAt: new Date() })
-    .where(eq(tracks.id, id));
+  if (!d.title || !d.audioUrl)
+    throw new Error("Title and audio URL are required.");
+  if (!d.license) throw new Error("A license is required.");
+  if (id === opening.id) {
+    await getDb()
+      .insert(tracks)
+      .values({ ...d, id })
+      .onConflictDoUpdate({
+        target: tracks.id,
+        set: { ...d, updatedAt: new Date() },
+      });
+  } else
+    await getDb()
+      .update(tracks)
+      .set({ ...d, updatedAt: new Date() })
+      .where(eq(tracks.id, id));
   rev();
-  redirect("/admin/music");
+  redirect("/admin/music?saved=updated");
 }
 
 export async function deleteTrack(id: string) {
   await requireOwner();
+  if (id === opening.id)
+    throw new Error("Unpublish the bundled track instead.");
   await getDb().delete(tracks).where(eq(tracks.id, id));
   rev();
   redirect("/admin/music");

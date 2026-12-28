@@ -1,3 +1,4 @@
+import { opening } from "@/lib/opening";
 import { Howl } from "howler";
 import { create } from "zustand";
 import type { Track } from "@/lib/db/schema";
@@ -65,6 +66,7 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
     set({ problem: null, isPlaying: false, currentTime: 0, duration: 0 });
     const sound = new Howl({
       src: [track.audioUrl],
+      preload: autoplay ? true : "metadata",
       html5: true, // stream large files; enables Range requests (R2)
       volume,
       onplayerror: () => {
@@ -75,7 +77,11 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
       },
       onplay: () => {
         if (howl !== sound) return;
-        set({ problem: null, isPlaying: true, duration: howl?.duration() ?? 0 });
+        set({
+          problem: null,
+          isPlaying: true,
+          duration: howl?.duration() ?? 0,
+        });
         startRaf();
       },
       onpause: () => {
@@ -83,9 +89,15 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
         set({ isPlaying: false });
         stopRaf();
       },
-      onstop: () => { if (howl === sound) set({ isPlaying: false }); },
-      onend: () => { if (howl === sound) get().next(); },
-      onload: () => { if (howl === sound) set({ duration: sound.duration() }); },
+      onstop: () => {
+        if (howl === sound) set({ isPlaying: false });
+      },
+      onend: () => {
+        if (howl === sound) get().next();
+      },
+      onload: () => {
+        if (howl === sound) set({ duration: sound.duration() });
+      },
     });
     howl = sound;
     if (autoplay) sound.play();
@@ -119,7 +131,14 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
       const old = howl;
       howl = null;
       old?.unload();
-      set({ tracks: [], index: 0, isPlaying: false, problem: null, currentTime: 0, duration: 0 });
+      set({
+        tracks: [],
+        index: 0,
+        isPlaying: false,
+        problem: null,
+        currentTime: 0,
+        duration: 0,
+      });
     },
 
     toggle: () => {
@@ -128,7 +147,10 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
         return;
       }
       if (howl.playing()) howl.pause();
-      else { set({ problem: null }); howl.play(); }
+      else {
+        set({ problem: null });
+        howl.play();
+      }
     },
 
     next: () => {
@@ -141,7 +163,10 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
     prev: () => {
       const { tracks, index } = get();
       if (tracks.length === 0) return;
-      set({ index: (index + tracks.length - 1) % tracks.length, currentTime: 0 });
+      set({
+        index: (index + tracks.length - 1) % tracks.length,
+        currentTime: 0,
+      });
       playIndex(true);
     },
 
@@ -161,13 +186,15 @@ export const usePlayer = create<PlayerState & PlayerActions>((set, get) => {
     toggleFavorite: (id) => {
       const { favorites } = get();
       const has = favorites.includes(id);
-      const nextFav = has ? favorites.filter((f) => f !== id) : [...favorites, id];
+      const nextFav = has
+        ? favorites.filter((f) => f !== id)
+        : [...favorites, id];
       set({ favorites: nextFav });
       try {
         localStorage.setItem("player:favorites", JSON.stringify(nextFav));
       } catch {}
       // Cross-device sync (owner only; non-owners get 401 and we ignore it).
-      if (id === "opening-1") return;
+      if (id === opening.id) return;
       fetch("/api/favorites", {
         method: "POST",
         headers: { "content-type": "application/json" },

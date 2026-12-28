@@ -1,4 +1,4 @@
-import { opening } from "@/lib/opening";
+import { opening, withOpening } from "@/lib/opening";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import {
   FALLBACK_ABOUT,
@@ -50,6 +50,8 @@ export function getSettings(): Promise<SiteSettings> {
   return safe(async () => {
     const [row] = await getDb().select().from(siteSettings).limit(1);
     if (!row) return FALLBACK_SETTINGS;
+    if (row.flourishes.ambientTrackId === "opening-1")
+      row.flourishes.ambientTrackId = opening.id;
     // Older records predate track selection. Preserve an explicit playlist.
     if (row.flourishes.ambientTrackId === undefined && !row.ambientPlaylistId) {
       // The legacy flag controlled a welcome screen, not automatic playback.
@@ -96,7 +98,9 @@ export function getFeaturedProjects(): Promise<Project[]> {
       getDb()
         .select()
         .from(projects)
-        .where(and(eq(projects.status, "published"), eq(projects.featured, true)))
+        .where(
+          and(eq(projects.status, "published"), eq(projects.featured, true)),
+        )
         .orderBy(asc(projects.sortOrder)),
     [],
   );
@@ -105,7 +109,13 @@ export function getFeaturedProjects(): Promise<Project[]> {
 export function getProjectsByIds(ids: string[]): Promise<Project[]> {
   if (ids.length === 0) return Promise.resolve([]);
   return safe(
-    () => getDb().select().from(projects).where(and(inArray(projects.id, ids), eq(projects.status, "published"))),
+    () =>
+      getDb()
+        .select()
+        .from(projects)
+        .where(
+          and(inArray(projects.id, ids), eq(projects.status, "published")),
+        ),
     [],
   );
 }
@@ -137,7 +147,11 @@ export function getPublishedPosts(): Promise<Post[]> {
 
 export function getPost(slug: string): Promise<Post | null> {
   return safe(async () => {
-    const [row] = await getDb().select().from(posts).where(and(eq(posts.slug, slug), eq(posts.status, "published"))).limit(1);
+    const [row] = await getDb()
+      .select()
+      .from(posts)
+      .where(and(eq(posts.slug, slug), eq(posts.status, "published")))
+      .limit(1);
     return row ?? null;
   }, null);
 }
@@ -158,7 +172,11 @@ export function getAlbums(): Promise<Album[]> {
 
 export function getAlbum(slug: string): Promise<Album | null> {
   return safe(async () => {
-    const [row] = await getDb().select().from(albums).where(and(eq(albums.slug, slug), eq(albums.published, true))).limit(1);
+    const [row] = await getDb()
+      .select()
+      .from(albums)
+      .where(and(eq(albums.slug, slug), eq(albums.published, true)))
+      .limit(1);
     return row ?? null;
   }, null);
 }
@@ -221,11 +239,16 @@ export async function getPlaylistsWithTracks(): Promise<
       id: p.id,
       name: p.name,
       category: p.category,
-      tracks: (await getPlaylistTracks(p.id)).filter(t => t.published),
+      tracks: (await getPlaylistTracks(p.id)).filter((t) => t.published),
     })),
   );
   if (published.length) {
-    withTracks.push({ id: "library", name: "All tracks", category: "Library", tracks: published });
+    withTracks.push({
+      id: "library",
+      name: "All tracks",
+      category: "Library",
+      tracks: published,
+    });
   }
   return withTracks.filter((p) => p.tracks.length > 0);
 }
@@ -236,11 +259,11 @@ export async function getTracks(): Promise<Track[]> {
       getDb()
         .select()
         .from(tracks)
-        .where(eq(tracks.published, true))
+
         .orderBy(asc(tracks.sortOrder)),
     [],
   );
-  return [opening, ...published];
+  return withOpening(published).filter((t) => t.published);
 }
 
 /* ── mutations (public) ────────────────────────────────────── */
