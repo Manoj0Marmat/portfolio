@@ -115,15 +115,16 @@ body.konami {
   .public-cv header a[href^="https"]::after {content:attr(href);font-size:9pt;text-transform:none}
 }
 
+html[data-light] { background: var(--background); }
 html[data-light] body { isolation: isolate; }
 html[data-light="day"] {
   --background: #f8f7f2;
   --foreground: #192432;
   --muted: #445467;
   --accent: #ac410c;
-  color-scheme: light;
+  color-scheme: only light;
 }
-html[data-light="night"] { --background: #090e1a; }
+html[data-light="night"] { color-scheme: only dark; --background: #090e1a; }
 html[data-light="day"] :is(header,main,footer) [class*="border-white"],
 html[data-light="day"] header { border-color: #23354936; }
 html[data-light="day"] .prose {

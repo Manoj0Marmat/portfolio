@@ -17,7 +17,8 @@
   position: absolute;
   overflow: hidden;
   clip-path: polygon(0 12%, 15% 0, 100% 0, 100% 88%, 85% 100%, 0 100%);
-  background: #191919;
+  background: transparent;
+  max-width: 100%;
 }
 .photo img, .light {
   position: absolute;
@@ -28,6 +29,8 @@
   object-position: center top;
   pointer-events: none;
 }
+.photo img:first-child { position: relative; display: block; width: auto; height: auto; max-width: 100%; max-height: 100cqw; }
+.stage { container-type: inline-size; }
 .photo img { filter: saturate(.64) contrast(1.04); }
 .photo .lens {
   mask-image: radial-gradient(circle at var(--x) var(--y), black 10%, transparent 36%);
@@ -71,3 +74,23 @@
 }
 
 .label { color: var(--background); }
+
+/* Keep the portrait intact in daylight. Put the effect around the image. */
+:global(html[data-light="day"]) .hero .photo {
+  clip-path: none;
+  border-radius: 20px;
+  box-shadow: 0 16px 44px #724c2724, 0 0 0 5px #ffffffa6;
+}
+:global(html[data-light="day"]) .hero .photo img:first-child {
+  filter: brightness(1.22) contrast(.88) saturate(.95);
+}
+:global(html[data-light="day"]) .hero :is(.light, .lens, .label) {
+  display: none;
+}
+:global(html[data-light="day"]) .stage::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background: radial-gradient(ellipse, #ffca8f66, transparent 68%);
+  pointer-events: none;
+}

@@ -25,13 +25,15 @@ export function LenisProvider({ children }: { children: ReactNode }) {
 
     // Reveal anything tagged [data-reveal] as it scrolls into view.
     const ctx = gsap.context(() => {
-      gsap.set("[data-reveal]", { y: 24, opacity: 0 });
-      ScrollTrigger.batch("[data-reveal]", {
-        start: "top 88%",
+      const upcoming = gsap.utils.toArray<HTMLElement>("[data-reveal]")
+        .filter((el) => el.getBoundingClientRect().top >= window.innerHeight);
+      ScrollTrigger.batch(upcoming, {
+        start: "top 95%",
+        once: true,
         onEnter: (els) =>
-          gsap.to(els, {
-            y: 0,
-            opacity: 1,
+          gsap.from(els, {
+            y: 12,
+            opacity: 0.85,
             duration: 0.7,
             stagger: 0.08,
             ease: "power3.out",

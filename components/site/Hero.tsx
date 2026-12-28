@@ -9,14 +9,13 @@ export function Hero({ settings }: { settings: SiteSettings }) {
   const hasPhoto = Boolean(settings.heroPhotoUrl);
 
   return (
-    <section className="relative flex min-h-[76svh] items-center overflow-hidden pt-12 pb-12 lg:py-20">
+    <section className="relative flex min-h-[76svh] items-center overflow-hidden pt-6 sm:pt-12 pb-12 lg:py-20">
       <Container
-        className={`grid grid-cols-1 items-center gap-7 lg:gap-12 ${hasPhoto ? "lg:grid-cols-2" : ""}`}
+        className={`grid grid-cols-1 items-center gap-5 sm:gap-7 lg:gap-12 ${hasPhoto ? "lg:grid-cols-2" : ""}`}
       >
         {hasPhoto ? (
           <div
-            data-reveal
-            className="order-1 mx-auto w-full max-w-[18rem] sm:max-w-sm lg:order-2 lg:mx-0 lg:max-w-md lg:justify-self-end"
+            className="order-1 mx-auto w-full max-w-[min(29svh,18rem)] sm:max-w-sm lg:order-2 lg:mx-0 lg:max-w-md lg:justify-self-end"
           >
             <HeroSwitcher
               photoUrl={settings.heroPhotoUrl as string}
@@ -28,17 +27,16 @@ export function Hero({ settings }: { settings: SiteSettings }) {
           </div>
         ) : null}
 
-        <div className="order-2 flex flex-col gap-6 lg:order-1">
+        <div className="order-2 flex flex-col gap-4 sm:gap-6 lg:order-1">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
             <span className="text-accent">01 /</span> {settings.tagline || SITE.role}
           </p>
           <h1
-            data-reveal
             className="text-balance text-6xl font-semibold leading-[0.96] tracking-[-0.065em] sm:text-7xl lg:text-[5.8rem]"
           >
             {settings.siteTitle}<span className="text-accent">.</span>
           </h1>
-          <p data-reveal className="max-w-xl text-pretty text-base leading-7 text-muted sm:text-lg">
+          <p className="max-w-xl text-pretty text-base leading-7 text-muted sm:text-lg">
             {settings.formalSummary || settings.seoDescription}
           </p>
 

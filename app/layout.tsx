@@ -47,8 +47,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function () {
+            if (/^\\/admin(?:\\/|$)/.test(location.pathname)) return;
+            var h = new Date().getHours(), day = h >= 6 && h < 19;
+            try {
+              var theme = localStorage.getItem("portfolio:theme");
+              if (theme === "Day" || theme === "Night") day = theme === "Day";
+              else {
+                var last = JSON.parse(sessionStorage.getItem("portfolio:sky"));
+                if (last && last.until > Date.now() && typeof last.daylight === "boolean")
+                  day = last.daylight;
+              }
+            } catch {}
+            document.documentElement.dataset.light = day ? "day" : "night";
+          })();
+        ` }} />
+      </head>
       <body className="bg-background text-foreground min-h-full flex flex-col">
         {children}
         <Analytics />

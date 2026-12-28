@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { scenes, type Scene } from "@/lib/weather";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import s from "./Weather.module.css";
@@ -63,23 +63,36 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
       const saved = localStorage.getItem(themeKey);
       if (saved === "Day" || saved === "Night") setTheme(saved);
     } catch {}
+    try {
+      const last = JSON.parse(sessionStorage.getItem("portfolio:sky") ?? "null");
+      if (last?.until > Date.now() && Object.hasOwn(scenes, last.scene)) {
+        setLive(last.scene);
+        if (typeof last.daylight === "boolean") setDaylight(last.daylight);
+      }
+    } catch {}
     updateClock();
     setMode(Object.hasOwn(choices, value) ? (value as Mode) : "auto");
     });
     return ()=>{ clearInterval(timer); cancelAnimationFrame(frame); };
   }, []);
+  const ready = mode !== null;
   useEffect(() => {
-
+    if (!ready) return;
     const controller = new AbortController();
+    let latest = 0;
     async function refresh() {
       if (document.hidden) return;
+      const request = ++latest;
       try {
         const { scene, daylight } = await (
           await fetch("/api/weather", { signal: controller.signal })
         ).json();
-        if (!controller.signal.aborted) {
-          setLive(Object.hasOwn(scenes, scene) ? scene : null);
+        if (request === latest && !controller.signal.aborted && Object.hasOwn(scenes, scene)) {
+          setLive(scene);
           setDaylight(typeof daylight === "boolean" ? daylight : null);
+          try {
+            sessionStorage.setItem("portfolio:sky", JSON.stringify({ scene, daylight, until: Date.now() + 900000 }));
+          } catch {}
         }
       } catch {
         /* keep the last known condition */
@@ -93,9 +106,9 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
       controller.abort();
       clearInterval(interval);
     };
-  }, []);
+  }, [ready]);
   const day = theme === "Auto" ? (daylight ?? fallback === "sun") : theme === "Day";
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!mode) return;
     document.documentElement.dataset.light = day ? "day" : "night";
     return () => { delete document.documentElement.dataset.light; };

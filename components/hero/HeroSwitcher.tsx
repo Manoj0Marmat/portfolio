@@ -17,7 +17,6 @@ export function HeroSwitcher({
   pinned: string | null;
 }) {
   const [selection, select] = useState<PhotoEffect>();
-  const [ratio, setRatio] = useState(0.8);
   const [failed, setFailed] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -29,7 +28,12 @@ export function HeroSwitcher({
     if (mode !== "random") return;
     const choices = effectKeys.filter((key) => enabled[key]);
     const id = requestAnimationFrame(() => {
-      const pick = choices[Math.floor(Math.random() * choices.length)];
+      let pick = choices[Math.floor(Math.random() * choices.length)];
+      try {
+        const saved = sessionStorage.getItem("portfolio:portrait");
+        if (isEffect(saved) && choices.includes(saved)) pick = saved;
+        if (pick) sessionStorage.setItem("portfolio:portrait", pick);
+      } catch {}
       select((previous) => previous ?? pick);
     });
     return () => cancelAnimationFrame(id);
@@ -47,9 +51,6 @@ export function HeroSwitcher({
 
   if (failed) return <div className="text-center text-8xl font-bold text-accent">MM</div>;
 
-  // Fit wide photos across the stage and keep the top of tall portraits intact.
-  const width = Math.min(94, Math.max(70, 94 * ratio));
-  const height = Math.min(94, width / ratio);
   const original = current === "original" || current === "ascii";
   return (
     <div className={styles.hero} data-effect={original ? "original" : current}>
@@ -67,14 +68,10 @@ export function HeroSwitcher({
         }}
       >
         {!original && <div className={styles.grid} aria-hidden />}
-        <div className={styles.photo} style={{
-          width: original ? "100%" : width + "%",
-          height: original ? "100%" : height + "%",
-        }}>
+        <div className={styles.photo}>
           {/* Native image supports arbitrary owner-provided URLs without canvas CORS. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={photoUrl} alt={name} fetchPriority="high"
-            onLoad={({ currentTarget: img }) => setRatio(img.naturalWidth / img.naturalHeight)}
             onError={() => setFailed(true)} />
           {!original && <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
