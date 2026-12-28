@@ -1,6 +1,7 @@
 import { compiler } from "./compiler.mjs";
 import { sqlRunner } from "./sql-runner.mjs";
-self.onmessage = async ({ data: { source, index, count, setups } }) => {
+// Leave onmessage unset so .NET detects a standalone Web Worker, not a pthread.
+self.addEventListener("message", async ({ data: { source, index, count, setups } }) => {
   try {
     let run;
     if (index < 21) {
@@ -11,6 +12,7 @@ self.onmessage = async ({ data: { source, index, count, setups } }) => {
       const bytes = await new Response(
         pack.body.pipeThrough(new DecompressionStream("gzip")),
       ).arrayBuffer();
+      self.postMessage({progress:"Starting .NET…"});
       const cs = await compiler(new Uint8Array(bytes), manifest);
       self.postMessage({ progress: "Compiling C#…" });
       const error = cs.Compile(source);
@@ -35,4 +37,4 @@ self.onmessage = async ({ data: { source, index, count, setups } }) => {
   } catch (e) {
     self.postMessage({ error: String(e).slice(0, 1600) });
   }
-};
+}, {once:true});

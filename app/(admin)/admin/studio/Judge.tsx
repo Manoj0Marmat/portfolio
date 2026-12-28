@@ -30,7 +30,7 @@ export function Judge({
   function start(count: number) {
     fail("");
     display([]);
-    const worker = new Worker("/judge.mjs", { type: "module" });
+    const worker = new Worker("/judge.mjs?v=2", { type: "module" });
     status(
       index < 21 ? "Preparing .NET (15 MB on first run)…" : "Preparing SQLite…",
     );
