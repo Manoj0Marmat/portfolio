@@ -7,7 +7,6 @@
   contain: strict;
   --tint: #92b7db;
   --speed: 12s;
-  --motion: drift;
   mask-image: linear-gradient(
     90deg,
     #000 0%,
@@ -42,7 +41,7 @@
   background: var(--tint);
   border-radius: 50%;
   scale: var(--size);
-  animation: var(--motion) calc(var(--speed) * var(--pace)) linear infinite;
+  animation: drift calc(var(--speed) * var(--pace)) linear infinite;
 }
 .sky[data-scene="snow"] {
   --tint: #dcf6ff;
@@ -55,7 +54,6 @@
 }
 .sky:is([data-scene="rain"], [data-scene="storm"]) {
   --tint: #9cc8ee;
-  --motion: shower;
   --speed: 1.8s;
 }
 .sky[data-scene="storm"] {
@@ -63,6 +61,7 @@
   --tint: #aaa6da;
 }
 .sky:is([data-scene="rain"], [data-scene="storm"]) i {
+  animation-name: shower;
   width: 1px;
   height: 23px;
   rotate: 11deg;
@@ -99,11 +98,11 @@
   box-shadow: 0 0 8px currentColor;
 }
 .sky[data-scene="night"] {
-  --motion: twinkle;
   --tint: #949efa;
   --speed: 8s;
 }
 .sky[data-scene="night"] i {
+  animation-name: twinkle;
   top: var(--y);
   width: 2px;
   height: 2px;
