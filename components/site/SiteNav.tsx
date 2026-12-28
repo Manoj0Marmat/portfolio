@@ -18,7 +18,7 @@ export function SiteNav() {
   return (
     <>
     <div aria-hidden className="h-20 shrink-0" />
-    <header className="fixed left-1/2 top-3 z-40 w-[calc(100%-2rem)] max-w-[710px] -translate-x-1/2 rounded-2xl border border-white/15 bg-neutral-950/85 shadow-xl backdrop-blur-xl">
+    <header className="fixed left-1/2 top-3 z-40 w-[calc(100%-2rem)] max-w-[710px] -translate-x-1/2 rounded-2xl border border-white/15 bg-background/90 shadow-xl backdrop-blur-xl">
       <nav className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-5">
         <Link
           ref={logoRef}

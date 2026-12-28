@@ -46,3 +46,6 @@
 .map:hover { border-color: #ff9955; }
 @media (max-width: 980px) { .map { display: none; } }
 @media print { .map, .field { display: none; } }
+
+:global(html[data-light]) .field { background: none; }
+:global(html[data-light]) .field::before { opacity: .28; }

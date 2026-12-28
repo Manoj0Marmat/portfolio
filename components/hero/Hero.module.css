@@ -51,15 +51,6 @@
   background: var(--accent);
   color: #111;
 }
-.hero[data-effect="ascii"] .lens {
-  mask-image: repeating-linear-gradient(115deg, black 0 4%, transparent 4% 12%);
-  transform: translateX(1.8%);
-  mix-blend-mode: lighten;
-}
-.hero[data-effect="ascii"] .light {
-  background: linear-gradient(115deg, transparent 38%, #ff8b4138, transparent 55%);
-  animation: scan 7s ease-in-out infinite alternate;
-}
 .hero[data-effect="terminal"] .photo img { filter: grayscale(1) contrast(1.1); }
 .hero[data-effect="terminal"] .photo .lens { filter: none; transform: none; }
 .hero[data-effect="terminal"] .light {
@@ -73,9 +64,10 @@
 .hero[data-effect="original"] .photo { clip-path: none; background: transparent; }
 .hero[data-effect="original"] img { object-fit: contain; object-position: center; filter: none; }
 @keyframes pulse { to { transform: scale(1.4); opacity: .15; } }
-@keyframes scan { from { transform: translateX(-45%); } to { transform: translateX(45%); } }
 @keyframes drift { to { background-position: 12px -24px; } }
 .stage[data-paused] .light { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .hero .stage .light { animation: none; }
 }
+
+.label { color: var(--background); }

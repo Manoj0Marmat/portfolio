@@ -50,9 +50,9 @@ export function HeroSwitcher({
   // Fit wide photos across the stage and keep the top of tall portraits intact.
   const width = Math.min(94, Math.max(70, 94 * ratio));
   const height = Math.min(94, width / ratio);
-  const original = current === "original";
+  const original = current === "original" || current === "ascii";
   return (
-    <div className={styles.hero} data-effect={current}>
+    <div className={styles.hero} data-effect={original ? "original" : current}>
       <div ref={stage} className={styles.stage}
         onPointerMove={(event) => {
           if (reduced || original) return;

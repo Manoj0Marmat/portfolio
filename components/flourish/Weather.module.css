@@ -10,9 +10,9 @@
   mask-image: linear-gradient(
     90deg,
     #000 0%,
-    #0009 24%,
-    #0006 50%,
-    #0009 76%,
+    #000d 24%,
+    #0007 50%,
+    #000d 76%,
     #000
   );
 }
@@ -22,12 +22,12 @@
   background:
     radial-gradient(
       ellipse 68% 82% at 99% 0%,
-      color-mix(in srgb, var(--tint) 14%, transparent),
+      color-mix(in srgb, var(--tint) 32%, transparent),
       transparent 85%
     ),
     radial-gradient(
       ellipse 40% 60% at 0% 100%,
-      color-mix(in srgb, var(--tint) 6%, transparent),
+      color-mix(in srgb, var(--tint) 16%, transparent),
       transparent
     );
 }
@@ -48,8 +48,8 @@
   --speed: 15s;
 }
 .sky[data-scene="snow"] i {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   box-shadow: 0 0 5px #d8f4ff88;
 }
 .sky:is([data-scene="rain"], [data-scene="storm"]) {
@@ -63,7 +63,7 @@
 .sky:is([data-scene="rain"], [data-scene="storm"]) i {
   animation-name: shower;
   width: 1px;
-  height: 23px;
+  height: 34px;
   rotate: 11deg;
   background: linear-gradient(transparent, var(--tint));
   border-radius: 1px;
@@ -81,7 +81,7 @@
   background:
     radial-gradient(
       circle at 85% -5%,
-      color-mix(in srgb, var(--tint) 28%, transparent),
+      color-mix(in srgb, var(--tint) 52%, transparent),
       transparent 34%
     ),
     linear-gradient(
@@ -123,8 +123,8 @@
 }
 .sky:is([data-scene="spring"], [data-scene="autumn"], [data-scene="winter"]) i,
 .sky[data-scene="heat"] i:nth-child(4n) {
-  width: 7px;
-  height: 14px;
+  width: 10px;
+  height: 18px;
   border-radius: 100% 0 100% 0;
   background: linear-gradient(
     60deg,
@@ -156,7 +156,7 @@
   left: 0;
   --speed: 52s;
   animation-name: breeze;
-  background: radial-gradient(ellipse, #cedfff40, transparent 70%);
+  background: radial-gradient(ellipse, #aac5e18a, transparent 70%);
 }
 .sky[data-scene="cloud"] i {
   top: calc(var(--y) * 0.32 - 12vh);
@@ -270,7 +270,7 @@
   color: #ffad79;
 }
 @media (max-width: 700px) {
-  .sky i:nth-child(even) {
+  .sky i:nth-child(3n) {
     display: none;
   }
   .sky[data-scene="winter"] i:nth-child(4n) {
@@ -286,5 +286,44 @@
   .sky,
   .control {
     display: none;
+  }
+}
+
+:global(html[data-light="day"]) .sky:is([data-scene="rain"], [data-scene="storm"], [data-scene="snow"], [data-scene="winter"], [data-scene="fog"], [data-scene="cloud"]) {
+  --tint: #477fae;
+  background: linear-gradient(#94b9da66, transparent 75%);
+}
+:global(html[data-light="day"]) .sky[data-scene="snow"] i {
+  background: white;
+  box-shadow: 0 1px 5px #346991aa;
+}
+:global(html[data-light="day"]) .sky[data-scene="winter"] i:nth-child(even) {
+  background: linear-gradient(90deg, transparent, #5483aa, transparent);
+}
+.sky:is([data-scene="sun"], [data-scene="heat"], [data-scene="night"])::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  right: 7%;
+  width: clamp(46px, 5vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffdf0, #ffcf62);
+  box-shadow: 0 0 44px 16px #ffc34b88, 0 0 130px 65px #ffd16b44;
+}
+.sky[data-scene="night"]::after {
+  background: transparent;
+  box-shadow: inset -13px -6px 1px #e2efff;
+  filter: drop-shadow(0 0 15px #a1bfff99);
+}
+.sky[data-scene="night"] i:nth-child(9n) {
+  width: 7px;
+  height: 7px;
+  clip-path: polygon(50% 0, 62% 39%, 100% 50%, 62% 61%, 50% 100%, 38% 61%, 0 50%, 38% 39%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky i:nth-child(3n+1) {
+    display: block !important;
+    animation-play-state: paused;
   }
 }

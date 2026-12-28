@@ -7,17 +7,17 @@ type Mode = Scene | "auto" | "off";
 const key = "portfolio:weather";
 const choices = { auto: "Local weather", ...scenes, off: "Off" };
 const counts = {
-  rain: 57,
-  storm: 76,
-  snow: 44,
+  rain: 102,
+  storm: 128,
+  snow: 78,
   heat: 17,
   winter: 14,
   autumn: 13,
   spring: 16,
   cloud: 4,
   fog: 5,
-  sun: 12,
-  night: 38,
+  sun: 32,
+  night: 104,
 };
 function Backdrop({ scene }: { scene: Scene }) {
   return (
@@ -30,8 +30,8 @@ function Backdrop({ scene }: { scene: Scene }) {
           "--x": (100 * seed(1)).toFixed(2) + "vw",
           "--y": (94 * seed(2)).toFixed(2) + "dvh",
           "--pace": (0.74 + 0.7 * seed(3)).toFixed(3),
-          "--size": (0.55 + 0.9 * seed(4)).toFixed(3),
-          "--fade": (0.14 + 0.32 * seed(5)).toFixed(3),
+          "--size": (0.78 + 0.95 * seed(4)).toFixed(3),
+          "--fade": (0.38 + 0.46 * seed(5)).toFixed(3),
           animationDelay: "-" + (seed(6) * 60).toFixed(1) + "s",
         } as CSSProperties;
         return <i key={i} style={style} />;
@@ -43,43 +43,58 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
   const [mode, setMode] = useState<Mode | null>(null);
   const [live, setLive] = useState<Scene | null>(null);
   const [fallback, setFallback] = useState<Scene>("cloud");
+  const [daylight, setDaylight] = useState<boolean | null>(null);
   const [open, toggle] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   useEffect(() => {
+    function updateClock() {
+      const hour = new Date().getHours();
+      setFallback(hour < 6 || hour >= 19 ? "night" : "sun");
+    }
+    const timer = setInterval(updateClock, 60000);
     const frame=requestAnimationFrame(()=>{
     let value = "auto";
     try {
       value = localStorage.getItem(key) ?? "auto";
     } catch {}
-    const hour = new Date().getHours();
-    setFallback(hour < 6 || hour >= 19 ? "night" : "sun");
+    updateClock();
     setMode(Object.hasOwn(choices, value) ? (value as Mode) : "auto");
     });
-    return ()=>cancelAnimationFrame(frame);
+    return ()=>{ clearInterval(timer); cancelAnimationFrame(frame); };
   }, []);
   useEffect(() => {
-    if (mode !== "auto") return;
+
     const controller = new AbortController();
     async function refresh() {
       if (document.hidden) return;
       try {
-        const { scene } = await (
+        const { scene, daylight } = await (
           await fetch("/api/weather", { signal: controller.signal })
         ).json();
-        if (!controller.signal.aborted)
+        if (!controller.signal.aborted) {
           setLive(Object.hasOwn(scenes, scene) ? scene : null);
+          setDaylight(typeof daylight === "boolean" ? daylight : null);
+        }
       } catch {
         /* keep the last known condition */
       }
     }
+    document.addEventListener("visibilitychange", refresh);
     void refresh();
-    const interval = setInterval(refresh, 30 * 60 * 1000);
+    const interval = setInterval(refresh, 15 * 60 * 1000);
     return () => {
+      document.removeEventListener("visibilitychange", refresh);
       controller.abort();
       clearInterval(interval);
     };
-  }, [mode]);
+  }, []);
+  const day = mode === "night" ? false : mode === "sun" || mode === "heat" ? true : (daylight ?? fallback === "sun");
+  useEffect(() => {
+    if (!mode) return;
+    document.documentElement.dataset.light = day ? "day" : "night";
+    return () => { delete document.documentElement.dataset.light; };
+  }, [day, mode]);
   useEffect(() => {
     if (!open) return;
     const outside = (e: PointerEvent) => {
@@ -134,6 +149,7 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
                   : "Using local time until weather is available"}
               </p>
             )}
+            <p>{day ? "Daylight" : "Night"} theme · {scene === "off" ? "Effects off" : scenes[scene]}</p>
             {reduced && <p>Motion is reduced on this device.</p>}
             <p>
               Local weather uses an approximate area from your network. Data by{" "}

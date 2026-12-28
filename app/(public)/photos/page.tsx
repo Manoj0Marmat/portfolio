@@ -46,7 +46,7 @@ export default async function PhotosPage() {
                         title={a.title}
                       />
                     )}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
                       <p className="font-medium">{a.title}</p>
                       <p className="font-mono text-xs text-white/60">
                         {covers[i].length} item

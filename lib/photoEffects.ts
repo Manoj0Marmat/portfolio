@@ -1,6 +1,6 @@
 export const photoEffects = {
   webgl: "Ripple",
-  ascii: "Prism",
+  ascii: "Natural portrait",
   terminal: "Eclipse",
   particle: "Stardust",
 };

@@ -1,8 +1,8 @@
 import { coarse, sceneFor, type Scene } from "@/lib/weather";
 
-function result(scene: Scene | null) {
+function result(scene: Scene | null, daylight: boolean | null = null) {
   return Response.json(
-    { scene },
+    { scene, daylight },
     { headers: { "Cache-Control": "private, no-store" } },
   );
 }
@@ -23,7 +23,9 @@ export async function GET(request: Request) {
       { next: { revalidate: 900 }, signal: AbortSignal.timeout(4500) },
     );
     if (!response.ok) return result(null);
-    return result(sceneFor((await response.json()).current, lat));
+    const { current } = await response.json();
+    const scene = sceneFor(current, lat);
+    return result(scene, scene ? current.is_day === 1 : null);
   } catch {
     return result(null);
   }

@@ -114,3 +114,23 @@ body.konami {
   .public-cv header a[href^="https"] {font-size:0}
   .public-cv header a[href^="https"]::after {content:attr(href);font-size:9pt;text-transform:none}
 }
+
+html[data-light] body { isolation: isolate; }
+html[data-light="day"] {
+  --background: #f8f7f2;
+  --foreground: #192432;
+  --muted: #445467;
+  --accent: #ac410c;
+  color-scheme: light;
+}
+html[data-light="night"] { --background: #090e1a; }
+html[data-light="day"] :is(header,main,footer) [class*="border-white"],
+html[data-light="day"] header { border-color: #23354936; }
+html[data-light="day"] .prose {
+  --tw-prose-body: #344256;
+  --tw-prose-headings: #172231;
+  --tw-prose-bold: #172231;
+  --tw-prose-code: #172231;
+  --tw-prose-quotes: #344256;
+  --tw-prose-links: #a43b09;
+}
