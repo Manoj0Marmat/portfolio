@@ -5,6 +5,8 @@ import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import s from "./Weather.module.css";
 type Mode = Scene | "auto" | "off";
 const key = "portfolio:weather";
+const themeKey = "portfolio:theme";
+const themes = ["Auto", "Day", "Night"] as const;
 const choices = { auto: "Local weather", ...scenes, off: "Off" };
 const counts = {
   rain: 102,
@@ -41,6 +43,7 @@ function Backdrop({ scene }: { scene: Scene }) {
 }
 export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
   const [mode, setMode] = useState<Mode | null>(null);
+  const [theme, setTheme] = useState<(typeof themes)[number]>("Auto");
   const [live, setLive] = useState<Scene | null>(null);
   const [fallback, setFallback] = useState<Scene>("cloud");
   const [daylight, setDaylight] = useState<boolean | null>(null);
@@ -57,6 +60,8 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
     let value = "auto";
     try {
       value = localStorage.getItem(key) ?? "auto";
+      const saved = localStorage.getItem(themeKey);
+      if (saved === "Day" || saved === "Night") setTheme(saved);
     } catch {}
     updateClock();
     setMode(Object.hasOwn(choices, value) ? (value as Mode) : "auto");
@@ -89,7 +94,7 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
       clearInterval(interval);
     };
   }, []);
-  const day = mode === "night" ? false : mode === "sun" || mode === "heat" ? true : (daylight ?? fallback === "sun");
+  const day = theme === "Auto" ? (daylight ?? fallback === "sun") : theme === "Day";
   useEffect(() => {
     if (!mode) return;
     document.documentElement.dataset.light = day ? "day" : "night";
@@ -109,9 +114,11 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
   }, [mode, live, fallback, onScene]);
   if (!mode) return null;
   const scene = mode === "auto" ? (live ?? fallback) : mode;
+  const sky = mode === "auto" && scene === "night" && day ? "sun"
+    : mode === "auto" && scene === "sun" && !day ? "night" : scene;
   return (
     <>
-      {scene !== "off" && <Backdrop key={scene} scene={scene} />}
+      {sky !== "off" && <Backdrop key={sky} scene={sky} />}
       <div
         ref={root}
         data-music-control
@@ -122,6 +129,23 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
       >
         {open && (
           <div className={s.panel}>
+            <div className={s.themes} role="group" aria-label="Theme">
+              {themes.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={theme === name}
+                  onClick={() => {
+                    setTheme(name);
+                    try {
+                      localStorage.setItem(themeKey, name);
+                    } catch {}
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
             <label>
               Atmosphere
               <select
@@ -149,7 +173,7 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
                   : "Using local time until weather is available"}
               </p>
             )}
-            <p>{day ? "Daylight" : "Night"} theme · {scene === "off" ? "Effects off" : scenes[scene]}</p>
+            <p>{day ? "Day" : "Night"} theme · {sky === "off" ? "Effects off" : scenes[sky]}</p>
             {reduced && <p>Motion is reduced on this device.</p>}
             <p>
               Local weather uses an approximate area from your network. Data by{" "}

@@ -327,3 +327,25 @@
     animation-play-state: paused;
   }
 }
+
+.themes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: #08090d;
+  border-radius: 14px;
+}
+.themes button {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+}
+.themes button:hover { color: #ffb581; }
+.themes button[aria-pressed="true"] {
+  background: #ffad79;
+  color: #20160e;
+  font-weight: 600;
+}
