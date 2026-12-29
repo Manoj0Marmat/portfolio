@@ -12,7 +12,17 @@ type Item = {
   title: string | null;
   caption: string | null;
 };
-export function Gallery({ photos }: { photos: Item[] }) {
+export function Gallery({
+  photos,
+  preview = false,
+}: {
+  photos: Item[];
+  preview?: boolean;
+}) {
+  const [expanded, expand] = useState(false);
+  const mixed = photos.some((p) => instagram(p.imageUrl));
+  const limit = mixed ? 2 : 3;
+  const visible = preview && !expanded ? photos.slice(0, limit) : photos;
   const dialog = useRef<HTMLDialogElement>(null);
   const [idx, set] = useState<number | null>(null);
   const active = idx === null ? null : photos[idx];
@@ -40,16 +50,18 @@ export function Gallery({ photos }: { photos: Item[] }) {
     <>
       <div
         className={
-          photos.some((p) => instagram(p.imageUrl))
+          mixed
             ? photos.length === 1
               ? "w-full"
               : "grid grid-cols-1 items-start gap-6 md:grid-cols-2"
             : photos.length === 1
               ? "mx-auto max-w-3xl"
-              : "columns-2 gap-3 sm:columns-3 [&>*]:mb-3"
+              : photos.length === 2
+                ? "grid grid-cols-2 items-start gap-3"
+                : "columns-2 gap-3 sm:columns-3 [&>*]:mb-3"
         }
       >
-        {photos.map((p, i) =>
+        {visible.map((p, i) =>
           instagram(p.imageUrl) ? (
             <article
               key={p.id}
@@ -104,6 +116,15 @@ export function Gallery({ photos }: { photos: Item[] }) {
           ),
         )}
       </div>
+      {visible.length < photos.length && (
+        <button
+          type="button"
+          className="mx-auto mt-4 block min-h-11 rounded-full border border-current/20 px-5 text-sm hover:text-accent"
+          onClick={() => expand(true)}
+        >
+          Show {photos.length - visible.length} more ↓
+        </button>
+      )}
       <dialog
         ref={dialog}
         data-music-control

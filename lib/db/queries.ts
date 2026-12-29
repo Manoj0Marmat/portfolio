@@ -158,6 +158,29 @@ export function getPost(slug: string): Promise<Post | null> {
 
 /* ── photography ───────────────────────────────────────────── */
 
+export function getPhotoJournal() {
+  return safe(async () => {
+    const rows = await getDb()
+      .select({
+        album: { id: albums.id, slug: albums.slug, title: albums.title, cover: albums.coverPhotoId },
+        item: { id: photos.id, title: photos.title, caption: photos.caption, imageUrl: photos.imageUrl, thumbUrl: photos.thumbUrl },
+      })
+      .from(albums)
+      .innerJoin(photos, eq(photos.albumId, albums.id))
+      .where(and(eq(albums.published, true), eq(photos.published, true)))
+      .orderBy(asc(albums.sortOrder), asc(albums.id), asc(photos.sortOrder), asc(photos.id));
+    type Row = (typeof rows)[number];
+    const groups = new Map<string, Row["album"] & { items: Row["item"][] }>();
+    for (const { album, item } of rows) {
+      const group = groups.get(album.id) ?? { ...album, items: [] as Row["item"][] };
+      if (item.id === album.cover) group.items.unshift(item);
+      else group.items.push(item);
+      groups.set(album.id, group);
+    }
+    return Array.from(groups.values());
+  }, []);
+}
+
 export function getAlbums(): Promise<Album[]> {
   return safe(
     () =>

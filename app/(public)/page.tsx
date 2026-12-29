@@ -1,3 +1,4 @@
+import { PhotoJournal } from "@/components/site/PhotoJournal";
 import Link from "next/link";
 import { GitHubFeed } from "@/components/github/GitHubFeed";
 import { Hero } from "@/components/site/Hero";
@@ -51,6 +52,8 @@ export default async function HomePage() {
           </div>
         </Container>
       ) : null}
+
+      <PhotoJournal home />
 
       {settings.flourishes.githubFeed && settings.githubUsername ? (
         <GitHubFeed username={settings.githubUsername} />
