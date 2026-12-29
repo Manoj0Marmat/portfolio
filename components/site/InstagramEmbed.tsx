@@ -5,10 +5,23 @@ import { instagram } from "@/lib/gallery";
 export function InstagramEmbed({
   url,
   title,
+  compact = false,
 }: {
   url: string;
+  compact?: boolean;
   title?: string | null;
 }) {
+  const container = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    if (!compact || !container.current) return;
+    // Keep the provider at a supported width and scale its full measured height.
+    const observer = new ResizeObserver(([entry]) => {
+      setScale(entry.contentRect.width / 400);
+    });
+    observer.observe(container.current);
+    return () => observer.disconnect();
+  }, [compact]);
   const post = instagram(url);
   const [attempt, retry] = useState(0);
   const [height, resize] = useState<number>();
@@ -65,49 +78,68 @@ export function InstagramEmbed({
   if (!post) return null;
   return (
     <div
+      ref={container}
       className="mx-auto w-full min-w-0 max-w-[500px] text-left"
       data-music-control
       data-lenis-prevent=""
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-        <a
-          href={post.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4"
-        >
-          Open on Instagram ↗
-        </a>
-        <button
-          type="button"
-          className="min-h-10 px-2"
-          onClick={() => {
-            warn(false);
-            resize(undefined);
-            retry(attempt + 1);
-          }}
-        >
-          Reload post
-        </button>
-      </div>
+      {(!compact || slow) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+          <a
+            href={post.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            Open on Instagram ↗
+          </a>
+          <button
+            type="button"
+            className="min-h-10 px-2"
+            onClick={() => {
+              warn(false);
+              resize(undefined);
+              retry(attempt + 1);
+            }}
+          >
+            Reload post
+          </button>
+        </div>
+      )}
       {slow && (
         <p role="status" className="mb-3 text-sm">
           If the post is blank, try reloading it or open it on Instagram. Some
           browsers restrict embedded content.
         </p>
       )}
-      <iframe
-        ref={frame}
-        key={attempt}
-        title={title || post.label}
-        allow="fullscreen; encrypted-media; picture-in-picture"
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        onError={() => warn(true)}
-        style={{ height: height ?? 740, colorScheme: "light" }}
-        className="block w-full rounded-xl border-0 bg-white"
-      />
+      <div
+        style={
+          compact
+            ? { height: (height ?? 740) * scale, overflow: "hidden" }
+            : undefined
+        }
+      >
+        <iframe
+          ref={frame}
+          key={attempt}
+          title={title || post.label}
+          allow="fullscreen; encrypted-media; picture-in-picture"
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => warn(true)}
+          style={{
+            height: height ?? 740,
+            colorScheme: "light",
+            ...(compact && {
+              width: 400,
+              transformOrigin: "top left",
+              transform: "scale(" + scale + ")",
+            }),
+          }}
+          className="block w-full rounded-xl border-0 bg-white"
+        />
+      </div>
     </div>
   );
 }

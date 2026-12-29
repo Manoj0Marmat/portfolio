@@ -21,7 +21,7 @@ export function Gallery({
 }) {
   const [expanded, expand] = useState(false);
   const mixed = photos.some((p) => instagram(p.imageUrl));
-  const limit = mixed ? 2 : 3;
+  const limit = 4;
   const visible = preview && !expanded ? photos.slice(0, limit) : photos;
   const dialog = useRef<HTMLDialogElement>(null);
   const [idx, set] = useState<number | null>(null);
@@ -50,15 +50,17 @@ export function Gallery({
     <>
       <div
         className={
-          mixed
-            ? photos.length === 1
-              ? "w-full"
-              : "grid grid-cols-1 items-start gap-6 md:grid-cols-2"
-            : photos.length === 1
-              ? "mx-auto max-w-3xl"
-              : photos.length === 2
-                ? "grid grid-cols-2 items-start gap-3"
-                : "columns-2 gap-3 sm:columns-3 [&>*]:mb-3"
+          preview
+            ? "grid grid-cols-2 items-start gap-3 md:grid-cols-4 md:gap-4"
+            : mixed
+              ? photos.length === 1
+                ? "w-full"
+                : "grid grid-cols-1 items-start gap-6 md:grid-cols-2"
+              : photos.length === 1
+                ? "mx-auto max-w-3xl"
+                : photos.length === 2
+                  ? "grid grid-cols-2 items-start gap-3"
+                  : "columns-2 gap-3 sm:columns-3 [&>*]:mb-3"
         }
       >
         {visible.map((p, i) =>
@@ -68,23 +70,42 @@ export function Gallery({
               className="mx-auto w-full min-w-0 max-w-[500px]"
             >
               {active?.id !== p.id && (
-                <InstagramEmbed url={p.imageUrl} title={p.title} />
+                <InstagramEmbed
+                  compact={preview}
+                  url={p.imageUrl}
+                  title={p.title}
+                />
               )}
-              <div className="flex items-center justify-between gap-2 py-3">
-                <div>
-                  <h2 className="font-semibold">{p.title}</h2>
-                  <p className="text-sm text-muted">{p.caption}</p>
-                </div>
+              {preview ? (
                 <button
                   type="button"
                   data-music-control
-                  className="min-h-11 px-2"
+                  className="flex w-full min-h-11 items-center justify-between gap-2 text-left text-sm hover:text-accent"
                   aria-label={"Open Instagram viewer · " + (p.title || i + 1)}
                   onClick={() => choose(i)}
                 >
-                  Expand ↗
+                  <span className="truncate">
+                    {p.title || mediaLabel(p.imageUrl)}
+                  </span>
+                  <span aria-hidden>↗</span>
                 </button>
-              </div>
+              ) : (
+                <div className="flex items-center justify-between gap-2 py-3">
+                  <div>
+                    <h2 className="font-semibold">{p.title}</h2>
+                    <p className="text-sm text-muted">{p.caption}</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-music-control
+                    className="min-h-11 px-2"
+                    aria-label={"Open Instagram viewer · " + (p.title || i + 1)}
+                    onClick={() => choose(i)}
+                  >
+                    Expand ↗
+                  </button>
+                </div>
+              )}
             </article>
           ) : (
             <button
@@ -97,21 +118,30 @@ export function Gallery({
               onClick={() => choose(i)}
               className="group block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 hover:border-orange-300/50"
             >
-              <GalleryTile
-                url={p.imageUrl}
-                poster={p.thumbUrl}
-                title={p.title}
-              />
-              {(p.title || p.caption) && (
-                <span className="block bg-white/5 p-3 text-left">
-                  <span className="block font-medium">{p.title}</span>
-                  {p.caption && (
-                    <span className="mt-1 block text-sm text-muted">
-                      {p.caption}
+              <span className={preview ? "block aspect-[4/5]" : "block"}>
+                <GalleryTile
+                  cover={preview}
+                  url={p.imageUrl}
+                  poster={p.thumbUrl}
+                  title={p.title}
+                />
+              </span>
+              {preview
+                ? p.title && (
+                    <span className="block truncate p-2 text-left text-sm">
+                      {p.title}
+                    </span>
+                  )
+                : (p.title || p.caption) && (
+                    <span className="block bg-white/5 p-3 text-left">
+                      <span className="block font-medium">{p.title}</span>
+                      {p.caption && (
+                        <span className="mt-1 block text-sm text-muted">
+                          {p.caption}
+                        </span>
+                      )}
                     </span>
                   )}
-                </span>
-              )}
             </button>
           ),
         )}
