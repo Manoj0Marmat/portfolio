@@ -87,13 +87,6 @@ export function HeroSwitcher({
           event.currentTarget.style.removeProperty("--y");
         }}
       >
-        {current !== "original" && (
-          <div aria-hidden className={styles.dayArt}>
-            <i />
-            <i />
-            <i />
-          </div>
-        )}
         {!original && <div className={styles.grid} aria-hidden />}
         <div className={styles.photo}>
           {/* Native image supports arbitrary owner-provided URLs without canvas CORS. */}
