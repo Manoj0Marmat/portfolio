@@ -1,3 +1,4 @@
+import { questSchema } from "./devquest/engine.ts";
 import { z } from "zod";
 
 const text = z.string().max(16000);
@@ -82,6 +83,7 @@ const codingDraft = z.object({
 });
 export type Draft = z.infer<typeof codingDraft>;
 export const stateSchema = progressSchema.extend({
+  quest: questSchema.optional(),
   drafts: z.record(problemId, codingDraft).default({}),
   lastCs: z.int().min(0).max(20).optional(),
   lastSql: z.int().min(21).max(26).optional(),

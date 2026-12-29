@@ -10,7 +10,7 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
-    "build/**", "public/runtime/**", "judge/browser/**", "judge/bin/**", "judge/obj/**", "judge/out/**",
+    "build/**", "public/runtime/**", "public/devquest-runtime/**", "judge/browser/**", "judge/bin/**", "judge/obj/**", "judge/out/**",
     "next-env.d.ts",
   ]),
 ]);

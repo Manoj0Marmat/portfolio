@@ -9,6 +9,7 @@ import {
 } from "./model";
 import { Plan, Practice, Library } from "./Study";
 import { Syntax } from "./Syntax";
+import dynamic from "next/dynamic";
 import { Editor } from "./Editor";
 import "./studio.css";
 
@@ -35,7 +36,8 @@ export function download(blob: Blob, name: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-export default function Studio() {
+const QuestHome = dynamic(() => import("./devquest/QuestHome"), { ssr: false });
+export default function Studio({ quest = false }: { quest?: boolean }) {
   const [tab, setTab] = useState(0);
   const [generation, setGeneration] = useState(0);
   const [pack, setPack] = useState<Pack | null>(null);
@@ -106,7 +108,9 @@ export default function Studio() {
           signal: abort.signal,
         });
         if (res.status === 403) {
-          location.replace("/login");
+          location.replace(
+            "/login?callbackUrl=" + encodeURIComponent(location.pathname),
+          );
           return;
         }
         const data = await res.json();
@@ -175,10 +179,19 @@ export default function Studio() {
           : { ...pack.state, ...progressSchema.parse(raw) };
         if (
           confirm(
-            "Replace saved progress with this backup? Full backups also replace code, mock answers, résumé drafts and ratings.",
+            "Replace saved progress with this backup? Full backups also replace code, mock answers, résumé drafts, ratings and any included DevQuest progress.",
           )
         ) {
-          change({ ...pack, state: replacement }, true);
+          change(
+            {
+              ...pack,
+              state: {
+                ...replacement,
+                quest: replacement.quest ?? pack.state.quest,
+              },
+            },
+            true,
+          );
           setGeneration((g) => g + 1);
         }
       }
@@ -215,7 +228,13 @@ export default function Studio() {
       <header>
         <div>
           <small>Owner only · Private workspace</small>
-          <h1>Interview studio</h1>
+          <h1>{quest ? "DevQuest" : "Interview studio"}</h1>
+          <a
+            className="text-accent"
+            href={quest ? "/admin/studio" : "/admin/studio/devquest"}
+          >
+            {quest ? "← Interview Studio" : "Play DevQuest →"}
+          </a>
         </div>
         <div className="line">
           <span role="status" className="sync">
@@ -247,45 +266,51 @@ export default function Studio() {
       )}
       {props && pack && (
         <>
-          <nav aria-label="Studio">
-            {tabs.map((t, i) => (
-              <button
-                key={t}
-                aria-pressed={tab === i}
-                onClick={() => {
-                  void flush();
-                  setTab(i);
-                }}
-              >
-                {t}
-              </button>
-            ))}
-          </nav>
-          {tab === 0 && <Plan key={generation} {...props} />}
-          {tab === 1 && <Practice key={generation} {...props} />}
-          {tab === 2 && <Library key={generation} {...props} />}
-          {tab === 3 && <Library sql key={generation} {...props} />}
-          {tab === 4 && <Syntax key={generation} {...props} />}
-          {tab === 5 && (
-            <section>
-              <small>India · Japan · Other countries</small>
-              <h2>Application log</h2>
-              <p>
-                Include company, role, location, sponsorship, résumé version,
-                status and next follow-up.
-              </p>
-              <textarea
-                aria-label="Application log"
-                rows={14}
-                value={props.s.jobs}
-                maxLength={80000}
-                onChange={(e) =>
-                  props.update({ ...props.s, jobs: e.target.value })
-                }
-              />
-            </section>
+          {quest ? (
+            <QuestHome key={generation} {...props} status={status} />
+          ) : (
+            <>
+              <nav aria-label="Studio">
+                {tabs.map((t, i) => (
+                  <button
+                    key={t}
+                    aria-pressed={tab === i}
+                    onClick={() => {
+                      void flush();
+                      setTab(i);
+                    }}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </nav>
+              {tab === 0 && <Plan key={generation} {...props} />}
+              {tab === 1 && <Practice key={generation} {...props} />}
+              {tab === 2 && <Library key={generation} {...props} />}
+              {tab === 3 && <Library sql key={generation} {...props} />}
+              {tab === 4 && <Syntax key={generation} {...props} />}
+              {tab === 5 && (
+                <section>
+                  <small>India · Japan · Other countries</small>
+                  <h2>Application log</h2>
+                  <p>
+                    Include company, role, location, sponsorship, résumé
+                    version, status and next follow-up.
+                  </p>
+                  <textarea
+                    aria-label="Application log"
+                    rows={14}
+                    value={props.s.jobs}
+                    maxLength={80000}
+                    onChange={(e) =>
+                      props.update({ ...props.s, jobs: e.target.value })
+                    }
+                  />
+                </section>
+              )}
+              {tab === 6 && <Editor {...props} />}
+            </>
           )}
-          {tab === 6 && <Editor {...props} />}
           <details className="backups">
             <summary>Backups &amp; offline tracker import</summary>
             <p>

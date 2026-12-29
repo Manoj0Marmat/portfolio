@@ -86,7 +86,8 @@ export async function PUT(req: Request) {
           values (${owner},${JSON.stringify(library)}::jsonb,${JSON.stringify(state)}::jsonb)
           on conflict do nothing returning revision`)
         : await db.execute(sql`update public.owner_studio set state=${JSON.stringify(state)}::jsonb,
-          revision=revision+1 where owner_id=${owner} and revision=${revision} returning revision`);
+          revision=revision+1 where owner_id=${owner} and revision=${revision}
+          and (${!!state.quest} or not (state ? 'quest')) returning revision`);
     return result.rows.length
       ? reply(result.rows[0])
       : error(

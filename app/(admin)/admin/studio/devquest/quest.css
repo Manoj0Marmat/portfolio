@@ -1,0 +1,221 @@
+.studio .dq {
+  padding-bottom: 24px;
+  color-scheme: dark;
+}
+.studio .dq nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 9px 0;
+  background: #0c1015f5;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.studio .dq button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.studio .dqPanel,
+.studio .dqHero {
+  margin: 16px 0;
+  padding: clamp(14px, 3vw, 28px);
+  background: #121920;
+  border: 1px solid #2c3c48;
+  border-radius: 21px;
+  min-width: 0;
+}
+.studio .dqPanel h3 {
+  margin-top: 20px;
+}
+.studio .dqHero {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 85% 10%, #275751, transparent 72%), #132229;
+}
+.studio .dqHero h2 {
+  font-size: clamp(24px, 4vw, 38px);
+}
+.studio .dqRing {
+  width: clamp(80px, 13vw, 134px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  padding: 7px;
+}
+.studio .dqRing strong {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 100%;
+  background: #132529;
+  font-size: clamp(19px, 3vw, 29px);
+}
+.studio .dqMetrics,
+.studio .dqFields,
+.studio .dqGames {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.studio .dqFields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.studio .dqGames {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.studio .dqGames button,
+.studio .dqMetrics button {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  text-align: left;
+  padding: 16px;
+  background: linear-gradient(125deg, #1b2731, #12181e);
+  border: 1px solid #34424d;
+}
+.studio .dqGames button:hover,
+.studio .dqMetrics button:hover {
+  border-color: var(--mint);
+}
+.studio .dqGames b {
+  font-size: 18px;
+}
+.studio .dqGames span {
+  color: #c7cddd;
+  font-size: 13px;
+}
+.studio .dqGames button:nth-child(3n + 1) small {
+  color: #ffbc79;
+}
+.studio .dqGames button:nth-child(3n + 2) small {
+  color: #b6b3ff;
+}
+.studio .dqMetrics b {
+  font-size: 23px;
+}
+.studio .dqRound {
+  margin: 18px 0;
+}
+.studio .dqRound button.dqChoice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+  white-space: pre-wrap;
+}
+.studio .dqRound .dqGood,
+.studio .dqRound .dqBad {
+  opacity: 1;
+  border: 1px solid #74e8b9;
+  background: #183331;
+  color: #b9ffdf;
+}
+.studio .dqRound .dqBad {
+  border-color: #ffac86;
+  background: #352729;
+  color: #ffccba;
+}
+.studio .dqFeedback {
+  padding: 14px;
+  border-radius: 14px;
+}
+.studio .dqNext {
+  width: 100%;
+  position: sticky;
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+.studio .dqBar {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.studio .dqHeat {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  max-width: 420px;
+}
+.studio .dqHeat span {
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+.studio .dq textarea,
+.studio .dq input,
+.studio .dq select {
+  width: 100%;
+  margin: 6px 0 14px;
+  min-height: 44px;
+  font-size: 16px;
+  min-width: 0;
+}
+.studio .dq textarea {
+  font: 15px/1.55 monospace;
+}
+.studio .dq label {
+  display: block;
+  color: #c2cfd8;
+}
+.studio .dq iframe {
+  width: 100%;
+  height: 310px;
+  border-radius: 12px;
+  background: white;
+  border: 0;
+}
+.studio .dq summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+.studio .dq button[aria-pressed="true"] {
+  color: #0f2722;
+  background: var(--mint);
+}
+@media (max-width: 720px) {
+  .studio .dqMetrics,
+  .studio .dqGames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .studio .dqFields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .studio .dq nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .studio .dq nav button {
+    padding: 6px 3px;
+    font-size: 13px;
+  }
+  .studio .dqGames button,
+  .studio .dqMetrics button {
+    padding: 12px;
+  }
+  .studio .dqHero {
+    align-items: flex-start;
+  }
+  .studio .dqPanel .line > button {
+    flex: auto;
+  }
+  .studio .dqGames b {
+    font-size: 16px;
+  }
+  .studio .dq .dqBar {
+    font-size: 12px;
+  }
+}
+@media (display-mode: standalone) {
+  body:has(.dq) main {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}

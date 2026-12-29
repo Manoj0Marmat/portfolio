@@ -47,3 +47,5 @@ next-env.d.ts
 /judge/obj/
 /judge/out/
 /judge/browser/
+
+/public/devquest-runtime/
