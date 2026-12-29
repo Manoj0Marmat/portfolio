@@ -1,4 +1,5 @@
 "use client";
+import { SqlChoice } from "./SqlChoice";
 import { Judge } from "./Judge";
 import { useState } from "react";
 import dynamic from "next/dynamic";
@@ -13,17 +14,33 @@ const CodePad = dynamic(() => import("./CodePad"), {
   loading: () => <p>Loading editor…</p>,
 });
 type SolveProps = Props & { index: number };
-export function Solve({ s, update, lib, index }: SolveProps) {
+export function Solve(props: SolveProps) {
+  const azure = props.index >= 21 && props.s.sqlEngine === "azure";
+  return (
+    <>
+      {props.index >= 21 && <SqlChoice {...props} />}
+      <Workspace key={String(azure)} {...props} azure={azure} />
+    </>
+  );
+}
+function Workspace({
+  s,
+  update,
+  lib,
+  index,
+  azure,
+}: SolveProps & { azure: boolean }) {
   const ex = lib.exercises[index],
     sql = index >= 21;
-  const draft = s.drafts[index] ?? emptyDraft();
+  const slot = azure ? "azureDrafts" : "drafts";
+  const draft = s[slot]?.[index] ?? emptyDraft();
   const [test, select] = useState(
     draft.debug && draft.debug.selected < 6 ? draft.debug.selected : 0,
   );
   const [jump, focusDebug] = useState(0);
   const [reveal, show] = useState(false);
   const [mode, setMode] = useState<"Interview" | "Debug" | "Learn">(
-    draft.debug?.checkpoint ? "Debug" : "Interview",
+    !azure && draft.debug?.checkpoint ? "Debug" : "Interview",
   );
   const solutions = mode === "Learn";
   const debugging = mode === "Debug";
@@ -36,8 +53,8 @@ export function Solve({ s, update, lib, index }: SolveProps) {
     update({
       ...s,
       currentProblem: index,
-      drafts: {
-        ...s.drafts,
+      [slot]: {
+        ...s[slot],
         [index]: { ...draft, ...fields, modified: Date.now() },
       },
     });
@@ -92,18 +109,20 @@ export function Solve({ s, update, lib, index }: SolveProps) {
         <button onClick={() => replace("")}>Fresh attempt</button>
       </div>
       <div className="line" aria-label="Practice mode">
-        {(["Interview", "Debug", "Learn"] as const).map((name) => (
-          <button
-            key={name}
-            aria-pressed={name === mode}
-            onClick={() => {
-              setMode(name);
-              if (name === "Debug") focusDebug(jump + 1);
-            }}
-          >
-            {name}
-          </button>
-        ))}
+        {(["Interview", "Debug", "Learn"] as const)
+          .filter((name) => !azure || name !== "Debug")
+          .map((name) => (
+            <button
+              key={name}
+              aria-pressed={name === mode}
+              onClick={() => {
+                setMode(name);
+                if (name === "Debug") focusDebug(jump + 1);
+              }}
+            >
+              {name}
+            </button>
+          ))}
       </div>
       <div id="practice-source" className="solveGrid">
         <div className="brief">
@@ -168,6 +187,7 @@ export function Solve({ s, update, lib, index }: SolveProps) {
           <CodePad
             key={epoch}
             value={draft.code}
+            azure={azure}
             isSql={sql}
             onEdit={(code) =>
               patch({
@@ -198,6 +218,8 @@ export function Solve({ s, update, lib, index }: SolveProps) {
             </button>
           </div>
           <Judge
+            azure={azure}
+            selected={test}
             debugCase={(i) => {
               select(i);
               focusDebug(jump + 1);

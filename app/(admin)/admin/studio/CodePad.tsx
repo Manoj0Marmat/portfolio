@@ -32,11 +32,13 @@ export default function CodePad({
   onEdit,
   isSql,
   sandbox = false,
+  azure = false,
 }: {
   value: string;
   onEdit: (v: string) => void;
   isSql: boolean;
   sandbox?: boolean;
+  azure?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const editor = useRef<EditorView | null>(null);
@@ -116,7 +118,8 @@ export default function CodePad({
     <div className={large ? "pad tall" : "pad"}>
       <div className="spread">
         <small>
-          {isSql ? (sandbox ? "SQLite" : "SQL Server") : "C#"} · {value.length.toLocaleString()} chars
+          {isSql ? (azure ? "Azure SQL" : "SQLite") : "C#"} ·{" "}
+          {value.length.toLocaleString()} chars
         </small>
         <button onClick={() => setLarge(!large)}>
           {large ? "Compact" : "Expand editor"}

@@ -8,6 +8,7 @@ import {
   type State,
 } from "./model";
 import { Plan, Practice, Library } from "./Study";
+import { AzureReady, Playground } from "./SqlChoice";
 import { Syntax } from "./Syntax";
 import dynamic from "next/dynamic";
 import { Editor } from "./Editor";
@@ -27,6 +28,7 @@ const tabs = [
   "Syntax trainer",
   "Applications",
   "Résumés",
+  "SQL playground",
 ];
 export function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -37,7 +39,13 @@ export function download(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 const QuestHome = dynamic(() => import("./devquest/QuestHome"), { ssr: false });
-export default function Studio({ quest = false }: { quest?: boolean }) {
+export default function Studio({
+  quest = false,
+  nativeSQL = false,
+}: {
+  quest?: boolean;
+  nativeSQL?: boolean;
+}) {
   const [tab, setTab] = useState(0);
   const [generation, setGeneration] = useState(0);
   const [pack, setPack] = useState<Pack | null>(null);
@@ -117,7 +125,12 @@ export default function Studio({ quest = false }: { quest?: boolean }) {
         if (!res.ok) throw Error(data.error);
         if (r.pending || r.busy || data.revision < r.version) return;
         if (data.revision > r.version) {
-          setPack(packSchema.parse(data));
+          const loaded = packSchema.parse(data);
+          if (nativeSQL && !loaded.state.sqlEngine)
+            loaded.state.sqlEngine = "azure";
+          if (!nativeSQL && loaded.state.sqlEngine === "azure")
+            loaded.state.sqlEngine = "sqlite";
+          setPack(loaded);
           setGeneration((g) => g + 1);
           r.version = data.revision;
         }
@@ -157,7 +170,7 @@ export default function Studio({ quest = false }: { quest?: boolean }) {
       window.removeEventListener("focus", load);
       window.removeEventListener("beforeunload", guard);
     };
-  }, [flush]);
+  }, [flush, nativeSQL]);
   function change(value: Pack, immediate = false) {
     const r = ref.current;
     r.pending = value;
@@ -269,7 +282,7 @@ export default function Studio({ quest = false }: { quest?: boolean }) {
           {quest ? (
             <QuestHome key={generation} {...props} status={status} />
           ) : (
-            <>
+            <AzureReady.Provider value={nativeSQL}>
               <nav aria-label="Studio">
                 {tabs.map((t, i) => (
                   <button
@@ -309,7 +322,8 @@ export default function Studio({ quest = false }: { quest?: boolean }) {
                 </section>
               )}
               {tab === 6 && <Editor {...props} />}
-            </>
+              {tab === 7 && <Playground key={generation} {...props} />}
+            </AzureReady.Provider>
           )}
           <details className="backups">
             <summary>Backups &amp; offline tracker import</summary>

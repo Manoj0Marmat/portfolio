@@ -83,6 +83,11 @@ const codingDraft = z.object({
 });
 export type Draft = z.infer<typeof codingDraft>;
 export const stateSchema = progressSchema.extend({
+  sqlEngine: z.enum(["azure", "sqlite"]).optional(),
+  playground: z
+    .object({ azure: text.optional(), sqlite: text.optional() })
+    .optional(),
+  azureDrafts: z.record(problemId, codingDraft).optional(),
   quest: questSchema.optional(),
   drafts: z.record(problemId, codingDraft).default({}),
   lastCs: z.int().min(0).max(20).optional(),
@@ -92,14 +97,18 @@ export const stateSchema = progressSchema.extend({
       language: z.enum(["cs", "sql"]),
       cs: z.string().max(80),
       sql: z.string().max(80),
-      editors: z.record(
-        z.string().regex(/^(cs|sql)-[a-z0-9-]{1,70}$/),
-        z.object({
-          example: text.optional(),
-          task: text.optional(),
-          input: z.string().max(1000).optional(),
-        }),
-      ).optional(),
+      editors: z
+        .record(
+          z.string().regex(/^(cs|sql)-[a-z0-9-]{1,70}$/),
+          z.object({
+            azureExample: text.optional(),
+            azureTask: text.optional(),
+            example: text.optional(),
+            task: text.optional(),
+            input: z.string().max(1000).optional(),
+          }),
+        )
+        .optional(),
       reviews: z.record(
         z.string().regex(/^(cs|sql)-[a-z0-9-]{1,70}$/),
         z.object({

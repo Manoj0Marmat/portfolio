@@ -1,15 +1,21 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Draft, Exercise } from "./model";
+import { runAzure } from "./runAzure";
+import { judgeRows, renderSets } from "./sqlServer";
 import { kit, sameOutput, sqlSetups } from "./practice-kit";
 
 export function Judge({
+  azure,
+  selected,
   debugCase,
   index,
   ex,
   draft,
   patch,
 }: {
+  azure: boolean;
+  selected: number;
   debugCase: (i: number) => void;
   index: number;
   ex: Exercise;
@@ -29,9 +35,60 @@ export function Judge({
   const passed = results.map((out, i) =>
     sameOutput(index, out, ex.cases[i][1]),
   );
+  const [inspection, inspect] = useState("");
+  async function native(count: number) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort("timeout"), 55000);
+    stop.current = () => {
+      controller.abort();
+      clearTimeout(timeout);
+      status("");
+    };
+    status("Checking free limit settings and running Azure SQL…");
+    try {
+      const setups = sqlSetups(index, ex);
+      const sets = await runAzure(
+        draft.code,
+        count === 1 ? [setups[selected]] : setups.slice(0, count),
+        controller.signal,
+      );
+      if (controller.signal.aborted) return;
+      if (count === 1) {
+        inspect("Case " + (selected + 1) + "\n" + renderSets(sets[0]).output);
+        return;
+      }
+      const values = sets.map((set) => judgeRows(index, set));
+      display(values);
+      if (count === 6) {
+        const solved = values.every((value, i) =>
+          sameOutput(index, value, ex.cases[i][1]),
+        );
+        latest.current({
+          solved,
+          reviewed: !solved,
+          attempts: draft.attempts + 1,
+          verdict: values,
+        });
+      }
+    } catch (e) {
+      if (!controller.signal.aborted) fail(String(e));
+      else if (controller.signal.reason === "timeout") {
+        fail("Azure SQL timed out. Retry or switch to SQLite.");
+        status("");
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (!controller.signal.aborted) status("");
+    }
+  }
   function start(count: number) {
     fail("");
     display([]);
+    inspect("");
+    if (azure) {
+      void native(count);
+      return;
+    }
     const worker = new Worker("/judge.mjs?v=2", { type: "module" });
     status(
       index < 21 ? "Preparing .NET (15 MB on first run)…" : "Preparing SQLite…",
@@ -105,16 +162,31 @@ export function Judge({
         >
           Submit · 6 tests
         </button>
+        {azure && (
+          <button
+            disabled={!!busy || !draft.code.trim()}
+            onClick={() => start(1)}
+          >
+            Inspect case {selected + 1}
+          </button>
+        )}
         {busy && <button onClick={() => stop.current()}>Stop</button>}
       </div>
       <p className="help">
-        {index < 21
-          ? "C# · Write the static Solve method shown above. Use only code you trust."
-          : "SQLite · One SELECT or WITH query. # prefixes are optional. Dates use YYYY-MM-DD. Use LIMIT or window functions instead of TOP and APPLY. Download for SQL Server."}{" "}
-        Runs in your browser. Submit saves your verdict.
+        {azure ? (
+          "Azure SQL · Use the #tables shown above. Run one query per test. Submit saves your verdict."
+        ) : (
+          <>
+            {index < 21
+              ? "C# · Write the static Solve method shown above. Use only code you trust."
+              : "SQLite · One SELECT or WITH query. # prefixes are optional. Dates use YYYY-MM-DD. Use LIMIT or window functions instead of TOP and APPLY. Download for SQL Server."}{" "}
+            Runs in your browser. Submit saves your verdict.
+          </>
+        )}
       </p>
       <div role="status">
         {busy}
+        {inspection && <pre>{inspection}</pre>}
         {error && <pre className="wrong">{error}</pre>}
         {!!results.length && (
           <b>
@@ -138,7 +210,9 @@ export function Judge({
             {"\n"}Expected {ex.cases[i][1]}
             {"\n"}Actual {value}
           </pre>
-          <button onClick={() => debugCase(i)}>Debug this case</button>
+          {!azure && (
+            <button onClick={() => debugCase(i)}>Debug this case</button>
+          )}
         </details>
       ))}
     </section>

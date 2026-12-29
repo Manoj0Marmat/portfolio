@@ -1,4 +1,5 @@
 "use client";
+import { SqlChoice } from "./SqlChoice";
 import { SyntaxEditor } from "./SyntaxEditor";
 import { useState } from "react";
 import type { Props } from "./Studio";
@@ -13,6 +14,7 @@ export function Syntax({ s, update }: Props) {
     reviews: {},
   };
   const lang = state.language;
+  const azure = lang === "sql" && s.sqlEngine === "azure";
   const cards = catalog[lang];
   const [query, search] = useState("");
   const [group, filter] = useState("");
@@ -54,7 +56,6 @@ export function Syntax({ s, update }: Props) {
     save({ [lang]: list[(i + list.length) % list.length].id });
   }
   function rate(ok: boolean, t: number) {
-
     tick(t);
     const old = progress(current);
     const stage = ok ? Math.min(old.stage + 1, 5) : 0;
@@ -93,6 +94,7 @@ export function Syntax({ s, update }: Props) {
           </button>
         </div>
       </div>
+      {lang === "sql" && <SqlChoice s={s} update={update} />}
       <progress max={cards.length} value={seen} />
       <div className="lessonFilters">
         <input
@@ -163,13 +165,16 @@ export function Syntax({ s, update }: Props) {
           />
           {!recall && (
             <SyntaxEditor
-              key={current.id}
+              key={current.id + azure}
+              azure={azure}
               card={current}
               draft={s.syntax?.editors?.[current.id] ?? {}}
-              edit={(draft) => save({
-                [lang]: current.id,
-                editors: { ...s.syntax?.editors, [current.id]: draft },
-              })}
+              edit={(draft) =>
+                save({
+                  [lang]: current.id,
+                  editors: { ...s.syntax?.editors, [current.id]: draft },
+                })
+              }
             />
           )}
           <div className="spread">
@@ -253,7 +258,11 @@ function LessonBody({
       {shown && (
         <>
           <div className="lessonResult">
-            <small>{lang === "sql" ? "SQL Server illustration · see sample rows below for the editor" : "Expected result"}</small>
+            <small>
+              {lang === "sql"
+                ? "SQL Server illustration · see sample rows below for the editor"
+                : "Expected result"}
+            </small>
             <p>{card.result}</p>
           </div>
           <p className="lessonTip">{card.tip}</p>
@@ -313,9 +322,14 @@ function LessonBody({
           </p>
           {shown && (
             <div className="line">
-              <button onClick={() => rate(false, Date.now())}>Review in 10 min</button>
+              <button onClick={() => rate(false, Date.now())}>
+                Review in 10 min
+              </button>
               {result === "correct" && (
-                <button className="primary" onClick={() => rate(true, Date.now())}>
+                <button
+                  className="primary"
+                  onClick={() => rate(true, Date.now())}
+                >
                   Remembered · next
                 </button>
               )}

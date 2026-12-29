@@ -260,6 +260,8 @@ export function Plan({ s, lib, update }: Props) {
 }
 export function Library(props: Props & { sql?: boolean }) {
   const { s, lib, update } = props;
+  const drafts =
+    props.sql && s.sqlEngine === "azure" ? (s.azureDrafts ?? {}) : s.drafts;
   const start = props.sql ? 21 : 0,
     size = props.sql ? 6 : 21;
   const saved = props.sql ? s.lastSql : s.lastCs;
@@ -269,10 +271,10 @@ export function Library(props: Props & { sql?: boolean }) {
       ? s.currentProblem
       : start);
   const list = Array.from({ length: size }, (_, j) => start + j);
-  const solved = list.filter((i) => s.drafts[i]?.solved).length;
+  const solved = list.filter((i) => drafts[i]?.solved).length;
   const nextOpen = list
     .map((_, j) => start + ((index - start + j + 1) % size))
-    .find((i) => !s.drafts[i]?.solved);
+    .find((i) => !drafts[i]?.solved);
   function choose(n: number) {
     update({ ...s, currentProblem: n, [props.sql ? "lastSql" : "lastCs"]: n });
   }
@@ -284,11 +286,11 @@ export function Library(props: Props & { sql?: boolean }) {
         </small>
         <Clock key={index} seconds={1800} />
       </div>
-      {list.some((i) => s.drafts[i]?.debug?.notes.length) && (
+      {list.some((i) => drafts[i]?.debug?.notes.length) && (
         <details>
           <summary>Mistake notebook · review in Debug</summary>
           {list.map((i) =>
-            s.drafts[i]?.debug?.notes.map((n, j) => (
+            drafts[i]?.debug?.notes.map((n, j) => (
               <p key={i + "-" + j}>
                 <button onClick={() => choose(i)}>
                   {lib.exercises[i].title}
@@ -307,8 +309,8 @@ export function Library(props: Props & { sql?: boolean }) {
       )}
       {props.sql && (
         <p className="help">
-          Run and Debug use SQLite. Download SQL Server tests for T-SQL. Syntax
-          trainer teaches SQL Server.
+          Run and submit with your selected engine. The step debugger uses
+          SQLite.
         </p>
       )}
       <progress max={size} value={solved} />
@@ -320,7 +322,7 @@ export function Library(props: Props & { sql?: boolean }) {
         >
           {list.map((i) => (
             <option key={i} value={i}>
-              {s.drafts[i]?.solved ? "✓ " : s.drafts[i]?.code ? "• " : ""}
+              {drafts[i]?.solved ? "✓ " : drafts[i]?.code ? "• " : ""}
               {i - start + 1}. {lib.exercises[i].title}
             </option>
           ))}

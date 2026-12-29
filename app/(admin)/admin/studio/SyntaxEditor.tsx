@@ -2,20 +2,30 @@
 import { useEffect, useRef, useState } from "react";
 import type { Lesson } from "./lessons";
 import dynamic from "next/dynamic";
+import { nativeLesson, renderSets } from "./sqlServer";
+import { runAzure } from "./runAzure";
 import { practice } from "./syntaxPractice";
 
 const CodePad = dynamic(() => import("./CodePad"), {
   ssr: false,
   loading: () => <p>Loading editor…</p>,
 });
-type Draft = { example?: string; task?: string; input?: string };
+type Draft = {
+  azureExample?: string;
+  azureTask?: string;
+  example?: string;
+  task?: string;
+  input?: string;
+};
 type Result = { output: string; error?: boolean; matched?: boolean };
 export function SyntaxEditor({
+  azure = false,
   card,
   draft,
   edit,
 }: {
-  card: Lesson;
+  azure?: boolean;
+  card?: Lesson;
   draft: Draft;
   edit: (next: Draft) => void;
 }) {
@@ -24,9 +34,23 @@ export function SyntaxEditor({
   const [busy, setBusy] = useState(false);
   const [result, show] = useState<Result>();
   const cancel = useRef(() => {});
-  const lesson = practice(card);
-  const sql = card.id.startsWith("sql-");
-  const code = draft[mode] ?? lesson.code;
+  const lesson = card
+    ? azure
+      ? nativeLesson(card)
+      : practice(card)
+    : {
+        code: azure
+          ? "CREATE TABLE #Orders (Id int, Amount decimal(12,2));\nINSERT INTO #Orders VALUES (1, 45), (2, 80);\nSELECT TOP (1) * FROM #Orders ORDER BY Amount DESC;"
+          : "CREATE TABLE Orders (Id INTEGER, Amount REAL);\nINSERT INTO Orders VALUES (1, 45), (2, 80);\nSELECT * FROM Orders ORDER BY Amount DESC LIMIT 1;",
+        setup: "",
+        task: "",
+        target: "",
+        adapted: false,
+      };
+  const sql = !card || card.id.startsWith("sql-");
+  const field =
+    azure && card ? (mode === "example" ? "azureExample" : "azureTask") : mode;
+  const code = draft[field] ?? lesson.code;
   const task = mode === "task";
   useEffect(() => () => cancel.current(), []);
   function update(changes: Draft) {
@@ -38,6 +62,7 @@ export function SyntaxEditor({
     setBusy(true);
     show(undefined);
     let worker: Worker | undefined;
+    const abort = new AbortController();
     let done = false;
     const timer = setTimeout(
       () =>
@@ -45,11 +70,12 @@ export function SyntaxEditor({
           error: true,
           output: "Time limit reached. Check your loop or connection.",
         }),
-      sql ? 15000 : 60000,
+      sql && !azure ? 15000 : 60000,
     );
     cancel.current = () => {
       done = true;
       clearTimeout(timer);
+      abort.abort();
       worker?.terminate();
     };
     function finish(value: Result) {
@@ -57,6 +83,22 @@ export function SyntaxEditor({
       cancel.current();
       setBusy(false);
       show(value);
+    }
+    if (azure) {
+      runAzure(code, [lesson.setup], abort.signal)
+        .then(([sets]) => {
+          const { output, values } = renderSets(sets);
+          const actual =
+            values.length === 1
+              ? values[0].join("\n").replaceAll("   |   ", " | ")
+              : undefined;
+          finish({
+            output,
+            matched: task ? actual === lesson.target : undefined,
+          });
+        })
+        .catch((err) => finish({ error: true, output: String(err) }));
+      return;
     }
     try {
       worker = new Worker("/devquest-lab.mjs", { type: "module" });
@@ -95,30 +137,33 @@ export function SyntaxEditor({
       <div className="spread">
         <h3>Try it</h3>
         <div className="line">
-          {(["example", "task"] as const).map((m) => (
-            <button
-              key={m}
-              disabled={busy}
-              aria-pressed={mode === m}
-              onClick={() => {
-                if (mode !== m) {
-                  switchMode(m);
-                  show(undefined);
-                }
-              }}
-            >
-              {m === "example" ? "Example" : "Practice task"}
-            </button>
-          ))}
+          {card &&
+            (["example", "task"] as const).map((m) => (
+              <button
+                key={m}
+                disabled={busy}
+                aria-pressed={mode === m}
+                onClick={() => {
+                  if (mode !== m) {
+                    switchMode(m);
+                    show(undefined);
+                  }
+                }}
+              >
+                {m === "example" ? "Example" : "Practice task"}
+              </button>
+            ))}
         </div>
       </div>
       <p>
-        {sql
-          ? (lesson.adapted
-              ? "SQLite adaptation of the SQL Server syntax above."
-              : "SQLite sandbox · SQL Server behavior can differ.") +
-            " Each run starts fresh."
-          : "C# · Edit the statements and print values with Console.WriteLine."}
+        {azure
+          ? "Azure SQL · One batch per run. No GO separators. Results are limited to 200 rows per set."
+          : sql
+            ? (lesson.adapted
+                ? "SQLite adaptation of the SQL Server syntax above."
+                : "SQLite sandbox · SQL Server behavior can differ.") +
+              " Each run starts fresh."
+            : "C# · Edit the statements and print values with Console.WriteLine."}
       </p>
       {lesson.setup && (
         <details>
@@ -145,10 +190,11 @@ export function SyntaxEditor({
       >
         <CodePad
           key={mode + version}
+          azure={azure}
           sandbox
           value={code}
           isSql={sql}
-          onEdit={(value) => update({ [mode]: value })}
+          onEdit={(value) => update({ [field]: value })}
         />
       </div>
       {!sql && (
@@ -184,7 +230,7 @@ export function SyntaxEditor({
           disabled={busy || code === lesson.code}
           onClick={() => {
             refresh(version + 1);
-            update({ [mode]: undefined });
+            update({ [field]: undefined });
           }}
         >
           Reset code
@@ -193,7 +239,7 @@ export function SyntaxEditor({
           disabled={busy || !code}
           onClick={() => {
             refresh(version + 1);
-            update({ [mode]: "" });
+            update({ [field]: "" });
           }}
         >
           Clear
