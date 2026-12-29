@@ -59,7 +59,8 @@
   transform: translate(25%, 8%) rotate(11deg);
   z-index: 0;
 }
-.folder button {
+.folder > a {
+  text-decoration: none;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -92,7 +93,7 @@
     0 -3px 9px #20150720,
     0 8px 14px #20150714;
 }
-.folder:has(button[aria-expanded="true"]) .front {
+.folder > a:focus-visible .front {
   outline: 2px solid var(--edge);
   outline-offset: 2px;
 }
