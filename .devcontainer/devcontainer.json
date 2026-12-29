@@ -15,5 +15,7 @@
   },
   "otherPortsAttributes": { "onAutoForward": "ignore" },
   "postCreateCommand": "npm ci --no-audit --no-fund",
-  "postStartCommand": "nohup npm run sql:dev >/tmp/studio-sql-dev.log 2>&1 </dev/null &"
+  "waitFor": "postCreateCommand",
+  "postStartCommand": "node .devcontainer/preview.mjs",
+  "postAttachCommand": "node .devcontainer/preview.mjs"
 }
