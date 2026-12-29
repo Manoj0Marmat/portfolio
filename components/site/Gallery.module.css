@@ -182,3 +182,8 @@
 }
 .wait { pointer-events: none; }
 .wait button { pointer-events: auto; }
+@media (max-width: 640px) {
+  .caption {
+    padding-right: 58px;
+  }
+}
