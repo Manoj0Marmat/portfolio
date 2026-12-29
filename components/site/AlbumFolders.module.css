@@ -1,0 +1,109 @@
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 32px);
+}
+@media (min-width: 720px) {
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.folder {
+  position: relative;
+  aspect-ratio: 1.13;
+  min-height: 155px;
+  isolation: isolate;
+  --paper: #ffbe79;
+  --edge: #e58443;
+}
+.folder:nth-child(3n + 2) {
+  --paper: #aad8ec;
+  --edge: #539abb;
+}
+.folder:nth-child(3n) {
+  --paper: #bddcb8;
+  --edge: #6ba280;
+}
+.stack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stack::before {
+  content: "";
+  position: absolute;
+  inset: 29% 2% 2%;
+  background: var(--edge);
+  border-radius: 14px;
+  clip-path: polygon(0 0, 34% 0, 42% 11%, 100% 11%, 100% 100%, 0 100%);
+}
+.print {
+  position: absolute;
+  width: 52%;
+  left: 24%;
+  top: 5%;
+  height: 83%;
+  border: clamp(2px, 0.35vw, 5px) solid white;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 14px #20150740;
+  transition: transform 240ms ease;
+  z-index: 2;
+}
+.print:nth-child(2) {
+  transform: translate(-25%, 8%) rotate(-11deg);
+  z-index: 1;
+}
+.print:nth-child(3) {
+  transform: translate(25%, 8%) rotate(11deg);
+  z-index: 0;
+}
+.folder button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 3;
+  display: flex;
+  align-items: end;
+  cursor: pointer;
+  border-radius: 14px;
+  outline-offset: 4px;
+}
+.front {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 8%;
+  text-align: left;
+  height: 36%;
+  min-height: 54px;
+  color: #1b2027;
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--paper), white 25%),
+    var(--paper)
+  );
+  border: 1px solid #ffffff55;
+  border-radius: 8px 8px 14px 14px;
+  box-shadow:
+    0 -3px 9px #20150720,
+    0 8px 14px #20150714;
+}
+.folder:has(button[aria-expanded="true"]) .front {
+  outline: 2px solid var(--edge);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folder:is(:hover, :focus-within) .print:first-child {
+    transform: translateY(-5%);
+  }
+  .folder:is(:hover, :focus-within) .print:nth-child(2) {
+    transform: translate(-31%, 5%) rotate(-14deg);
+  }
+  .folder:is(:hover, :focus-within) .print:nth-child(3) {
+    transform: translate(31%, 5%) rotate(14deg);
+  }
+}
