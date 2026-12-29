@@ -1,11 +1,12 @@
 "use client";
+import { SyntaxEditor } from "./SyntaxEditor";
 import { useState } from "react";
 import type { Props } from "./Studio";
 import { catalog, matches, type Language, type Lesson } from "./lessons";
 
 const fresh = { stage: 0, due: 0, star: false };
 export function Syntax({ s, update }: Props) {
-  const state = s.syntax ?? {
+  const state: NonNullable<typeof s.syntax> = s.syntax ?? {
     language: "cs" as const,
     cs: "",
     sql: "",
@@ -160,6 +161,17 @@ export function Syntax({ s, update }: Props) {
             rate={rate}
             practice={() => quiz(true)}
           />
+          {!recall && (
+            <SyntaxEditor
+              key={current.id}
+              card={current}
+              draft={s.syntax?.editors?.[current.id] ?? {}}
+              edit={(draft) => save({
+                [lang]: current.id,
+                editors: { ...s.syntax?.editors, [current.id]: draft },
+              })}
+            />
+          )}
           <div className="spread">
             <button disabled={list.length < 2} onClick={() => move(at - 1)}>
               ← Previous
@@ -241,7 +253,7 @@ function LessonBody({
       {shown && (
         <>
           <div className="lessonResult">
-            <small>Expected result</small>
+            <small>{lang === "sql" ? "SQL Server illustration · see sample rows below for the editor" : "Expected result"}</small>
             <p>{card.result}</p>
           </div>
           <p className="lessonTip">{card.tip}</p>

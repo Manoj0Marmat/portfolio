@@ -13,7 +13,7 @@ export function Atmosphere() {
   const viewport = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || matchMedia("(pointer: coarse)").matches) return;
     const layer = field.current!;
     function move(e: PointerEvent) {
       layer.style.setProperty("--px", e.clientX + "px");

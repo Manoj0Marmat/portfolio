@@ -17,14 +17,18 @@ export function AlbumFolders({
       {albums.map(({ id, slug, title, items }) => (
         <div key={id} className={styles.folder}>
           <div inert aria-hidden="true" className={styles.stack}>
-            {items.slice(0, 3).map((item) => (
+            {items.slice(0, 3).map((item, index) => (
               <div key={item.id} className={styles.print}>
                 {instagram(item.imageUrl) && !item.thumbUrl ? (
-                  <InstagramEmbed
-                    compact
-                    url={item.imageUrl}
-                    title={item.title}
-                  />
+                  index === 0 ? (
+                    <InstagramEmbed
+                      compact
+                      url={item.imageUrl}
+                      title={item.title}
+                    />
+                  ) : (
+                    <div className={styles.backing} />
+                  )
                 ) : (
                   <GalleryTile
                     cover

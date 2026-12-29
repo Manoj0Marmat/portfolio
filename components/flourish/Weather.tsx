@@ -9,9 +9,9 @@ const themeKey = "portfolio:theme";
 const themes = ["Auto", "Day", "Night"] as const;
 const choices = { auto: "Local weather", ...scenes, off: "Off" };
 const counts = {
-  rain: 102,
-  storm: 128,
-  snow: 78,
+  rain: 62,
+  storm: 80,
+  snow: 52,
   heat: 17,
   winter: 14,
   autumn: 13,
@@ -19,7 +19,7 @@ const counts = {
   cloud: 4,
   fog: 5,
   sun: 32,
-  night: 104,
+  night: 64,
 };
 function Backdrop({ scene }: { scene: Scene }) {
   return (

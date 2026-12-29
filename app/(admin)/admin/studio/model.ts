@@ -92,6 +92,14 @@ export const stateSchema = progressSchema.extend({
       language: z.enum(["cs", "sql"]),
       cs: z.string().max(80),
       sql: z.string().max(80),
+      editors: z.record(
+        z.string().regex(/^(cs|sql)-[a-z0-9-]{1,70}$/),
+        z.object({
+          example: text.optional(),
+          task: text.optional(),
+          input: z.string().max(1000).optional(),
+        }),
+      ).optional(),
       reviews: z.record(
         z.string().regex(/^(cs|sql)-[a-z0-9-]{1,70}$/),
         z.object({

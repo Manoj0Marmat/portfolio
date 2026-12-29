@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Thin accent bar at the top that fills as the page scrolls. Driven by a single
- * ScrollTrigger (reuses the shared ticker Lenis already runs) and animates only
+ * ScrollTrigger and animates only
  * transform: scaleX → GPU, no layout. Skipped under reduced-motion.
  */
 export function ScrollProgress() {

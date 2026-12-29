@@ -12,6 +12,7 @@ self.addEventListener(
         const db = new SQL.Database();
         try {
           const out = [];
+          const values = [];
           for (const stmt of db.iterateStatements(code)) {
             const columns = stmt.getColumnNames();
             const rows = [];
@@ -24,6 +25,7 @@ self.addEventListener(
                   .join("   |   "),
               );
             }
+            if (columns.length) values.push(rows);
             if (columns.length)
               out.push(
                 [columns.join("   |   "), ...rows, rows.length + " rows"].join(
@@ -33,6 +35,7 @@ self.addEventListener(
             if (out.length > 20) throw Error("Use at most 20 result sets.");
           }
           self.postMessage({
+            values,
             output:
               out.join("\n\n") ||
               "Statements completed. Use SELECT to inspect the rows.",

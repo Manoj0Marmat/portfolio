@@ -3,7 +3,7 @@ import { Cursor } from "@/components/flourish/Cursor";
 import { EasterEggs } from "@/components/flourish/EasterEggs";
 import { ScrollProgress } from "@/components/flourish/ScrollProgress";
 import { CommandPalette } from "@/components/palette/CommandPalette";
-import { LenisProvider } from "@/components/providers/LenisProvider";
+import { ScrollReveals } from "@/components/providers/ScrollReveals";
 import { PlayerProvider } from "@/components/providers/PlayerProvider";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteNav } from "@/components/site/SiteNav";
@@ -35,9 +35,9 @@ export default async function PublicLayout({
       <Cursor />
       <Atmosphere />
       <SiteNav />
-      <LenisProvider>
+      <ScrollReveals>
         <div className="flex-1">{children}</div>
-      </LenisProvider>
+      </ScrollReveals>
       <SiteFooter social={settings.socialLinks} />
       {settings.flourishes.commandPalette ? (
         <CommandPalette playlists={playlists} />

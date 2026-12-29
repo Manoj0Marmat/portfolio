@@ -32,14 +32,25 @@ export function InstagramEmbed({
     if (!el) return;
     let timer: number | undefined;
     let ready = false;
-    const observer = new IntersectionObserver((entries) => {
-      if (
-        !ready &&
-        entries.some((entry) => entry.isIntersecting) &&
-        timer === undefined
-      )
-        timer = window.setTimeout(() => warn(true), 10000);
-    });
+    const src = instagram(url)?.embed;
+    // Browser lazy-loading can still start every Instagram player well below the hero.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          entries.some((entry) => entry.isIntersecting) &&
+          src &&
+          el.src !== src
+        )
+          el.src = src;
+        if (
+          !ready &&
+          entries.some((entry) => entry.isIntersecting) &&
+          timer === undefined
+        )
+          timer = window.setTimeout(() => warn(true), 10000);
+      },
+      { rootMargin: "160px 0px" },
+    );
     observer.observe(el);
     function onMessage(event: MessageEvent) {
       if (
@@ -67,8 +78,7 @@ export function InstagramEmbed({
       }
     }
     window.addEventListener("message", onMessage);
-    const src = instagram(url)?.embed;
-    if (src && el.src !== src) el.src = src;
+
     return () => {
       observer.disconnect();
       clearTimeout(timer);

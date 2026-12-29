@@ -693,3 +693,32 @@
 .studio .sqlRows tr:nth-child(even) td {
   background: #141c28;
 }
+
+.studio .syntaxLab {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.studio .syntaxLab textarea {
+  font: 16px/1.55 var(--font-geist-mono), monospace;
+  background: #090e16;
+  color: #e4f4ff;
+  resize: vertical;
+  tab-size: 4;
+  overflow-wrap: anywhere;
+}
+.studio .syntaxLab [role="status"] {
+  background: #090e16;
+  border-radius: 12px;
+  padding: 12px;
+  max-height: 22rem;
+  overflow: auto;
+}
+.studio .syntaxLab pre { margin: 6px 0; line-height: 1.5; }
+.studio .syntaxLab details, .studio .syntaxLab p { margin: 0; }
+.studio .syntaxLab summary { cursor: pointer; padding: 8px 0; }
+.studio .syntaxLab .line { flex-wrap: wrap; }
+.studio .syntaxLab .pad:not(.tall) .cm-scroller { height: clamp(168px, 28dvh, 340px); }

@@ -2,30 +2,19 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
-/**
- * Smooth scroll (Lenis) + scroll-reveal (GSAP ScrollTrigger), on ONE rAF loop
- * (Lenis driven by gsap.ticker — the 2026-standard setup, avoids double-rAF jank).
- * Fully disabled under prefers-reduced-motion, so content is never hidden.
- */
-export function LenisProvider({ children }: { children: ReactNode }) {
+// Keep wheel and touch scrolling native. Only animate elements as they enter.
+export function ScrollReveals({ children }: { children: ReactNode }) {
+  const path = usePathname();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     gsap.registerPlugin(ScrollTrigger);
-
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
     // Reveal anything tagged [data-reveal] as it scrolls into view.
     const ctx = gsap.context(() => {
-      const upcoming = gsap.utils.toArray<HTMLElement>("[data-reveal]")
+      const upcoming = gsap.utils
+        .toArray<HTMLElement>("[data-reveal]")
         .filter((el) => el.getBoundingClientRect().top >= window.innerHeight);
       ScrollTrigger.batch(upcoming, {
         start: "top 95%",
@@ -44,11 +33,9 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     ScrollTrigger.refresh();
 
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
       ctx.revert();
     };
-  }, []);
+  }, [path]);
 
   return <>{children}</>;
 }

@@ -7,11 +7,18 @@
 }
 .field::before {
   content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 480px;
+  height: 480px;
+  transform: translate3d(var(--px,70vw),var(--py,35vh),0) translate(-50%,-50%);
   background-image: radial-gradient(#ff954c99 1.4px, transparent 1.6px),
     radial-gradient(closest-side, #ff772211, transparent);
   background-size: 22px 22px, 100% 100%;
-  mask-image: radial-gradient(240px at var(--px, 70%) var(--py, 35%), black, transparent);
+  mask-image: radial-gradient(240px at center, black, transparent);
 }
+.field { overflow: hidden; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) { .field::before { display: none; } }
 .spark {
   position: fixed;
   pointer-events: none;

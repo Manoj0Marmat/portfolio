@@ -5,6 +5,8 @@
   overflow: hidden;
   pointer-events: none;
   contain: strict;
+  /* Decorative artwork already has separate day and night palettes. */
+  color-scheme: only light;
   --tint: #92b7db;
   --speed: 12s;
   mask-image: linear-gradient(
@@ -95,7 +97,7 @@
 }
 .sky:is([data-scene="sun"], [data-scene="heat"]) i {
   animation-direction: reverse;
-  box-shadow: 0 0 8px currentColor;
+  box-shadow: 0 0 8px #ffbe6980;
 }
 .sky[data-scene="night"] {
   --tint: #949efa;
@@ -303,17 +305,17 @@
 .sky:is([data-scene="sun"], [data-scene="heat"], [data-scene="night"])::after {
   content: "";
   position: absolute;
-  top: 12%;
+  top: max(12%, 96px);
   right: 7%;
   width: clamp(46px, 5vw, 84px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, #fffdf0, #ffcf62);
+  background: url("/sky-sun.svg") center / contain no-repeat;
   box-shadow: 0 0 44px 16px #ffc34b88, 0 0 130px 65px #ffd16b44;
 }
 .sky[data-scene="night"]::after {
-  background: transparent;
-  box-shadow: inset -13px -6px 1px #e2efff;
+  background-image: url("/sky-moon.svg");
+  box-shadow: none;
   filter: drop-shadow(0 0 15px #a1bfff99);
 }
 .sky[data-scene="night"] i:nth-child(9n) {

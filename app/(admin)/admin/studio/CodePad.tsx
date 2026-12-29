@@ -31,10 +31,12 @@ export default function CodePad({
   value,
   onEdit,
   isSql,
+  sandbox = false,
 }: {
   value: string;
   onEdit: (v: string) => void;
   isSql: boolean;
+  sandbox?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const editor = useRef<EditorView | null>(null);
@@ -60,7 +62,7 @@ export default function CodePad({
         indentUnit.of("    "),
         isSql ? sql({ dialect: MSSQL }) : StreamLanguage.define(csharp),
         EditorView.contentAttributes.of({
-          "aria-label": "Solution editor",
+          "aria-label": sandbox ? "Syntax code" : "Solution editor",
           spellcheck: "false",
           autocapitalize: "off",
           autocorrect: "off",
@@ -87,7 +89,7 @@ export default function CodePad({
       editor.current = null;
       view.destroy();
     };
-  }, [isSql]);
+  }, [isSql, sandbox]);
   function command(label: string) {
     const v = editor.current;
     if (!v) return;
@@ -114,7 +116,7 @@ export default function CodePad({
     <div className={large ? "pad tall" : "pad"}>
       <div className="spread">
         <small>
-          {isSql ? "SQL Server" : "C#"} · {value.length.toLocaleString()} chars
+          {isSql ? (sandbox ? "SQLite" : "SQL Server") : "C#"} · {value.length.toLocaleString()} chars
         </small>
         <button onClick={() => setLarge(!large)}>
           {large ? "Compact" : "Expand editor"}

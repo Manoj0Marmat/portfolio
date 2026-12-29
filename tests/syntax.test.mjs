@@ -32,3 +32,55 @@ test("Recall tolerates spacing and SQL keyword case while protecting literal val
   assert.ok(!matches("cs", "a == b", "a => b"));
   assert.ok(!matches("cs", "a . . b", "a..b"));
 });
+
+import { practice } from "../app/(admin)/admin/studio/syntaxPractice.ts";
+import initSqlJs from "sql.js";
+
+test("Every lesson has an editable example, a task and an output target", () => {
+  for (const card of Object.values(catalog).flat()) {
+    const lab = practice(card);
+    assert.ok(lab.code && lab.task && lab.target, card.id);
+    if (card.id.startsWith("cs-")) assert.match(lab.code, /Console\.WriteLine/);
+  }
+});
+
+test("Each SQL starter returns rows and still needs work to meet the task", async () => {
+  const SQL = await initSqlJs({
+    locateFile: () => "public/runtime/sql-wasm.wasm",
+  });
+  for (const card of catalog.sql) {
+    const { setup, code, target } = practice(card);
+    const db = new SQL.Database();
+    try {
+      db.exec(setup);
+      const rows = db
+        .exec(code)[0]
+        .values.map((row) => row.map((x) => x ?? "NULL").join(" | "));
+      assert.ok(rows.length, card.id);
+      assert.notEqual(rows.join("\n"), target, card.id);
+    } finally {
+      db.close();
+    }
+  }
+});
+
+test("Syntax editor drafts round-trip separately from recall and each other", () => {
+  const data = {
+    language: "cs",
+    cs: "cs-array-sort",
+    sql: "sql-top",
+    reviews: {},
+    editors: {
+      "cs-array-sort": {
+        example: "Console.WriteLine(1);",
+        task: "",
+        input: "2",
+      },
+      "sql-top": { task: "SELECT 1;" },
+    },
+  };
+  assert.deepEqual(
+    stateSchema.shape.syntax.parse(JSON.parse(JSON.stringify(data))),
+    data,
+  );
+});
