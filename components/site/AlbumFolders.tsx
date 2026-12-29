@@ -15,7 +15,7 @@ export function AlbumFolders({
   return (
     <div className={styles.shelf}>
       {albums.map(({ id, slug, title, items }) => (
-        <div key={id} className={styles.folder}>
+        <div key={id} data-reveal className={styles.folder}>
           <div inert aria-hidden="true" className={styles.stack}>
             {items.slice(0, 3).map((item, index) => (
               <div key={item.id} className={styles.print}>

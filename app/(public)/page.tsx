@@ -22,7 +22,7 @@ export default async function HomePage() {
       <Hero settings={settings} />
 
       <Container className="pb-10">
-        <section className="border-y border-white/15 py-8">
+        <section data-reveal className="border-y border-white/15 py-8">
           <h2 className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-muted">Production work / RIB Software</h2>
           <div className="grid gap-8 sm:grid-cols-2">
             <div>

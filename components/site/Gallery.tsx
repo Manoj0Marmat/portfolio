@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { InstagramEmbed } from "./InstagramEmbed";
+import styles from "./Gallery.module.css";
 import { GalleryTile } from "./GalleryTile";
 import { instagram, kindOf, mediaLabel } from "@/lib/gallery";
 import { usePlayer } from "@/stores/playerStore";
@@ -12,17 +13,7 @@ type Item = {
   title: string | null;
   caption: string | null;
 };
-export function Gallery({
-  photos,
-  preview = false,
-}: {
-  photos: Item[];
-  preview?: boolean;
-}) {
-  const [expanded, expand] = useState(false);
-  const mixed = photos.some((p) => instagram(p.imageUrl));
-  const limit = 4;
-  const visible = preview && !expanded ? photos.slice(0, limit) : photos;
+export function Gallery({ photos }: { photos: Item[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [idx, set] = useState<number | null>(null);
   const active = idx === null ? null : photos[idx];
@@ -48,113 +39,70 @@ export function Gallery({
   }, [active]);
   return (
     <>
-      <div
-        className={
-          preview
-            ? "grid grid-cols-2 items-start gap-3 md:grid-cols-4 md:gap-4"
-            : mixed
-              ? photos.length === 1
-                ? "w-full"
-                : "grid grid-cols-1 items-start gap-6 md:grid-cols-2"
-              : photos.length === 1
-                ? "mx-auto max-w-3xl"
-                : photos.length === 2
-                  ? "grid grid-cols-2 items-start gap-3"
-                  : "columns-2 gap-3 sm:columns-3 [&>*]:mb-3"
-        }
-      >
-        {visible.map((p, i) =>
-          instagram(p.imageUrl) ? (
-            <article
-              key={p.id}
-              className="mx-auto w-full min-w-0 max-w-[500px]"
-            >
-              {active?.id !== p.id && (
-                <InstagramEmbed
-                  compact={preview}
-                  url={p.imageUrl}
-                  title={p.title}
-                />
-              )}
-              {preview ? (
+      <div className={styles.grid} data-count={photos.length}>
+        {photos.map((p, i) => {
+          const social = instagram(p.imageUrl);
+          const label = mediaLabel(p.imageUrl);
+          return (
+            <article key={p.id} className={styles.card} data-reveal>
+              <header className={styles.meta}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {social ? (label === "Instagram reel" ? "Reel" : "Post") : label}
+                {social && (
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={"Open on Instagram · " + (p.title || i + 1)}
+                  >
+                    Instagram ↗
+                  </a>
+                )}
+              </header>
+              {social && !p.thumbUrl ? (
+                <div className={styles.frame}>
+                  {active?.id !== p.id && (
+                    <InstagramEmbed tile url={p.imageUrl} title={p.title} />
+                  )}
+                </div>
+              ) : (
                 <button
                   type="button"
                   data-music-control
-                  className="flex w-full min-h-11 items-center justify-between gap-2 text-left text-sm hover:text-accent"
-                  aria-label={"Open Instagram viewer · " + (p.title || i + 1)}
+                  className={styles.tile}
+                  onClick={() => choose(i)}
+                  aria-label={"Open " + label + " · " + (p.title || i + 1)}
+                >
+                  <GalleryTile
+                    cover
+                    url={p.imageUrl}
+                    poster={p.thumbUrl}
+                    title={p.title}
+                  />
+                </button>
+              )}
+              <div className={styles.caption}>
+                <div>
+                  <h3>{p.title || label}</h3>
+                  {p.caption && <p>{p.caption}</p>}
+                </div>
+                <button
+                  type="button"
+                  data-music-control
+                  aria-label={
+                    (social ? "Open Instagram viewer" : "Expand " + label) +
+                    " · " +
+                    (p.title || i + 1)
+                  }
                   onClick={() => choose(i)}
                 >
-                  <span className="truncate">
-                    {p.title || mediaLabel(p.imageUrl)}
-                  </span>
-                  <span aria-hidden>↗</span>
+                  Expand ↗
                 </button>
-              ) : (
-                <div className="flex items-center justify-between gap-2 py-3">
-                  <div>
-                    <h2 className="font-semibold">{p.title}</h2>
-                    <p className="text-sm text-muted">{p.caption}</p>
-                  </div>
-                  <button
-                    type="button"
-                    data-music-control
-                    className="min-h-11 px-2"
-                    aria-label={"Open Instagram viewer · " + (p.title || i + 1)}
-                    onClick={() => choose(i)}
-                  >
-                    Expand ↗
-                  </button>
-                </div>
-              )}
+              </div>
             </article>
-          ) : (
-            <button
-              key={p.id}
-              type="button"
-              data-music-control
-              aria-label={
-                "Open " + mediaLabel(p.imageUrl) + " · " + (p.title || i + 1)
-              }
-              onClick={() => choose(i)}
-              className="group block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 hover:border-orange-300/50"
-            >
-              <span className={preview ? "block aspect-[4/5]" : "block"}>
-                <GalleryTile
-                  cover={preview}
-                  url={p.imageUrl}
-                  poster={p.thumbUrl}
-                  title={p.title}
-                />
-              </span>
-              {preview
-                ? p.title && (
-                    <span className="block truncate p-2 text-left text-sm">
-                      {p.title}
-                    </span>
-                  )
-                : (p.title || p.caption) && (
-                    <span className="block bg-white/5 p-3 text-left">
-                      <span className="block font-medium">{p.title}</span>
-                      {p.caption && (
-                        <span className="mt-1 block text-sm text-muted">
-                          {p.caption}
-                        </span>
-                      )}
-                    </span>
-                  )}
-            </button>
-          ),
-        )}
+          );
+        })}
       </div>
-      {visible.length < photos.length && (
-        <button
-          type="button"
-          className="mx-auto mt-4 block min-h-11 rounded-full border border-current/20 px-5 text-sm hover:text-accent"
-          onClick={() => expand(true)}
-        >
-          Show {photos.length - visible.length} more ↓
-        </button>
-      )}
       <dialog
         ref={dialog}
         data-music-control

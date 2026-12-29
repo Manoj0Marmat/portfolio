@@ -1,27 +1,31 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import styles from "./Gallery.module.css";
 import { instagram } from "@/lib/gallery";
 
 export function InstagramEmbed({
   url,
   title,
   compact = false,
+  tile = false,
 }: {
   url: string;
   compact?: boolean;
+  tile?: boolean;
   title?: string | null;
 }) {
   const container = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [width, setWidth] = useState(0);
+  const scaled = compact || tile;
   useEffect(() => {
-    if (!compact || !container.current) return;
+    if (!scaled || !container.current) return;
     // Keep the provider at a supported width and scale its full measured height.
     const observer = new ResizeObserver(([entry]) => {
-      setScale(entry.contentRect.width / 400);
+      setWidth(entry.contentRect.width);
     });
     observer.observe(container.current);
     return () => observer.disconnect();
-  }, [compact]);
+  }, [scaled]);
   const post = instagram(url);
   const [attempt, retry] = useState(0);
   const [height, resize] = useState<number>();
@@ -51,7 +55,7 @@ export function InstagramEmbed({
       },
       { rootMargin: "160px 0px" },
     );
-    observer.observe(el);
+    observer.observe(container.current ?? el);
     function onMessage(event: MessageEvent) {
       if (
         event.source !== el?.contentWindow ||
@@ -86,14 +90,18 @@ export function InstagramEmbed({
     };
   }, [attempt, url]);
   if (!post) return null;
+  const frameHeight = height ?? 740;
+  const scale = tile
+    ? Math.min(width / 400, (width * 1.55) / frameHeight)
+    : width / 400;
+  const ready = !!height && (!scaled || width > 0);
   return (
     <div
       ref={container}
       className="mx-auto w-full min-w-0 max-w-[500px] text-left"
       data-music-control
-      data-lenis-prevent=""
     >
-      {(!compact || slow) && (
+      {!scaled && (
         <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
           <a
             href={post.href}
@@ -116,19 +124,36 @@ export function InstagramEmbed({
           </button>
         </div>
       )}
-      {slow && (
+      {slow && !scaled && (
         <p role="status" className="mb-3 text-sm">
           If the post is blank, try reloading it or open it on Instagram. Some
           browsers restrict embedded content.
         </p>
       )}
       <div
-        style={
-          compact
-            ? { height: (height ?? 740) * scale, overflow: "hidden" }
-            : undefined
-        }
+        className={styles.player}
+        data-tile={tile}
+        data-ready={ready || (!scaled && slow)}
+        style={compact ? { height: frameHeight * scale } : undefined}
       >
+        {!ready && (
+          <div className={styles.wait} role="status">
+            {slow && tile ? (
+              <button
+                type="button"
+                onClick={() => {
+                  warn(false);
+                  resize(undefined);
+                  retry(attempt + 1);
+                }}
+              >
+                Retry Instagram ↻
+              </button>
+            ) : !compact && !slow ? (
+              "Loading Instagram…"
+            ) : null}
+          </div>
+        )}
         <iframe
           ref={frame}
           key={attempt}
@@ -139,11 +164,11 @@ export function InstagramEmbed({
           referrerPolicy="no-referrer"
           onError={() => warn(true)}
           style={{
-            height: height ?? 740,
+            height: frameHeight,
             colorScheme: "light",
-            ...(compact && {
+            ...(scaled && {
               width: 400,
-              transformOrigin: "top left",
+              transformOrigin: tile ? "center" : "top left",
               transform: "scale(" + scale + ")",
             }),
           }}
