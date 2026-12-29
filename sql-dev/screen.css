@@ -1,0 +1,23 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  color-scheme: dark;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  max-width: 100%;
+}
+.studio .sqlChoice {
+  margin: 1rem 0;
+}
+.studio pre {
+  max-width: 100%;
+  overflow: auto;
+}
+.studio .cm-editor {
+  --font-geist-mono: monospace;
+}

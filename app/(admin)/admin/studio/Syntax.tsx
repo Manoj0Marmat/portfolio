@@ -1,4 +1,5 @@
 "use client";
+import { sqlPreview } from "./sqlPreview";
 import { SqlChoice } from "./SqlChoice";
 import { SyntaxEditor } from "./SyntaxEditor";
 import { useState } from "react";
@@ -73,9 +74,11 @@ export function Syntax({ s, update }: Props) {
       <div className="spread">
         <h2>Syntax trainer</h2>
         <div className="line">
-          <button aria-pressed={lang === "cs"} onClick={() => change("cs")}>
-            C#
-          </button>
+          {!sqlPreview && (
+            <button aria-pressed={lang === "cs"} onClick={() => change("cs")}>
+              C#
+            </button>
+          )}
           <button aria-pressed={lang === "sql"} onClick={() => change("sql")}>
             SQL Server
           </button>

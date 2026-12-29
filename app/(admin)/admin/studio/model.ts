@@ -11,7 +11,7 @@ const week = z.object({
   gate: text,
   job: text,
 });
-const exercise = z.object({
+export const exercise = z.object({
   num: z.int(),
   title: text,
   prompt: text,

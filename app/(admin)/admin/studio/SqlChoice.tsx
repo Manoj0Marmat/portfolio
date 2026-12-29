@@ -1,4 +1,5 @@
 "use client";
+import { sqlPreview } from "./sqlPreview";
 import { createContext, useContext } from "react";
 import type { Props } from "./Studio";
 
@@ -6,6 +7,7 @@ import { SyntaxEditor } from "./SyntaxEditor";
 
 export const AzureReady = createContext(false);
 export function SqlChoice({ s, update }: Pick<Props, "s" | "update">) {
+  const docker = sqlPreview;
   const configured = useContext(AzureReady);
   const azure = s.sqlEngine === "azure";
   return (
@@ -16,7 +18,7 @@ export function SqlChoice({ s, update }: Pick<Props, "s" | "update">) {
           aria-pressed={azure}
           onClick={() => update({ ...s, sqlEngine: "azure" })}
         >
-          Azure SQL
+          {docker ? "Docker SQL Server" : "Azure SQL"}
         </button>
         <button
           aria-pressed={!azure}
@@ -27,11 +29,19 @@ export function SqlChoice({ s, update }: Pick<Props, "s" | "update">) {
       </div>
       <p className="help">
         {!configured
-          ? "Azure SQL is not connected. SQLite is available now. "
+          ? docker
+            ? "Docker is disabled. "
+            : "Azure SQL is not connected. SQLite is available now. "
           : null}
-        {azure
-          ? "Native T-SQL · Free tier checked before execution. Use #temporary tables in a single batch."
-          : configured ? "SQLite · Runs on this device. Select Azure SQL for T-SQL." : "Queries run on this device."}{" "}
+        {docker
+          ? azure
+            ? "SQL Server Developer · Temporary tables only. One batch per run."
+            : "SQLite runs locally in this browser."
+          : azure
+            ? "Native T-SQL · Free tier checked before execution. Use #temporary tables in a single batch."
+            : configured
+              ? "SQLite · Runs on this device. Select Azure SQL for T-SQL."
+              : "Queries run on this device."}{" "}
         Each engine keeps its own draft.
       </p>
     </div>

@@ -49,3 +49,4 @@ next-env.d.ts
 /judge/browser/
 
 /public/devquest-runtime/
+/sql-exercises.json

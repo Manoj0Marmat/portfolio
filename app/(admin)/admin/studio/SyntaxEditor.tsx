@@ -157,7 +157,7 @@ export function SyntaxEditor({
       </div>
       <p>
         {azure
-          ? "Azure SQL · One batch per run. No GO separators. Results are limited to 200 rows per set."
+          ? "T-SQL · One batch per run. No GO separators. Results are limited to 200 rows per set."
           : sql
             ? (lesson.adapted
                 ? "SQLite adaptation of the SQL Server syntax above."

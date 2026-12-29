@@ -1,4 +1,6 @@
+import { sqlPreview } from "./sqlPreview";
 import { useEffect, useState } from "react";
+import { download } from "./Studio";
 import { Solve } from "./Solve";
 import type { Props } from "./Studio";
 import { next, count, score, type Card } from "./model";
@@ -311,6 +313,20 @@ export function Library(props: Props & { sql?: boolean }) {
         <p className="help">
           Run and submit with your selected engine. The step debugger uses
           SQLite.
+          {!sqlPreview && (
+            <button
+              onClick={() =>
+                download(
+                  new Blob([JSON.stringify(lib.exercises.slice(21, 27))], {
+                    type: "application/json",
+                  }),
+                  "sql-exercises.json",
+                )
+              }
+            >
+              Export SQL exercises
+            </button>
+          )}
         </p>
       )}
       <progress max={size} value={solved} />

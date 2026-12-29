@@ -1,0 +1,19 @@
+{
+  "name": "Studio SQL development",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [4317],
+  "portsAttributes": {
+    "4317": {
+      "label": "Studio SQL development",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    },
+    "15437": { "onAutoForward": "ignore" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "postCreateCommand": "npm ci --no-audit --no-fund",
+  "postStartCommand": "nohup npm run sql:dev >/tmp/studio-sql-dev.log 2>&1 </dev/null &"
+}

@@ -13,7 +13,10 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "db:seed": "tsx --env-file=.env.local lib/db/seed.ts"
+    "db:seed": "tsx --env-file=.env.local lib/db/seed.ts",
+    "sql:dev": "tsx sql-dev/server.ts",
+    "sql:prepare": "tsx sql-dev/prepare.ts",
+    "sql:smoke": "tsx sql-dev/smoke.ts"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",

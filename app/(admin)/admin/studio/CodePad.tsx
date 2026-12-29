@@ -1,4 +1,5 @@
 "use client";
+import { sqlPreview } from "./sqlPreview";
 import { useEffect, useRef, useLayoutEffect, useState } from "react";
 import { EditorState } from "@codemirror/state";
 import {
@@ -118,8 +119,14 @@ export default function CodePad({
     <div className={large ? "pad tall" : "pad"}>
       <div className="spread">
         <small>
-          {isSql ? (azure ? "Azure SQL" : "SQLite") : "C#"} ·{" "}
-          {value.length.toLocaleString()} chars
+          {isSql
+            ? azure
+              ? sqlPreview
+                ? "SQL Server"
+                : "Azure SQL"
+              : "SQLite"
+            : "C#"}{" "}
+          · {value.length.toLocaleString()} chars
         </small>
         <button onClick={() => setLarge(!large)}>
           {large ? "Compact" : "Expand editor"}

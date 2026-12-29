@@ -1,4 +1,5 @@
 "use client";
+import { sqlPreview } from "./sqlPreview";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Draft, Exercise } from "./model";
 import { runAzure } from "./runAzure";
@@ -44,7 +45,11 @@ export function Judge({
       clearTimeout(timeout);
       status("");
     };
-    status("Checking free limit settings and running Azure SQL…");
+    status(
+      sqlPreview
+        ? "Starting SQL Server and testing…"
+        : "Checking free limit settings and running Azure SQL…",
+    );
     try {
       const setups = sqlSetups(index, ex);
       const sets = await runAzure(
@@ -73,7 +78,7 @@ export function Judge({
     } catch (e) {
       if (!controller.signal.aborted) fail(String(e));
       else if (controller.signal.reason === "timeout") {
-        fail("Azure SQL timed out. Retry or switch to SQLite.");
+        fail("SQL execution timed out. Retry or switch to SQLite.");
         status("");
       }
     } finally {
@@ -174,7 +179,7 @@ export function Judge({
       </div>
       <p className="help">
         {azure ? (
-          "Azure SQL · Use the #tables shown above. Run one query per test. Submit saves your verdict."
+          "T-SQL · Use the #tables shown above. Run one query per test. Submit saves your verdict."
         ) : (
           <>
             {index < 21
