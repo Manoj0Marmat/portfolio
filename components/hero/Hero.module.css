@@ -1,4 +1,6 @@
-.hero { isolation: isolate; }
+.hero {
+  isolation: isolate;
+}
 .stage {
   position: relative;
   display: grid;
@@ -10,8 +12,17 @@
 .grid {
   position: absolute;
   inset: 12% 2%;
-  background: repeating-linear-gradient(120deg, transparent 0 7px, #ffffff29 7px 8px);
-  mask-image: linear-gradient(145deg, transparent 5%, black 39% 66%, transparent);
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 7px,
+    #ffffff29 7px 8px
+  );
+  mask-image: linear-gradient(
+    145deg,
+    transparent 5%,
+    black 39% 66%,
+    transparent
+  );
 }
 .photo {
   position: absolute;
@@ -20,7 +31,8 @@
   background: transparent;
   max-width: 100%;
 }
-.photo img, .light {
+.photo img,
+.light {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -29,17 +41,37 @@
   object-position: center top;
   pointer-events: none;
 }
-.photo img:first-child { position: relative; display: block; width: auto; height: auto; max-width: 100%; max-height: 100cqw; }
-.stage { container-type: inline-size; }
-.photo img { filter: saturate(.64) contrast(1.04); }
+.photo img:first-child {
+  position: relative;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100cqw;
+}
+.stage {
+  container-type: inline-size;
+}
+.photo img {
+  filter: saturate(0.64) contrast(1.04);
+}
 .photo .lens {
-  mask-image: radial-gradient(circle at var(--x) var(--y), black 10%, transparent 36%);
+  mask-image: radial-gradient(
+    circle at var(--x) var(--y),
+    black 10%,
+    transparent 36%
+  );
   transform-origin: var(--x) var(--y);
   transform: scale(1.08);
-  filter: saturate(1.18) brightness(1.20);
+  filter: saturate(1.18) brightness(1.2);
 }
 .light {
-  background: radial-gradient(circle at var(--x) var(--y), transparent 18%, #fff5 18.2%, transparent 18.7%);
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    transparent 18%,
+    #fff5 18.2%,
+    transparent 18.7%
+  );
   mix-blend-mode: screen;
   transform-origin: var(--x) var(--y);
   animation: pulse 5s ease-in-out infinite alternate;
@@ -49,40 +81,76 @@
   bottom: 9%;
   right: 2%;
   padding: 6px 10px;
-  font: 11px var(--font-geist-mono), monospace;
-  letter-spacing: .12em;
+  font:
+    11px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.12em;
   background: var(--accent);
   color: #111;
 }
-.hero[data-effect="terminal"] .photo img { filter: grayscale(1) contrast(1.1); }
-.hero[data-effect="terminal"] .photo .lens { filter: none; transform: none; }
+.hero[data-effect="terminal"] .photo img {
+  filter: grayscale(1) contrast(1.1);
+}
+.hero[data-effect="terminal"] .photo .lens {
+  filter: none;
+  transform: none;
+}
 .hero[data-effect="terminal"] .light {
-  background: radial-gradient(circle at var(--x) var(--y), #ff741b42, transparent 42%);
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    #ff741b42,
+    transparent 42%
+  );
 }
 .hero[data-effect="particle"] .light {
-  background: radial-gradient(circle, #ffb066 1px, transparent 1.5px) 0 0 / 6px 6px;
+  background: radial-gradient(circle, #ffb066 1px, transparent 1.5px) 0 0 / 6px
+    6px;
   mask-image: linear-gradient(33deg, black, transparent 50%);
   animation: drift 8s linear infinite;
 }
-.hero[data-effect="original"] .photo { clip-path: none; background: transparent; }
-.hero[data-effect="original"] img { object-fit: contain; object-position: center; filter: none; }
-@keyframes pulse { to { transform: scale(1.4); opacity: .15; } }
-@keyframes drift { to { background-position: 12px -24px; } }
-.stage[data-paused] .light { animation-play-state: paused; }
+.hero[data-effect="original"] .photo {
+  clip-path: none;
+  background: transparent;
+}
+.hero[data-effect="original"] img {
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+@keyframes pulse {
+  to {
+    transform: scale(1.4);
+    opacity: 0.15;
+  }
+}
+@keyframes drift {
+  to {
+    background-position: 12px -24px;
+  }
+}
+.stage[data-paused] .light {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero .stage .light { animation: none; }
+  .hero .stage .light {
+    animation: none;
+  }
 }
 
-.label { color: var(--background); }
+.label {
+  color: var(--background);
+}
 
 /* Keep the portrait intact in daylight. Put the effect around the image. */
 :global(html[data-light="day"]) .hero .photo {
   clip-path: none;
   border-radius: 20px;
-  box-shadow: 0 16px 44px #724c2724, 0 0 0 5px #ffffffa6;
+  box-shadow:
+    0 16px 44px #724c2724,
+    0 0 0 5px #ffffffa6;
 }
 :global(html[data-light="day"]) .hero .photo img:first-child {
-  filter: brightness(1.22) contrast(.88) saturate(.95);
+  filter: brightness(1.16) contrast(0.96) saturate(1.04);
 }
 :global(html[data-light="day"]) .hero :is(.light, .lens, .label) {
   display: none;
@@ -93,4 +161,130 @@
   inset: -4%;
   background: radial-gradient(ellipse, #ffca8f66, transparent 68%);
   pointer-events: none;
+}
+
+.dayArt {
+  display: none;
+}
+:global(html[data-light="day"]) .dayArt {
+  display: block;
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  pointer-events: none;
+  --ink: #ca6225;
+  --wash: #ffce87;
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    #fff6d9,
+    var(--wash) 60%,
+    #f6b976
+  );
+  translate: calc((var(--x) - 50%) * 0.13) calc((var(--y) - 50%) * 0.1);
+  transition: translate 280ms ease-out;
+}
+.dayArt i {
+  position: absolute;
+  inset: -5%;
+  border: 1px solid color-mix(in srgb, var(--ink) 58%, transparent);
+  border-radius: 50%;
+  animation: orbit 24s linear infinite;
+}
+.dayArt i::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  width: clamp(7px, 2.5cqw, 13px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 5px #fff7;
+}
+.dayArt i:nth-child(2) {
+  inset: 5%;
+  animation-direction: reverse;
+  animation-duration: 16s;
+  rotate: 160deg;
+}
+.dayArt i:nth-child(3) {
+  inset: 14%;
+  border-style: dashed;
+  animation-duration: 45s;
+  rotate: 30deg;
+}
+.hero[data-variant="webgl"] .dayArt i {
+  animation: wave 4.5s ease-out infinite;
+  inset: 10%;
+}
+.hero[data-variant="webgl"] .dayArt i:nth-child(2) {
+  animation-delay: -1.5s;
+}
+.hero[data-variant="webgl"] .dayArt i:nth-child(3) {
+  animation-delay: -3s;
+}
+.hero[data-variant="terminal"] .dayArt {
+  --ink: #315478;
+  --wash: #b9d3ef;
+  box-shadow: inset -38px 10px 0 #738db36e;
+}
+.hero[data-variant="particle"] .dayArt {
+  --ink: #ac482b;
+  background:
+    radial-gradient(#b9542780 1.3px, transparent 1.7px) 0 0/12px 12px,
+    linear-gradient(120deg, #ffe6bf, #ffc1aa);
+  animation: drift 10s linear infinite;
+}
+.hero[data-variant="particle"] .dayArt i::before {
+  border-radius: 0;
+  width: 5cqw;
+  clip-path: polygon(
+    50% 0,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0 50%,
+    37% 37%
+  );
+}
+:global(html[data-light="day"]) .hero .grid {
+  display: none;
+}
+:global(html[data-light="day"]) .hero .dayArt + .photo,
+:global(html[data-light="day"]) .hero .grid + .photo {
+  box-shadow:
+    0 22px 54px #49290e30,
+    0 0 0 4px #fffefa;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wave {
+  from {
+    scale: 0.78;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+.stage[data-paused] .dayArt,
+.stage[data-paused] .dayArt i {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .stage .dayArt,
+  .hero .stage .dayArt i {
+    animation: none;
+    transition: none;
+  }
 }

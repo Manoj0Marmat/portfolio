@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { InstagramEmbed } from "@/components/site/InstagramEmbed";
 import { ImageUploader } from "./ImageUploader";
 import { inputCls } from "./form";
 import { kindOf, instagram, type Kind } from "@/lib/gallery";
@@ -60,7 +61,7 @@ export function GallerySource({
               <summary className="cursor-pointer text-accent">
                 Preview {post.label.toLowerCase()}
               </summary>
-              <Preview src={post.embed} />
+              <Preview src={post.href} />
             </details>
           ) : (
             link && (
@@ -92,13 +93,7 @@ export function GallerySource({
 function Preview({ src }: { src: string }) {
   const [show, open] = useState(false);
   return show ? (
-    <iframe
-      src={src}
-      title="Instagram preview"
-      className="h-[60dvh] w-full"
-      referrerPolicy="no-referrer"
-      allowFullScreen
-    />
+    <InstagramEmbed url={src} title="Instagram preview" />
   ) : (
     <button type="button" className="py-3" onClick={() => open(true)}>
       Load from Instagram ↗

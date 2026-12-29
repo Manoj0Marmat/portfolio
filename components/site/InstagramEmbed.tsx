@@ -1,0 +1,113 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { instagram } from "@/lib/gallery";
+
+export function InstagramEmbed({
+  url,
+  title,
+}: {
+  url: string;
+  title?: string | null;
+}) {
+  const post = instagram(url);
+  const [attempt, retry] = useState(0);
+  const [height, resize] = useState<number>();
+  const [slow, warn] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    let timer: number | undefined;
+    let ready = false;
+    const observer = new IntersectionObserver((entries) => {
+      if (
+        !ready &&
+        entries.some((entry) => entry.isIntersecting) &&
+        timer === undefined
+      )
+        timer = window.setTimeout(() => warn(true), 10000);
+    });
+    observer.observe(el);
+    function onMessage(event: MessageEvent) {
+      if (
+        event.source !== el?.contentWindow ||
+        event.origin !== "https://www.instagram.com"
+      )
+        return;
+      try {
+        const data =
+          typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        const h = data?.details?.height;
+        if (
+          data?.type !== "MEASURE" ||
+          !Number.isFinite(h) ||
+          h < 150 ||
+          h > 4000
+        )
+          return;
+        ready = true;
+        clearTimeout(timer);
+        resize(Math.ceil(h));
+        warn(false);
+      } catch {
+        /* Ignore unrelated provider messages. */
+      }
+    }
+    window.addEventListener("message", onMessage);
+    const src = instagram(url)?.embed;
+    if (src && el.src !== src) el.src = src;
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+      window.removeEventListener("message", onMessage);
+    };
+  }, [attempt, url]);
+  if (!post) return null;
+  return (
+    <div
+      className="mx-auto w-full min-w-0 max-w-[500px] text-left"
+      data-music-control
+      data-lenis-prevent=""
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+        <a
+          href={post.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4"
+        >
+          Open on Instagram ↗
+        </a>
+        <button
+          type="button"
+          className="min-h-10 px-2"
+          onClick={() => {
+            warn(false);
+            resize(undefined);
+            retry(attempt + 1);
+          }}
+        >
+          Reload post
+        </button>
+      </div>
+      {slow && (
+        <p role="status" className="mb-3 text-sm">
+          If the post is blank, try reloading it or open it on Instagram. Some
+          browsers restrict embedded content.
+        </p>
+      )}
+      <iframe
+        ref={frame}
+        key={attempt}
+        title={title || post.label}
+        allow="fullscreen; encrypted-media; picture-in-picture"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => warn(true)}
+        style={{ height: height ?? 740, colorScheme: "light" }}
+        className="block w-full rounded-xl border-0 bg-white"
+      />
+    </div>
+  );
+}

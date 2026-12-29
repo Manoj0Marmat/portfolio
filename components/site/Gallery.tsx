@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { InstagramEmbed } from "./InstagramEmbed";
 import { GalleryTile } from "./GalleryTile";
 import { instagram, kindOf, mediaLabel } from "@/lib/gallery";
 import { usePlayer } from "@/stores/playerStore";
@@ -22,7 +23,10 @@ export function Gallery({ photos }: { photos: Item[] }) {
     if (kindOf(photos[index].imageUrl) !== "photo" && player.isPlaying)
       player.toggle();
     set(index);
-    dialog.current?.showModal();
+    if (dialog.current) {
+      dialog.current.scrollTop = 0;
+      dialog.current.showModal();
+    }
   }
   useEffect(() => {
     if (!active) return;
@@ -36,35 +40,69 @@ export function Gallery({ photos }: { photos: Item[] }) {
     <>
       <div
         className={
-          photos.length === 1
-            ? "mx-auto max-w-3xl"
-            : "columns-2 gap-3 sm:columns-3 [&>*]:mb-3"
+          photos.some((p) => instagram(p.imageUrl))
+            ? photos.length === 1
+              ? "w-full"
+              : "grid grid-cols-1 items-start gap-6 md:grid-cols-2"
+            : photos.length === 1
+              ? "mx-auto max-w-3xl"
+              : "columns-2 gap-3 sm:columns-3 [&>*]:mb-3"
         }
       >
-        {photos.map((p, i) => (
-          <button
-            key={p.id}
-            type="button"
-            data-music-control
-            aria-label={
-              "Open " + mediaLabel(p.imageUrl) + " · " + (p.title || i + 1)
-            }
-            onClick={() => choose(i)}
-            className="group block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 hover:border-orange-300/50"
-          >
-            <GalleryTile url={p.imageUrl} poster={p.thumbUrl} title={p.title} />
-            {(p.title || p.caption) && (
-              <span className="block bg-white/5 p-3 text-left">
-                <span className="block font-medium">{p.title}</span>
-                {p.caption && (
-                  <span className="mt-1 block text-sm text-muted">
-                    {p.caption}
-                  </span>
-                )}
-              </span>
-            )}
-          </button>
-        ))}
+        {photos.map((p, i) =>
+          instagram(p.imageUrl) ? (
+            <article
+              key={p.id}
+              className="mx-auto w-full min-w-0 max-w-[500px]"
+            >
+              {active?.id !== p.id && (
+                <InstagramEmbed url={p.imageUrl} title={p.title} />
+              )}
+              <div className="flex items-center justify-between gap-2 py-3">
+                <div>
+                  <h2 className="font-semibold">{p.title}</h2>
+                  <p className="text-sm text-muted">{p.caption}</p>
+                </div>
+                <button
+                  type="button"
+                  data-music-control
+                  className="min-h-11 px-2"
+                  aria-label={"Open Instagram viewer · " + (p.title || i + 1)}
+                  onClick={() => choose(i)}
+                >
+                  Expand ↗
+                </button>
+              </div>
+            </article>
+          ) : (
+            <button
+              key={p.id}
+              type="button"
+              data-music-control
+              aria-label={
+                "Open " + mediaLabel(p.imageUrl) + " · " + (p.title || i + 1)
+              }
+              onClick={() => choose(i)}
+              className="group block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 hover:border-orange-300/50"
+            >
+              <GalleryTile
+                url={p.imageUrl}
+                poster={p.thumbUrl}
+                title={p.title}
+              />
+              {(p.title || p.caption) && (
+                <span className="block bg-white/5 p-3 text-left">
+                  <span className="block font-medium">{p.title}</span>
+                  {p.caption && (
+                    <span className="mt-1 block text-sm text-muted">
+                      {p.caption}
+                    </span>
+                  )}
+                </span>
+              )}
+            </button>
+          ),
+        )}
       </div>
       <dialog
         ref={dialog}
@@ -115,27 +153,13 @@ export function Gallery({ photos }: { photos: Item[] }) {
             </div>
             <figure
               key={active.id}
-              className="mx-auto mt-3 w-fit max-w-full px-2 pb-10 text-center"
+              className={
+                "mx-auto mt-3 max-w-full px-2 pb-10 text-center " +
+                (post ? "w-full" : "w-fit")
+              }
             >
               {post ? (
-                <>
-                  <iframe
-                    title={active.title || post.label}
-                    src={post.embed}
-                    allow="fullscreen; encrypted-media; picture-in-picture"
-                    allowFullScreen
-                    referrerPolicy="no-referrer"
-                    className="h-[min(70dvh,820px)] w-[min(96vw,470px)] rounded-xl bg-white"
-                  />
-                  <a
-                    href={post.href}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    className="inline-block py-3 text-orange-300"
-                  >
-                    Open on Instagram ↗
-                  </a>
-                </>
+                <InstagramEmbed url={active.imageUrl} title={active.title} />
               ) : kindOf(active.imageUrl) === "video" ? (
                 <video
                   controls

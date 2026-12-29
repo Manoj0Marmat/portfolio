@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { instagram } from "@/lib/gallery";
+import { InstagramEmbed } from "@/components/site/InstagramEmbed";
 import { GalleryTile } from "@/components/site/GalleryTile";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -26,11 +28,23 @@ export default async function PhotosPage() {
       />
       <Container className="pb-8">
         {albums.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
             {albums.map((a, i) => {
               const cover =
                 covers[i].find((photo) => photo.id === a.coverPhotoId) ??
                 covers[i][0];
+              if (cover && !cover.thumbUrl && instagram(cover.imageUrl))
+                return (
+                  <article key={a.id} className="min-w-0">
+                    <Link
+                      className="flex min-h-11 items-center justify-between font-semibold"
+                      href={`/photos/${a.slug}`}
+                    >
+                      {a.title} <span className="text-sm">View album ↗</span>
+                    </Link>
+                    <InstagramEmbed title={a.title} url={cover.imageUrl} />
+                  </article>
+                );
               return (
                 <Link
                   key={a.id}
