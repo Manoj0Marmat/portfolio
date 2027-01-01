@@ -1,0 +1,656 @@
+{
+ "server": "Microsoft SQL Server 2025 (RTM-CU3) (KB5077896) - 17.0.4025.3 (X64)",
+ "recordedAt": "2027-01-01",
+ "examples": {
+  "inner-join": {
+   "hash": "2c5acd68e2c7d3bb",
+   "sets": [
+    {
+     "columns": [
+      "StudentRoll",
+      "Name",
+      "MarkRoll",
+      "Subject",
+      "Score"
+     ],
+     "rows": [
+      [
+       1,
+       "Aarti",
+       1,
+       "Marathi",
+       84
+      ],
+      [
+       1,
+       "Aarti",
+       1,
+       "Maths",
+       91
+      ],
+      [
+       2,
+       "Ganesh",
+       2,
+       "Maths",
+       78
+      ],
+      [
+       3,
+       "Pooja",
+       3,
+       "Maths",
+       88
+      ],
+      [
+       4,
+       "Sai",
+       4,
+       "Maths",
+       65
+      ]
+     ]
+    }
+   ]
+  },
+  "left-join": {
+   "hash": "5c52edfa41a6e7ca",
+   "sets": [
+    {
+     "columns": [
+      "StudentRoll",
+      "Name",
+      "MarkRoll",
+      "Subject",
+      "Score"
+     ],
+     "rows": [
+      [
+       1,
+       "Aarti",
+       1,
+       "Marathi",
+       84
+      ],
+      [
+       1,
+       "Aarti",
+       1,
+       "Maths",
+       91
+      ],
+      [
+       2,
+       "Ganesh",
+       2,
+       "Maths",
+       78
+      ],
+      [
+       3,
+       "Pooja",
+       3,
+       "Maths",
+       88
+      ],
+      [
+       4,
+       "Sai",
+       4,
+       "Maths",
+       65
+      ],
+      [
+       5,
+       "Vithal",
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  "right-join": {
+   "hash": "c8fd632ba35865fe",
+   "sets": [
+    {
+     "columns": [
+      "StudentRoll",
+      "Name",
+      "MarkRoll",
+      "Subject",
+      "Score"
+     ],
+     "rows": [
+      [
+       1,
+       "Aarti",
+       1,
+       "Marathi",
+       84
+      ],
+      [
+       1,
+       "Aarti",
+       1,
+       "Maths",
+       91
+      ],
+      [
+       2,
+       "Ganesh",
+       2,
+       "Maths",
+       78
+      ],
+      [
+       3,
+       "Pooja",
+       3,
+       "Maths",
+       88
+      ],
+      [
+       4,
+       "Sai",
+       4,
+       "Maths",
+       65
+      ],
+      [
+       null,
+       null,
+       6,
+       "Maths",
+       70
+      ]
+     ]
+    }
+   ]
+  },
+  "full-join": {
+   "hash": "54827db82367f139",
+   "sets": [
+    {
+     "columns": [
+      "StudentRoll",
+      "Name",
+      "MarkRoll",
+      "Subject",
+      "Score"
+     ],
+     "rows": [
+      [
+       1,
+       "Aarti",
+       1,
+       "Marathi",
+       84
+      ],
+      [
+       1,
+       "Aarti",
+       1,
+       "Maths",
+       91
+      ],
+      [
+       2,
+       "Ganesh",
+       2,
+       "Maths",
+       78
+      ],
+      [
+       3,
+       "Pooja",
+       3,
+       "Maths",
+       88
+      ],
+      [
+       4,
+       "Sai",
+       4,
+       "Maths",
+       65
+      ],
+      [
+       5,
+       "Vithal",
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       6,
+       "Maths",
+       70
+      ]
+     ]
+    }
+   ]
+  },
+  "cross-join": {
+   "hash": "8b7ecee9193eb045",
+   "sets": [
+    {
+     "columns": [
+      "RollNo",
+      "Name",
+      "Subject"
+     ],
+     "rows": [
+      [
+       1,
+       "Aarti",
+       "Maths"
+      ],
+      [
+       1,
+       "Aarti",
+       "Marathi"
+      ],
+      [
+       2,
+       "Ganesh",
+       "Maths"
+      ],
+      [
+       2,
+       "Ganesh",
+       "Marathi"
+      ],
+      [
+       3,
+       "Pooja",
+       "Maths"
+      ],
+      [
+       3,
+       "Pooja",
+       "Marathi"
+      ],
+      [
+       4,
+       "Sai",
+       "Maths"
+      ],
+      [
+       4,
+       "Sai",
+       "Marathi"
+      ],
+      [
+       5,
+       "Vithal",
+       "Maths"
+      ],
+      [
+       5,
+       "Vithal",
+       "Marathi"
+      ]
+     ]
+    }
+   ]
+  },
+  "comma-join": {
+   "hash": "27cb9f3729db7dda",
+   "sets": [
+    {
+     "columns": [
+      "Name",
+      "Subject",
+      "Score"
+     ],
+     "rows": [
+      [
+       "Aarti",
+       "Marathi",
+       84
+      ],
+      [
+       "Aarti",
+       "Maths",
+       91
+      ],
+      [
+       "Ganesh",
+       "Maths",
+       78
+      ],
+      [
+       "Pooja",
+       "Maths",
+       88
+      ],
+      [
+       "Sai",
+       "Maths",
+       65
+      ]
+     ]
+    }
+   ]
+  },
+  "exists": {
+   "hash": "2896b8fa5a94d7b0",
+   "sets": [
+    {
+     "columns": [
+      "RollNo",
+      "Name"
+     ],
+     "rows": [
+      [
+       1,
+       "Aarti"
+      ],
+      [
+       2,
+       "Ganesh"
+      ],
+      [
+       3,
+       "Pooja"
+      ],
+      [
+       4,
+       "Sai"
+      ]
+     ]
+    }
+   ]
+  },
+  "not-exists": {
+   "hash": "4349938018743337",
+   "sets": [
+    {
+     "columns": [
+      "RollNo",
+      "Name"
+     ],
+     "rows": [
+      [
+       5,
+       "Vithal"
+      ]
+     ]
+    }
+   ]
+  },
+  "not-in": {
+   "hash": "ff3b8c699475c1fe",
+   "sets": [
+    {
+     "columns": [
+      "Name"
+     ],
+     "rows": []
+    }
+   ]
+  },
+  "null-keys": {
+   "hash": "eb0d6721515daea0",
+   "sets": [
+    {
+     "columns": [
+      "Matches"
+     ],
+     "rows": [
+      [
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  "on-vs-where": {
+   "hash": "7c2df717b59f2693",
+   "sets": [
+    {
+     "columns": [
+      "Name",
+      "Score"
+     ],
+     "rows": [
+      [
+       "Aarti",
+       84
+      ],
+      [
+       "Ganesh",
+       null
+      ],
+      [
+       "Pooja",
+       null
+      ],
+      [
+       "Sai",
+       null
+      ],
+      [
+       "Vithal",
+       null
+      ]
+     ]
+    },
+    {
+     "columns": [
+      "Name",
+      "Score"
+     ],
+     "rows": [
+      [
+       "Aarti",
+       84
+      ]
+     ]
+    }
+   ]
+  },
+  "self-join": {
+   "hash": "55bbfed56f125053",
+   "sets": [
+    {
+     "columns": [
+      "Name",
+      "Neighbour",
+      "City"
+     ],
+     "rows": [
+      [
+       "Aarti",
+       "Sai",
+       "Nashik"
+      ]
+     ]
+    }
+   ]
+  },
+  "cross-apply": {
+   "hash": "4d48c5880e21d3ea",
+   "sets": [
+    {
+     "columns": [
+      "Name",
+      "Subject",
+      "Score"
+     ],
+     "rows": [
+      [
+       "Aarti",
+       "Maths",
+       91
+      ],
+      [
+       "Ganesh",
+       "Maths",
+       78
+      ],
+      [
+       "Pooja",
+       "Maths",
+       88
+      ],
+      [
+       "Sai",
+       "Maths",
+       65
+      ]
+     ]
+    }
+   ]
+  },
+  "outer-apply": {
+   "hash": "0f29e25f7bdd99e5",
+   "sets": [
+    {
+     "columns": [
+      "Name",
+      "Subject",
+      "Score"
+     ],
+     "rows": [
+      [
+       "Aarti",
+       "Maths",
+       91
+      ],
+      [
+       "Ganesh",
+       "Maths",
+       78
+      ],
+      [
+       "Pooja",
+       "Maths",
+       88
+      ],
+      [
+       "Sai",
+       "Maths",
+       65
+      ],
+      [
+       "Vithal",
+       null,
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  "nested-loops": {
+   "hash": "adeb6a2d3cd58c28",
+   "sets": [
+    {
+     "columns": [
+      "Rows"
+     ],
+     "rows": [
+      [
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  "merge-join": {
+   "hash": "7e9c1b18490919b9",
+   "sets": [
+    {
+     "columns": [
+      "Rows"
+     ],
+     "rows": [
+      [
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  "hash-match": {
+   "hash": "1ccc77d5375f6a0b",
+   "sets": [
+    {
+     "columns": [
+      "Rows"
+     ],
+     "rows": [
+      [
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  "learn-sql-join-predict-where": {
+   "hash": "dde2f8522e98e2ee",
+   "sets": [
+    {
+     "columns": [
+      "Name",
+      "Score"
+     ],
+     "rows": [
+      [
+       "Aarti",
+       84
+      ]
+     ]
+    }
+   ]
+  },
+  "learn-sql-join-predict-notin": {
+   "hash": "864af6cf990fc4b9",
+   "sets": [
+    {
+     "columns": [
+      "Name"
+     ],
+     "rows": []
+    }
+   ]
+  },
+  "learn-sql-join-predict-inner": {
+   "hash": "849b6f89378dfdc9",
+   "sets": [
+    {
+     "columns": [
+      "Name",
+      "Subject"
+     ],
+     "rows": [
+      [
+       "Aarti",
+       "Maths"
+      ],
+      [
+       "Aarti",
+       "Marathi"
+      ],
+      [
+       "Ganesh",
+       "Maths"
+      ],
+      [
+       "Pooja",
+       "Maths"
+      ],
+      [
+       "Sai",
+       "Maths"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -80,7 +80,9 @@ export function PlayerProvider({
       if (
         event.target instanceof Element &&
         event.target.closest(
-          "[data-music-control], input, textarea, select, [contenteditable]",
+          // [data-learn-quiet]: pressing Play on a Code Katta animation or
+          // answering a drill shouldn't start the site's music.
+          "[data-music-control], [data-learn-quiet], input, textarea, select, [contenteditable]",
         )
       )
         return;

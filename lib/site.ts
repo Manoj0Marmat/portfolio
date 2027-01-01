@@ -9,9 +9,17 @@ export const SITE = {
   github: "Manoj0Marmat",
 } as const;
 
+/**
+ * Code Katta (/learn) is live by URL but unlisted until its C# and SQL cores
+ * are done. true adds it to the nav, footer, command palette and sitemap and
+ * lets search engines index it.
+ */
+export const LEARN_PUBLIC = false;
+
 export const NAV_LINKS = [
   { href: "/work", label: "Work" },
   { href: "/blog", label: "Blogs" },
+  ...(LEARN_PUBLIC ? ([{ href: "/learn", label: "Learn" }] as const) : []),
   { href: "/photos", label: "Photography" },
   { href: "/music", label: "Music" },
   { href: "/about", label: "About" },

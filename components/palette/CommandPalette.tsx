@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PlaylistWithTracks } from "@/components/providers/PlayerProvider";
+import { LEARN_PUBLIC } from "@/lib/site";
 import { usePlayer } from "@/stores/playerStore";
 
 type Cmd = { id: string; label: string; hint?: string; run: () => void };
@@ -32,6 +33,9 @@ export function CommandPalette({ playlists }: { playlists: PlaylistWithTracks[] 
       { id: "home", label: "Go: Home", run: go("/") },
       { id: "work", label: "Go: Work", run: go("/work") },
       { id: "blog", label: "Go: Blogs", run: go("/blog") },
+      ...(LEARN_PUBLIC
+        ? [{ id: "learn", label: "Go: Learn (Code Katta)", run: go("/learn") }]
+        : []),
       { id: "photos", label: "Go: Photography", run: go("/photos") },
       { id: "music", label: "Go: Music", run: go("/music") },
       { id: "about", label: "Go: About", run: go("/about") },

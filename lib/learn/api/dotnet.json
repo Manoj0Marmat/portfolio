@@ -1,0 +1,6577 @@
+{
+ "runtime": ".NET 10.0.9",
+ "types": {
+  "System.Collections.Generic.Dictionary`2": {
+   "display": "Dictionary<TKey, TValue>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Dictionary()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Dictionary(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Dictionary(IEqualityComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Dictionary(int capacity, IEqualityComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Dictionary(IDictionary<TKey, TValue> dictionary)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Dictionary(IDictionary<TKey, TValue> dictionary, IEqualityComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Dictionary(IEnumerable<KeyValuePair<TKey, TValue>> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Dictionary(IEnumerable<KeyValuePair<TKey, TValue>> collection, IEqualityComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Comparer",
+     "sig": "IEqualityComparer<TKey> Comparer { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Capacity",
+     "sig": "int Capacity { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Keys",
+     "sig": "Dictionary<TKey, TValue>.KeyCollection Keys { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Values",
+     "sig": "Dictionary<TKey, TValue>.ValueCollection Values { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "indexer",
+     "name": "Item",
+     "sig": "TValue this[TKey key] { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Add",
+     "sig": "void Add(TKey key, TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ContainsKey",
+     "sig": "bool ContainsKey(TKey key)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ContainsValue",
+     "sig": "bool ContainsValue(TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "Dictionary<TKey, TValue>.Enumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetObjectData",
+     "sig": "void GetObjectData(SerializationInfo info, StreamingContext context)",
+     "static": false,
+     "obsolete": true
+    },
+    {
+     "kind": "method",
+     "name": "GetAlternateLookup",
+     "sig": "Dictionary<TKey, TValue>.AlternateLookup<TAlternateKey> GetAlternateLookup<TAlternateKey>()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryGetAlternateLookup",
+     "sig": "bool TryGetAlternateLookup<TAlternateKey>(out Dictionary<TKey, TValue>.AlternateLookup<TAlternateKey> lookup)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "OnDeserialization",
+     "sig": "void OnDeserialization(object sender)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(TKey key)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(TKey key, out TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryGetValue",
+     "sig": "bool TryGetValue(TKey key, out TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryAdd",
+     "sig": "bool TryAdd(TKey key, TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnsureCapacity",
+     "sig": "int EnsureCapacity(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess(int capacity)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.List`1": {
+   "display": "List<T>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "List()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "List(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "List(IEnumerable<T> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Capacity",
+     "sig": "int Capacity { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "indexer",
+     "name": "Item",
+     "sig": "T this[int index] { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Add",
+     "sig": "void Add(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddRange",
+     "sig": "void AddRange(IEnumerable<T> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AsReadOnly",
+     "sig": "ReadOnlyCollection<T> AsReadOnly()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "int BinarySearch(int index, int count, T item, IComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "int BinarySearch(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "int BinarySearch(T item, IComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ConvertAll",
+     "sig": "List<TOutput> ConvertAll<TOutput>(Converter<T, TOutput> converter)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(int index, T[] array, int arrayIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array, int arrayIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnsureCapacity",
+     "sig": "int EnsureCapacity(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Exists",
+     "sig": "bool Exists(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Find",
+     "sig": "T Find(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindAll",
+     "sig": "List<T> FindAll(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindIndex",
+     "sig": "int FindIndex(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindIndex",
+     "sig": "int FindIndex(int startIndex, Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindIndex",
+     "sig": "int FindIndex(int startIndex, int count, Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLast",
+     "sig": "T FindLast(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLastIndex",
+     "sig": "int FindLastIndex(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLastIndex",
+     "sig": "int FindLastIndex(int startIndex, Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLastIndex",
+     "sig": "int FindLastIndex(int startIndex, int count, Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ForEach",
+     "sig": "void ForEach(Action<T> action)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "List<T>.Enumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetRange",
+     "sig": "List<T> GetRange(int index, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Slice",
+     "sig": "List<T> Slice(int start, int length)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(T item, int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(T item, int index, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "void Insert(int index, T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "InsertRange",
+     "sig": "void InsertRange(int index, IEnumerable<T> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(T item, int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(T item, int index, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "RemoveAll",
+     "sig": "int RemoveAll(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "RemoveAt",
+     "sig": "void RemoveAt(int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "RemoveRange",
+     "sig": "void RemoveRange(int index, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Reverse",
+     "sig": "void Reverse()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Reverse",
+     "sig": "void Reverse(int index, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "void Sort()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "void Sort(IComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "void Sort(int index, int count, IComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "void Sort(Comparison<T> comparison)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToArray",
+     "sig": "T[] ToArray()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrueForAll",
+     "sig": "bool TrueForAll(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.HashSet`1": {
+   "display": "HashSet<T>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "HashSet()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "HashSet(IEqualityComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "HashSet(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "HashSet(IEnumerable<T> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "HashSet(IEnumerable<T> collection, IEqualityComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "HashSet(int capacity, IEqualityComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Capacity",
+     "sig": "int Capacity { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Comparer",
+     "sig": "IEqualityComparer<T> Comparer { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetAlternateLookup",
+     "sig": "HashSet<T>.AlternateLookup<TAlternate> GetAlternateLookup<TAlternate>()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryGetAlternateLookup",
+     "sig": "bool TryGetAlternateLookup<TAlternate>(out HashSet<T>.AlternateLookup<TAlternate> lookup)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "HashSet<T>.Enumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetObjectData",
+     "sig": "void GetObjectData(SerializationInfo info, StreamingContext context)",
+     "static": false,
+     "obsolete": true
+    },
+    {
+     "kind": "method",
+     "name": "OnDeserialization",
+     "sig": "void OnDeserialization(object sender)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Add",
+     "sig": "bool Add(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryGetValue",
+     "sig": "bool TryGetValue(T equalValue, out T actualValue)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "UnionWith",
+     "sig": "void UnionWith(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IntersectWith",
+     "sig": "void IntersectWith(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ExceptWith",
+     "sig": "void ExceptWith(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SymmetricExceptWith",
+     "sig": "void SymmetricExceptWith(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsSubsetOf",
+     "sig": "bool IsSubsetOf(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsProperSubsetOf",
+     "sig": "bool IsProperSubsetOf(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsSupersetOf",
+     "sig": "bool IsSupersetOf(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsProperSupersetOf",
+     "sig": "bool IsProperSupersetOf(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Overlaps",
+     "sig": "bool Overlaps(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetEquals",
+     "sig": "bool SetEquals(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array, int arrayIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array, int arrayIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "RemoveWhere",
+     "sig": "int RemoveWhere(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnsureCapacity",
+     "sig": "int EnsureCapacity(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateSetComparer",
+     "sig": "static IEqualityComparer<HashSet<T>> CreateSetComparer()",
+     "static": true,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.Queue`1": {
+   "display": "Queue<T>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Queue()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Queue(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Queue(IEnumerable<T> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Capacity",
+     "sig": "int Capacity { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array, int arrayIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Enqueue",
+     "sig": "void Enqueue(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "Queue<T>.Enumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Dequeue",
+     "sig": "T Dequeue()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryDequeue",
+     "sig": "bool TryDequeue(out T result)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Peek",
+     "sig": "T Peek()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryPeek",
+     "sig": "bool TryPeek(out T result)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToArray",
+     "sig": "T[] ToArray()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnsureCapacity",
+     "sig": "int EnsureCapacity(int capacity)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.Stack`1": {
+   "display": "Stack<T>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Stack()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Stack(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "Stack(IEnumerable<T> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Capacity",
+     "sig": "int Capacity { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array, int arrayIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "Stack<T>.Enumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Peek",
+     "sig": "T Peek()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryPeek",
+     "sig": "bool TryPeek(out T result)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Pop",
+     "sig": "T Pop()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryPop",
+     "sig": "bool TryPop(out T result)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Push",
+     "sig": "void Push(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnsureCapacity",
+     "sig": "int EnsureCapacity(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToArray",
+     "sig": "T[] ToArray()",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.LinkedList`1": {
+   "display": "LinkedList<T>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "LinkedList()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "LinkedList(IEnumerable<T> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "First",
+     "sig": "LinkedListNode<T> First { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Last",
+     "sig": "LinkedListNode<T> Last { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddAfter",
+     "sig": "LinkedListNode<T> AddAfter(LinkedListNode<T> node, T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddAfter",
+     "sig": "void AddAfter(LinkedListNode<T> node, LinkedListNode<T> newNode)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddBefore",
+     "sig": "LinkedListNode<T> AddBefore(LinkedListNode<T> node, T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddBefore",
+     "sig": "void AddBefore(LinkedListNode<T> node, LinkedListNode<T> newNode)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddFirst",
+     "sig": "LinkedListNode<T> AddFirst(T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddFirst",
+     "sig": "void AddFirst(LinkedListNode<T> node)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddLast",
+     "sig": "LinkedListNode<T> AddLast(T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AddLast",
+     "sig": "void AddLast(LinkedListNode<T> node)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array, int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Find",
+     "sig": "LinkedListNode<T> Find(T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLast",
+     "sig": "LinkedListNode<T> FindLast(T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "LinkedList<T>.Enumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "void Remove(LinkedListNode<T> node)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "RemoveFirst",
+     "sig": "void RemoveFirst()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "RemoveLast",
+     "sig": "void RemoveLast()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetObjectData",
+     "sig": "void GetObjectData(SerializationInfo info, StreamingContext context)",
+     "static": false,
+     "obsolete": true
+    },
+    {
+     "kind": "method",
+     "name": "OnDeserialization",
+     "sig": "void OnDeserialization(object sender)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.LinkedListNode`1": {
+   "display": "LinkedListNode<T>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "LinkedListNode(T value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "List",
+     "sig": "LinkedList<T> List { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Next",
+     "sig": "LinkedListNode<T> Next { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Previous",
+     "sig": "LinkedListNode<T> Previous { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Value",
+     "sig": "T Value { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "ValueRef",
+     "sig": "T ValueRef { get; }",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.PriorityQueue`2": {
+   "display": "PriorityQueue<TElement, TPriority>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "PriorityQueue()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "PriorityQueue(int initialCapacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "PriorityQueue(IComparer<TPriority> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "PriorityQueue(int initialCapacity, IComparer<TPriority> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "PriorityQueue(IEnumerable<(TElement, TPriority)> items)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "PriorityQueue(IEnumerable<(TElement, TPriority)> items, IComparer<TPriority> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Capacity",
+     "sig": "int Capacity { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Comparer",
+     "sig": "IComparer<TPriority> Comparer { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "UnorderedItems",
+     "sig": "PriorityQueue<TElement, TPriority>.UnorderedItemsCollection UnorderedItems { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Enqueue",
+     "sig": "void Enqueue(TElement element, TPriority priority)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Peek",
+     "sig": "TElement Peek()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Dequeue",
+     "sig": "TElement Dequeue()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "DequeueEnqueue",
+     "sig": "TElement DequeueEnqueue(TElement element, TPriority priority)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryDequeue",
+     "sig": "bool TryDequeue(out TElement element, out TPriority priority)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryPeek",
+     "sig": "bool TryPeek(out TElement element, out TPriority priority)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnqueueDequeue",
+     "sig": "TElement EnqueueDequeue(TElement element, TPriority priority)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnqueueRange",
+     "sig": "void EnqueueRange(IEnumerable<(TElement, TPriority)> items)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnqueueRange",
+     "sig": "void EnqueueRange(IEnumerable<TElement> elements, TPriority priority)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(TElement element, out TElement removedElement, out TPriority priority, IEqualityComparer<TElement> equalityComparer = null)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnsureCapacity",
+     "sig": "int EnsureCapacity(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess()",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.SortedDictionary`2": {
+   "display": "SortedDictionary<TKey, TValue>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedDictionary()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedDictionary(IDictionary<TKey, TValue> dictionary)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedDictionary(IDictionary<TKey, TValue> dictionary, IComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedDictionary(IComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "indexer",
+     "name": "Item",
+     "sig": "TValue this[TKey key] { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Comparer",
+     "sig": "IComparer<TKey> Comparer { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Keys",
+     "sig": "SortedDictionary<TKey, TValue>.KeyCollection Keys { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Values",
+     "sig": "SortedDictionary<TKey, TValue>.ValueCollection Values { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Add",
+     "sig": "void Add(TKey key, TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ContainsKey",
+     "sig": "bool ContainsKey(TKey key)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ContainsValue",
+     "sig": "bool ContainsValue(TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(KeyValuePair<TKey, TValue>[] array, int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "SortedDictionary<TKey, TValue>.Enumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(TKey key)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryGetValue",
+     "sig": "bool TryGetValue(TKey key, out TValue value)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.SortedList`2": {
+   "display": "SortedList<TKey, TValue>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedList()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedList(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedList(IComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedList(int capacity, IComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedList(IDictionary<TKey, TValue> dictionary)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedList(IDictionary<TKey, TValue> dictionary, IComparer<TKey> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Capacity",
+     "sig": "int Capacity { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Comparer",
+     "sig": "IComparer<TKey> Comparer { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Keys",
+     "sig": "IList<TKey> Keys { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Values",
+     "sig": "IList<TValue> Values { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "indexer",
+     "name": "Item",
+     "sig": "TValue this[TKey key] { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Add",
+     "sig": "void Add(TKey key, TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ContainsKey",
+     "sig": "bool ContainsKey(TKey key)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ContainsValue",
+     "sig": "bool ContainsValue(TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValueAtIndex",
+     "sig": "TValue GetValueAtIndex(int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValueAtIndex",
+     "sig": "void SetValueAtIndex(int index, TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetKeyAtIndex",
+     "sig": "TKey GetKeyAtIndex(int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOfKey",
+     "sig": "int IndexOfKey(TKey key)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOfValue",
+     "sig": "int IndexOfValue(TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryGetValue",
+     "sig": "bool TryGetValue(TKey key, out TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "RemoveAt",
+     "sig": "void RemoveAt(int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(TKey key)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimExcess",
+     "sig": "void TrimExcess()",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.SortedSet`1": {
+   "display": "SortedSet<T>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedSet()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedSet(IComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedSet(IEnumerable<T> collection)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "SortedSet(IEnumerable<T> collection, IComparer<T> comparer)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Count",
+     "sig": "int Count { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Comparer",
+     "sig": "IComparer<T> Comparer { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Min",
+     "sig": "T Min { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Max",
+     "sig": "T Max { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Add",
+     "sig": "bool Add(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "bool Remove(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "void Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(T item)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array, int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(T[] array, int index, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "SortedSet<T>.Enumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateSetComparer",
+     "sig": "static IEqualityComparer<SortedSet<T>> CreateSetComparer()",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateSetComparer",
+     "sig": "static IEqualityComparer<SortedSet<T>> CreateSetComparer(IEqualityComparer<T> memberEqualityComparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "UnionWith",
+     "sig": "void UnionWith(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IntersectWith",
+     "sig": "void IntersectWith(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ExceptWith",
+     "sig": "void ExceptWith(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SymmetricExceptWith",
+     "sig": "void SymmetricExceptWith(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsSubsetOf",
+     "sig": "bool IsSubsetOf(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsProperSubsetOf",
+     "sig": "bool IsProperSubsetOf(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsSupersetOf",
+     "sig": "bool IsSupersetOf(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsProperSupersetOf",
+     "sig": "bool IsProperSupersetOf(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetEquals",
+     "sig": "bool SetEquals(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Overlaps",
+     "sig": "bool Overlaps(IEnumerable<T> other)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "RemoveWhere",
+     "sig": "int RemoveWhere(Predicate<T> match)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Reverse",
+     "sig": "IEnumerable<T> Reverse()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetViewBetween",
+     "sig": "SortedSet<T> GetViewBetween(T lowerValue, T upperValue)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryGetValue",
+     "sig": "bool TryGetValue(T equalValue, out T actualValue)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.KeyValuePair`2": {
+   "display": "KeyValuePair<TKey, TValue>",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "KeyValuePair(TKey key, TValue value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Key",
+     "sig": "TKey Key { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Value",
+     "sig": "TValue Value { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToString",
+     "sig": "string ToString()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Deconstruct",
+     "sig": "void Deconstruct(out TKey key, out TValue value)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Collections.Generic.CollectionExtensions": {
+   "display": "CollectionExtensions",
+   "members": [
+    {
+     "kind": "extension",
+     "name": "GetValueOrDefault",
+     "sig": "static TValue GetValueOrDefault<TKey, TValue>(this IReadOnlyDictionary<TKey, TValue> dictionary, TKey key)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GetValueOrDefault",
+     "sig": "static TValue GetValueOrDefault<TKey, TValue>(this IReadOnlyDictionary<TKey, TValue> dictionary, TKey key, TValue defaultValue)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "TryAdd",
+     "sig": "static bool TryAdd<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, TKey key, TValue value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Remove",
+     "sig": "static bool Remove<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, TKey key, out TValue value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "AsReadOnly",
+     "sig": "static ReadOnlyCollection<T> AsReadOnly<T>(this IList<T> list)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "AsReadOnly",
+     "sig": "static ReadOnlySet<T> AsReadOnly<T>(this ISet<T> set)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "AsReadOnly",
+     "sig": "static ReadOnlyDictionary<TKey, TValue> AsReadOnly<TKey, TValue>(this IDictionary<TKey, TValue> dictionary)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "AddRange",
+     "sig": "static void AddRange<T>(this List<T> list, ReadOnlySpan<T> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "InsertRange",
+     "sig": "static void InsertRange<T>(this List<T> list, int index, ReadOnlySpan<T> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "CopyTo",
+     "sig": "static void CopyTo<T>(this List<T> list, Span<T> destination)",
+     "static": true,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Runtime.InteropServices.CollectionsMarshal": {
+   "display": "CollectionsMarshal",
+   "members": [
+    {
+     "kind": "method",
+     "name": "AsSpan",
+     "sig": "static Span<T> AsSpan<T>(List<T> list)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AsBytes",
+     "sig": "static Span<byte> AsBytes(BitArray array)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValueRefOrNullRef",
+     "sig": "static ref TValue GetValueRefOrNullRef<TKey, TValue>(Dictionary<TKey, TValue> dictionary, TKey key)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValueRefOrNullRef",
+     "sig": "static ref TValue GetValueRefOrNullRef<TKey, TValue, TAlternateKey>(Dictionary<TKey, TValue>.AlternateLookup<TAlternateKey> dictionary, TAlternateKey key)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValueRefOrAddDefault",
+     "sig": "static ref TValue GetValueRefOrAddDefault<TKey, TValue>(Dictionary<TKey, TValue> dictionary, TKey key, out bool exists)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValueRefOrAddDefault",
+     "sig": "static ref TValue GetValueRefOrAddDefault<TKey, TValue, TAlternateKey>(Dictionary<TKey, TValue>.AlternateLookup<TAlternateKey> dictionary, TAlternateKey key, out bool exists)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetCount",
+     "sig": "static void SetCount<T>(List<T> list, int count)",
+     "static": true,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Array": {
+   "display": "Array",
+   "members": [
+    {
+     "kind": "property",
+     "name": "Length",
+     "sig": "int Length { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "LongLength",
+     "sig": "long LongLength { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Rank",
+     "sig": "int Rank { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "SyncRoot",
+     "sig": "object SyncRoot { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "IsReadOnly",
+     "sig": "bool IsReadOnly { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "IsFixedSize",
+     "sig": "bool IsFixedSize { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "IsSynchronized",
+     "sig": "bool IsSynchronized { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "MaxLength",
+     "sig": "static int MaxLength { get; }",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "static void Clear(Array array)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "static void Clear(Array array, int index, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Copy",
+     "sig": "static void Copy(Array sourceArray, Array destinationArray, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Copy",
+     "sig": "static void Copy(Array sourceArray, int sourceIndex, Array destinationArray, int destinationIndex, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Initialize",
+     "sig": "void Initialize()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetUpperBound",
+     "sig": "int GetUpperBound(int dimension)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetLength",
+     "sig": "int GetLength(int dimension)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetLowerBound",
+     "sig": "int GetLowerBound(int dimension)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AsReadOnly",
+     "sig": "static ReadOnlyCollection<T> AsReadOnly<T>(T[] array)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Resize",
+     "sig": "static void Resize<T>(ref T[] array, int newSize)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstance",
+     "sig": "static Array CreateInstance(Type elementType, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstance",
+     "sig": "static Array CreateInstance(Type elementType, int length1, int length2)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstance",
+     "sig": "static Array CreateInstance(Type elementType, int length1, int length2, int length3)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstance",
+     "sig": "static Array CreateInstance(Type elementType, params int[] lengths)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstance",
+     "sig": "static Array CreateInstance(Type elementType, int[] lengths, int[] lowerBounds)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstance",
+     "sig": "static Array CreateInstance(Type elementType, params long[] lengths)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstanceFromArrayType",
+     "sig": "static Array CreateInstanceFromArrayType(Type arrayType, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstanceFromArrayType",
+     "sig": "static Array CreateInstanceFromArrayType(Type arrayType, params int[] lengths)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CreateInstanceFromArrayType",
+     "sig": "static Array CreateInstanceFromArrayType(Type arrayType, int[] lengths, int[] lowerBounds)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Copy",
+     "sig": "static void Copy(Array sourceArray, Array destinationArray, long length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Copy",
+     "sig": "static void Copy(Array sourceArray, long sourceIndex, Array destinationArray, long destinationIndex, long length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ConstrainedCopy",
+     "sig": "static void ConstrainedCopy(Array sourceArray, int sourceIndex, Array destinationArray, int destinationIndex, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValue",
+     "sig": "object GetValue(params int[] indices)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValue",
+     "sig": "object GetValue(int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValue",
+     "sig": "object GetValue(int index1, int index2)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValue",
+     "sig": "object GetValue(int index1, int index2, int index3)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValue",
+     "sig": "void SetValue(object value, int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValue",
+     "sig": "void SetValue(object value, int index1, int index2)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValue",
+     "sig": "void SetValue(object value, int index1, int index2, int index3)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValue",
+     "sig": "void SetValue(object value, params int[] indices)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValue",
+     "sig": "object GetValue(long index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValue",
+     "sig": "object GetValue(long index1, long index2)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValue",
+     "sig": "object GetValue(long index1, long index2, long index3)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetValue",
+     "sig": "object GetValue(params long[] indices)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValue",
+     "sig": "void SetValue(object value, long index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValue",
+     "sig": "void SetValue(object value, long index1, long index2)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValue",
+     "sig": "void SetValue(object value, long index1, long index2, long index3)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "SetValue",
+     "sig": "void SetValue(object value, params long[] indices)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetLongLength",
+     "sig": "long GetLongLength(int dimension)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clone",
+     "sig": "object Clone()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "static int BinarySearch(Array array, object value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "static int BinarySearch(Array array, int index, int length, object value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "static int BinarySearch(Array array, object value, IComparer comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "static int BinarySearch(Array array, int index, int length, object value, IComparer comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "static int BinarySearch<T>(T[] array, T value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "static int BinarySearch<T>(T[] array, T value, IComparer<T> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "static int BinarySearch<T>(T[] array, int index, int length, T value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "BinarySearch",
+     "sig": "static int BinarySearch<T>(T[] array, int index, int length, T value, IComparer<T> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ConvertAll",
+     "sig": "static TOutput[] ConvertAll<TInput, TOutput>(TInput[] array, Converter<TInput, TOutput> converter)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(Array array, int index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(Array array, long index)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Empty",
+     "sig": "static T[] Empty<T>()",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Exists",
+     "sig": "static bool Exists<T>(T[] array, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Fill",
+     "sig": "static void Fill<T>(T[] array, T value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Fill",
+     "sig": "static void Fill<T>(T[] array, T value, int startIndex, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Find",
+     "sig": "static T Find<T>(T[] array, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindAll",
+     "sig": "static T[] FindAll<T>(T[] array, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindIndex",
+     "sig": "static int FindIndex<T>(T[] array, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindIndex",
+     "sig": "static int FindIndex<T>(T[] array, int startIndex, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindIndex",
+     "sig": "static int FindIndex<T>(T[] array, int startIndex, int count, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLast",
+     "sig": "static T FindLast<T>(T[] array, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLastIndex",
+     "sig": "static int FindLastIndex<T>(T[] array, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLastIndex",
+     "sig": "static int FindLastIndex<T>(T[] array, int startIndex, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "FindLastIndex",
+     "sig": "static int FindLastIndex<T>(T[] array, int startIndex, int count, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ForEach",
+     "sig": "static void ForEach<T>(T[] array, Action<T> action)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "static int IndexOf(Array array, object value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "static int IndexOf(Array array, object value, int startIndex)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "static int IndexOf(Array array, object value, int startIndex, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "static int IndexOf<T>(T[] array, T value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "static int IndexOf<T>(T[] array, T value, int startIndex)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "static int IndexOf<T>(T[] array, T value, int startIndex, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "static int LastIndexOf(Array array, object value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "static int LastIndexOf(Array array, object value, int startIndex)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "static int LastIndexOf(Array array, object value, int startIndex, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "static int LastIndexOf<T>(T[] array, T value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "static int LastIndexOf<T>(T[] array, T value, int startIndex)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "static int LastIndexOf<T>(T[] array, T value, int startIndex, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Reverse",
+     "sig": "static void Reverse(Array array)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Reverse",
+     "sig": "static void Reverse(Array array, int index, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Reverse",
+     "sig": "static void Reverse<T>(T[] array)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Reverse",
+     "sig": "static void Reverse<T>(T[] array, int index, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort(Array array)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort(Array keys, Array items)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort(Array array, int index, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort(Array keys, Array items, int index, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort(Array array, IComparer comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort(Array keys, Array items, IComparer comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort(Array array, int index, int length, IComparer comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort(Array keys, Array items, int index, int length, IComparer comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<T>(T[] array)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<TKey, TValue>(TKey[] keys, TValue[] items)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<T>(T[] array, int index, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<TKey, TValue>(TKey[] keys, TValue[] items, int index, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<T>(T[] array, IComparer<T> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<TKey, TValue>(TKey[] keys, TValue[] items, IComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<T>(T[] array, int index, int length, IComparer<T> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<TKey, TValue>(TKey[] keys, TValue[] items, int index, int length, IComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sort",
+     "sig": "static void Sort<T>(T[] array, Comparison<T> comparison)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrueForAll",
+     "sig": "static bool TrueForAll<T>(T[] array, Predicate<T> match)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "IEnumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.String": {
+   "display": "string",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(char[] value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(char[] value, int startIndex, int length)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(char* value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(char* value, int startIndex, int length)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(sbyte* value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(sbyte* value, int startIndex, int length)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(sbyte* value, int startIndex, int length, Encoding enc)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(char c, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "string(ReadOnlySpan<char> value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "indexer",
+     "name": "Chars",
+     "sig": "char this[int index] { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Length",
+     "sig": "int Length { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Intern",
+     "sig": "static string Intern(string str)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsInterned",
+     "sig": "static string IsInterned(string str)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, string strB)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, string strB, bool ignoreCase)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, string strB, StringComparison comparisonType)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, string strB, CultureInfo culture, CompareOptions options)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, string strB, bool ignoreCase, CultureInfo culture)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, int indexA, string strB, int indexB, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, int indexA, string strB, int indexB, int length, bool ignoreCase)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, int indexA, string strB, int indexB, int length, bool ignoreCase, CultureInfo culture)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, int indexA, string strB, int indexB, int length, CultureInfo culture, CompareOptions options)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Compare",
+     "sig": "static int Compare(string strA, int indexA, string strB, int indexB, int length, StringComparison comparisonType)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CompareOrdinal",
+     "sig": "static int CompareOrdinal(string strA, string strB)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CompareOrdinal",
+     "sig": "static int CompareOrdinal(string strA, int indexA, string strB, int indexB, int length)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CompareTo",
+     "sig": "int CompareTo(object value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CompareTo",
+     "sig": "int CompareTo(string strB)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EndsWith",
+     "sig": "bool EndsWith(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EndsWith",
+     "sig": "bool EndsWith(string value, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EndsWith",
+     "sig": "bool EndsWith(string value, bool ignoreCase, CultureInfo culture)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EndsWith",
+     "sig": "bool EndsWith(char value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Equals",
+     "sig": "bool Equals(object obj)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Equals",
+     "sig": "bool Equals(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Equals",
+     "sig": "bool Equals(string value, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Equals",
+     "sig": "static bool Equals(string a, string b)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Equals",
+     "sig": "static bool Equals(string a, string b, StringComparison comparisonType)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetHashCode",
+     "sig": "int GetHashCode()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetHashCode",
+     "sig": "int GetHashCode(StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetHashCode",
+     "sig": "static int GetHashCode(ReadOnlySpan<char> value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetHashCode",
+     "sig": "static int GetHashCode(ReadOnlySpan<char> value, StringComparison comparisonType)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "StartsWith",
+     "sig": "bool StartsWith(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "StartsWith",
+     "sig": "bool StartsWith(string value, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "StartsWith",
+     "sig": "bool StartsWith(string value, bool ignoreCase, CultureInfo culture)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "StartsWith",
+     "sig": "bool StartsWith(char value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Create",
+     "sig": "static string Create<TState>(int length, TState state, SpanAction<char, TState> action)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Create",
+     "sig": "static string Create(IFormatProvider provider, ref DefaultInterpolatedStringHandler handler)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Create",
+     "sig": "static string Create(IFormatProvider provider, Span<char> initialBuffer, ref DefaultInterpolatedStringHandler handler)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clone",
+     "sig": "object Clone()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Copy",
+     "sig": "static string Copy(string str)",
+     "static": true,
+     "obsolete": true
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(int sourceIndex, char[] destination, int destinationIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(Span<char> destination)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TryCopyTo",
+     "sig": "bool TryCopyTo(Span<char> destination)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToCharArray",
+     "sig": "char[] ToCharArray()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToCharArray",
+     "sig": "char[] ToCharArray(int startIndex, int length)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsNullOrEmpty",
+     "sig": "static bool IsNullOrEmpty(string value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsNullOrWhiteSpace",
+     "sig": "static bool IsNullOrWhiteSpace(string value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetPinnableReference",
+     "sig": "ref char GetPinnableReference()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToString",
+     "sig": "string ToString()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToString",
+     "sig": "string ToString(IFormatProvider provider)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetEnumerator",
+     "sig": "CharEnumerator GetEnumerator()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnumerateRunes",
+     "sig": "StringRuneEnumerator EnumerateRunes()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetTypeCode",
+     "sig": "TypeCode GetTypeCode()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsNormalized",
+     "sig": "bool IsNormalized()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IsNormalized",
+     "sig": "bool IsNormalized(NormalizationForm normalizationForm)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Normalize",
+     "sig": "string Normalize()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Normalize",
+     "sig": "string Normalize(NormalizationForm normalizationForm)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(object arg0)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(object arg0, object arg1)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(object arg0, object arg1, object arg2)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(params object[] args)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(ReadOnlySpan<object> args)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat<T>(IEnumerable<T> values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(IEnumerable<string> values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(string str0, string str1)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(string str0, string str1, string str2)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(string str0, string str1, string str2, string str3)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(ReadOnlySpan<char> str0, ReadOnlySpan<char> str1)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(ReadOnlySpan<char> str0, ReadOnlySpan<char> str1, ReadOnlySpan<char> str2)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(ReadOnlySpan<char> str0, ReadOnlySpan<char> str1, ReadOnlySpan<char> str2, ReadOnlySpan<char> str3)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(params string[] values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Concat",
+     "sig": "static string Concat(ReadOnlySpan<string> values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(string format, object arg0)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(string format, object arg0, object arg1)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(string format, object arg0, object arg1, object arg2)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(string format, params object[] args)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(string format, ReadOnlySpan<object> args)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(IFormatProvider provider, string format, object arg0)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(IFormatProvider provider, string format, object arg0, object arg1)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(IFormatProvider provider, string format, object arg0, object arg1, object arg2)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(IFormatProvider provider, string format, params object[] args)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(IFormatProvider provider, string format, ReadOnlySpan<object> args)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format<TArg0>(IFormatProvider provider, CompositeFormat format, TArg0 arg0)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format<TArg0, TArg1>(IFormatProvider provider, CompositeFormat format, TArg0 arg0, TArg1 arg1)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format<TArg0, TArg1, TArg2>(IFormatProvider provider, CompositeFormat format, TArg0 arg0, TArg1 arg1, TArg2 arg2)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(IFormatProvider provider, CompositeFormat format, params object[] args)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Format",
+     "sig": "static string Format(IFormatProvider provider, CompositeFormat format, ReadOnlySpan<object> args)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "string Insert(int startIndex, string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(char separator, params string[] value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(char separator, ReadOnlySpan<string> value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(string separator, params string[] value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(string separator, ReadOnlySpan<string> value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(char separator, string[] value, int startIndex, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(string separator, string[] value, int startIndex, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(string separator, IEnumerable<string> values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(char separator, params object[] values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(char separator, ReadOnlySpan<object> values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(string separator, params object[] values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join(string separator, ReadOnlySpan<object> values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join<T>(char separator, IEnumerable<T> values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Join",
+     "sig": "static string Join<T>(string separator, IEnumerable<T> values)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "PadLeft",
+     "sig": "string PadLeft(int totalWidth)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "PadLeft",
+     "sig": "string PadLeft(int totalWidth, char paddingChar)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "PadRight",
+     "sig": "string PadRight(int totalWidth)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "PadRight",
+     "sig": "string PadRight(int totalWidth, char paddingChar)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "string Remove(int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "string Remove(int startIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "string Replace(string oldValue, string newValue, bool ignoreCase, CultureInfo culture)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "string Replace(string oldValue, string newValue, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "string Replace(char oldChar, char newChar)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "string Replace(string oldValue, string newValue)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ReplaceLineEndings",
+     "sig": "string ReplaceLineEndings()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ReplaceLineEndings",
+     "sig": "string ReplaceLineEndings(string replacementText)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(char separator, StringSplitOptions options = None)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(char separator, int count, StringSplitOptions options = None)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(params char[] separator)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(ReadOnlySpan<char> separator)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(char[] separator, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(char[] separator, StringSplitOptions options)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(char[] separator, int count, StringSplitOptions options)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(string separator, StringSplitOptions options = None)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(string separator, int count, StringSplitOptions options = None)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(string[] separator, StringSplitOptions options)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Split",
+     "sig": "string[] Split(string[] separator, int count, StringSplitOptions options)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Substring",
+     "sig": "string Substring(int startIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Substring",
+     "sig": "string Substring(int startIndex, int length)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToLower",
+     "sig": "string ToLower()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToLower",
+     "sig": "string ToLower(CultureInfo culture)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToLowerInvariant",
+     "sig": "string ToLowerInvariant()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToUpper",
+     "sig": "string ToUpper()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToUpper",
+     "sig": "string ToUpper(CultureInfo culture)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToUpperInvariant",
+     "sig": "string ToUpperInvariant()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Trim",
+     "sig": "string Trim()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Trim",
+     "sig": "string Trim(char trimChar)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Trim",
+     "sig": "string Trim(params char[] trimChars)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Trim",
+     "sig": "string Trim(ReadOnlySpan<char> trimChars)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimStart",
+     "sig": "string TrimStart()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimStart",
+     "sig": "string TrimStart(char trimChar)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimStart",
+     "sig": "string TrimStart(params char[] trimChars)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimStart",
+     "sig": "string TrimStart(ReadOnlySpan<char> trimChars)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimEnd",
+     "sig": "string TrimEnd()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimEnd",
+     "sig": "string TrimEnd(char trimChar)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimEnd",
+     "sig": "string TrimEnd(params char[] trimChars)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "TrimEnd",
+     "sig": "string TrimEnd(ReadOnlySpan<char> trimChars)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(string value, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(char value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Contains",
+     "sig": "bool Contains(char value, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(char value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(char value, int startIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(char value, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(char value, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOfAny",
+     "sig": "int IndexOfAny(char[] anyOf)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOfAny",
+     "sig": "int IndexOfAny(char[] anyOf, int startIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOfAny",
+     "sig": "int IndexOfAny(char[] anyOf, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(string value, int startIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(string value, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(string value, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(string value, int startIndex, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "IndexOf",
+     "sig": "int IndexOf(string value, int startIndex, int count, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(char value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(char value, int startIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(char value, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOfAny",
+     "sig": "int LastIndexOfAny(char[] anyOf)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOfAny",
+     "sig": "int LastIndexOfAny(char[] anyOf, int startIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOfAny",
+     "sig": "int LastIndexOfAny(char[] anyOf, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(string value, int startIndex)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(string value, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(string value, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(string value, int startIndex, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "LastIndexOf",
+     "sig": "int LastIndexOf(string value, int startIndex, int count, StringComparison comparisonType)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Text.StringBuilder": {
+   "display": "StringBuilder",
+   "members": [
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "StringBuilder()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "StringBuilder(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "StringBuilder(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "StringBuilder(string value, int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "StringBuilder(string value, int startIndex, int length, int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "ctor",
+     "name": ".ctor",
+     "sig": "StringBuilder(int capacity, int maxCapacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Capacity",
+     "sig": "int Capacity { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "MaxCapacity",
+     "sig": "int MaxCapacity { get; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "property",
+     "name": "Length",
+     "sig": "int Length { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "indexer",
+     "name": "Chars",
+     "sig": "char this[int index] { get; set; }",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "EnsureCapacity",
+     "sig": "int EnsureCapacity(int capacity)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToString",
+     "sig": "string ToString()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "ToString",
+     "sig": "string ToString(int startIndex, int length)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Clear",
+     "sig": "StringBuilder Clear()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "GetChunks",
+     "sig": "StringBuilder.ChunkEnumerator GetChunks()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(char value, int repeatCount)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(char[] value, int startIndex, int charCount)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(string value, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(StringBuilder value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(StringBuilder value, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendLine",
+     "sig": "StringBuilder AppendLine()",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendLine",
+     "sig": "StringBuilder AppendLine(string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(int sourceIndex, char[] destination, int destinationIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "CopyTo",
+     "sig": "void CopyTo(int sourceIndex, Span<char> destination, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, string value, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Remove",
+     "sig": "StringBuilder Remove(int startIndex, int length)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(bool value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(char value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(sbyte value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(byte value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(short value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(int value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(long value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(float value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(double value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(decimal value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(ushort value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(uint value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(ulong value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(object value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(char[] value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(ReadOnlySpan<char> value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(ReadOnlyMemory<char> value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(ref StringBuilder.AppendInterpolatedStringHandler handler)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(IFormatProvider provider, ref StringBuilder.AppendInterpolatedStringHandler handler)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendLine",
+     "sig": "StringBuilder AppendLine(ref StringBuilder.AppendInterpolatedStringHandler handler)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendLine",
+     "sig": "StringBuilder AppendLine(IFormatProvider provider, ref StringBuilder.AppendInterpolatedStringHandler handler)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin(string separator, params object[] values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin(string separator, ReadOnlySpan<object> values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin<T>(string separator, IEnumerable<T> values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin(string separator, params string[] values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin(string separator, ReadOnlySpan<string> values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin(char separator, params object[] values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin(char separator, ReadOnlySpan<object> values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin<T>(char separator, IEnumerable<T> values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin(char separator, params string[] values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendJoin",
+     "sig": "StringBuilder AppendJoin(char separator, ReadOnlySpan<string> values)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, string value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, bool value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, sbyte value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, byte value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, short value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, char value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, char[] value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, char[] value, int startIndex, int charCount)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, int value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, long value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, float value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, double value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, decimal value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, ushort value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, uint value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, ulong value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, object value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Insert",
+     "sig": "StringBuilder Insert(int index, ReadOnlySpan<char> value)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(string format, object arg0)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(string format, object arg0, object arg1)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(string format, object arg0, object arg1, object arg2)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(string format, params object[] args)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(string format, ReadOnlySpan<object> args)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(IFormatProvider provider, string format, object arg0)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(IFormatProvider provider, string format, object arg0, object arg1)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(IFormatProvider provider, string format, object arg0, object arg1, object arg2)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(IFormatProvider provider, string format, params object[] args)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(IFormatProvider provider, string format, ReadOnlySpan<object> args)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat<TArg0>(IFormatProvider provider, CompositeFormat format, TArg0 arg0)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat<TArg0, TArg1>(IFormatProvider provider, CompositeFormat format, TArg0 arg0, TArg1 arg1)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat<TArg0, TArg1, TArg2>(IFormatProvider provider, CompositeFormat format, TArg0 arg0, TArg1 arg1, TArg2 arg2)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(IFormatProvider provider, CompositeFormat format, params object[] args)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "AppendFormat",
+     "sig": "StringBuilder AppendFormat(IFormatProvider provider, CompositeFormat format, ReadOnlySpan<object> args)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "StringBuilder Replace(string oldValue, string newValue)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "StringBuilder Replace(ReadOnlySpan<char> oldValue, ReadOnlySpan<char> newValue)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Equals",
+     "sig": "bool Equals(StringBuilder sb)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Equals",
+     "sig": "bool Equals(ReadOnlySpan<char> span)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "StringBuilder Replace(string oldValue, string newValue, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "StringBuilder Replace(ReadOnlySpan<char> oldValue, ReadOnlySpan<char> newValue, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "StringBuilder Replace(char oldChar, char newChar)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Replace",
+     "sig": "StringBuilder Replace(char oldChar, char newChar, int startIndex, int count)",
+     "static": false,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Append",
+     "sig": "StringBuilder Append(char* value, int valueCount)",
+     "static": false,
+     "obsolete": false
+    }
+   ]
+  },
+  "System.Linq.Enumerable": {
+   "display": "Enumerable",
+   "members": [
+    {
+     "kind": "extension",
+     "name": "Aggregate",
+     "sig": "static TSource Aggregate<TSource>(this IEnumerable<TSource> source, Func<TSource, TSource, TSource> func)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Aggregate",
+     "sig": "static TAccumulate Aggregate<TSource, TAccumulate>(this IEnumerable<TSource> source, TAccumulate seed, Func<TAccumulate, TSource, TAccumulate> func)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Aggregate",
+     "sig": "static TResult Aggregate<TSource, TAccumulate, TResult>(this IEnumerable<TSource> source, TAccumulate seed, Func<TAccumulate, TSource, TAccumulate> func, Func<TAccumulate, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Any",
+     "sig": "static bool Any<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Any",
+     "sig": "static bool Any<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "All",
+     "sig": "static bool All<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Append",
+     "sig": "static IEnumerable<TSource> Append<TSource>(this IEnumerable<TSource> source, TSource element)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Prepend",
+     "sig": "static IEnumerable<TSource> Prepend<TSource>(this IEnumerable<TSource> source, TSource element)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double Average(this IEnumerable<int> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double Average(this IEnumerable<long> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static float Average(this IEnumerable<float> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double Average(this IEnumerable<double> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static decimal Average(this IEnumerable<decimal> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double? Average(this IEnumerable<int?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double? Average(this IEnumerable<long?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static float? Average(this IEnumerable<float?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double? Average(this IEnumerable<double?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static decimal? Average(this IEnumerable<decimal?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double Average<TSource>(this IEnumerable<TSource> source, Func<TSource, int> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double Average<TSource>(this IEnumerable<TSource> source, Func<TSource, long> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static float Average<TSource>(this IEnumerable<TSource> source, Func<TSource, float> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double Average<TSource>(this IEnumerable<TSource> source, Func<TSource, double> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static decimal Average<TSource>(this IEnumerable<TSource> source, Func<TSource, decimal> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double? Average<TSource>(this IEnumerable<TSource> source, Func<TSource, int?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double? Average<TSource>(this IEnumerable<TSource> source, Func<TSource, long?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static float? Average<TSource>(this IEnumerable<TSource> source, Func<TSource, float?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static double? Average<TSource>(this IEnumerable<TSource> source, Func<TSource, double?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Average",
+     "sig": "static decimal? Average<TSource>(this IEnumerable<TSource> source, Func<TSource, decimal?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Cast",
+     "sig": "static IEnumerable<TResult> Cast<TResult>(this IEnumerable source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Chunk",
+     "sig": "static IEnumerable<TSource[]> Chunk<TSource>(this IEnumerable<TSource> source, int size)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Concat",
+     "sig": "static IEnumerable<TSource> Concat<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Contains",
+     "sig": "static bool Contains<TSource>(this IEnumerable<TSource> source, TSource value)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Contains",
+     "sig": "static bool Contains<TSource>(this IEnumerable<TSource> source, TSource value, IEqualityComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "AggregateBy",
+     "sig": "static IEnumerable<KeyValuePair<TKey, TAccumulate>> AggregateBy<TSource, TKey, TAccumulate>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, TAccumulate seed, Func<TAccumulate, TSource, TAccumulate> func, IEqualityComparer<TKey> keyComparer = null)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "AggregateBy",
+     "sig": "static IEnumerable<KeyValuePair<TKey, TAccumulate>> AggregateBy<TSource, TKey, TAccumulate>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TKey, TAccumulate> seedSelector, Func<TAccumulate, TSource, TAccumulate> func, IEqualityComparer<TKey> keyComparer = null)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "CountBy",
+     "sig": "static IEnumerable<KeyValuePair<TKey, int>> CountBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IEqualityComparer<TKey> keyComparer = null)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Count",
+     "sig": "static int Count<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Count",
+     "sig": "static int Count<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "TryGetNonEnumeratedCount",
+     "sig": "static bool TryGetNonEnumeratedCount<TSource>(this IEnumerable<TSource> source, out int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "LongCount",
+     "sig": "static long LongCount<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "LongCount",
+     "sig": "static long LongCount<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "DefaultIfEmpty",
+     "sig": "static IEnumerable<TSource> DefaultIfEmpty<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "DefaultIfEmpty",
+     "sig": "static IEnumerable<TSource> DefaultIfEmpty<TSource>(this IEnumerable<TSource> source, TSource defaultValue)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Distinct",
+     "sig": "static IEnumerable<TSource> Distinct<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Distinct",
+     "sig": "static IEnumerable<TSource> Distinct<TSource>(this IEnumerable<TSource> source, IEqualityComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "DistinctBy",
+     "sig": "static IEnumerable<TSource> DistinctBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "DistinctBy",
+     "sig": "static IEnumerable<TSource> DistinctBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ElementAt",
+     "sig": "static TSource ElementAt<TSource>(this IEnumerable<TSource> source, int index)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ElementAt",
+     "sig": "static TSource ElementAt<TSource>(this IEnumerable<TSource> source, Index index)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ElementAtOrDefault",
+     "sig": "static TSource ElementAtOrDefault<TSource>(this IEnumerable<TSource> source, int index)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ElementAtOrDefault",
+     "sig": "static TSource ElementAtOrDefault<TSource>(this IEnumerable<TSource> source, Index index)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "AsEnumerable",
+     "sig": "static IEnumerable<TSource> AsEnumerable<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Empty",
+     "sig": "static IEnumerable<TResult> Empty<TResult>()",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Except",
+     "sig": "static IEnumerable<TSource> Except<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Except",
+     "sig": "static IEnumerable<TSource> Except<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second, IEqualityComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ExceptBy",
+     "sig": "static IEnumerable<TSource> ExceptBy<TSource, TKey>(this IEnumerable<TSource> first, IEnumerable<TKey> second, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ExceptBy",
+     "sig": "static IEnumerable<TSource> ExceptBy<TSource, TKey>(this IEnumerable<TSource> first, IEnumerable<TKey> second, Func<TSource, TKey> keySelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "First",
+     "sig": "static TSource First<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "First",
+     "sig": "static TSource First<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "FirstOrDefault",
+     "sig": "static TSource FirstOrDefault<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "FirstOrDefault",
+     "sig": "static TSource FirstOrDefault<TSource>(this IEnumerable<TSource> source, TSource defaultValue)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "FirstOrDefault",
+     "sig": "static TSource FirstOrDefault<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "FirstOrDefault",
+     "sig": "static TSource FirstOrDefault<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate, TSource defaultValue)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupBy",
+     "sig": "static IEnumerable<IGrouping<TKey, TSource>> GroupBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupBy",
+     "sig": "static IEnumerable<IGrouping<TKey, TSource>> GroupBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupBy",
+     "sig": "static IEnumerable<IGrouping<TKey, TElement>> GroupBy<TSource, TKey, TElement>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TSource, TElement> elementSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupBy",
+     "sig": "static IEnumerable<IGrouping<TKey, TElement>> GroupBy<TSource, TKey, TElement>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TSource, TElement> elementSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupBy",
+     "sig": "static IEnumerable<TResult> GroupBy<TSource, TKey, TResult>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TKey, IEnumerable<TSource>, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupBy",
+     "sig": "static IEnumerable<TResult> GroupBy<TSource, TKey, TResult>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TKey, IEnumerable<TSource>, TResult> resultSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupBy",
+     "sig": "static IEnumerable<TResult> GroupBy<TSource, TKey, TElement, TResult>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TSource, TElement> elementSelector, Func<TKey, IEnumerable<TElement>, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupBy",
+     "sig": "static IEnumerable<TResult> GroupBy<TSource, TKey, TElement, TResult>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TSource, TElement> elementSelector, Func<TKey, IEnumerable<TElement>, TResult> resultSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupJoin",
+     "sig": "static IEnumerable<TResult> GroupJoin<TOuter, TInner, TKey, TResult>(this IEnumerable<TOuter> outer, IEnumerable<TInner> inner, Func<TOuter, TKey> outerKeySelector, Func<TInner, TKey> innerKeySelector, Func<TOuter, IEnumerable<TInner>, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "GroupJoin",
+     "sig": "static IEnumerable<TResult> GroupJoin<TOuter, TInner, TKey, TResult>(this IEnumerable<TOuter> outer, IEnumerable<TInner> inner, Func<TOuter, TKey> outerKeySelector, Func<TInner, TKey> innerKeySelector, Func<TOuter, IEnumerable<TInner>, TResult> resultSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Index",
+     "sig": "static IEnumerable<(int, TSource)> Index<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "InfiniteSequence",
+     "sig": "static IEnumerable<T> InfiniteSequence<T>(T start, T step)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Intersect",
+     "sig": "static IEnumerable<TSource> Intersect<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Intersect",
+     "sig": "static IEnumerable<TSource> Intersect<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second, IEqualityComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "IntersectBy",
+     "sig": "static IEnumerable<TSource> IntersectBy<TSource, TKey>(this IEnumerable<TSource> first, IEnumerable<TKey> second, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "IntersectBy",
+     "sig": "static IEnumerable<TSource> IntersectBy<TSource, TKey>(this IEnumerable<TSource> first, IEnumerable<TKey> second, Func<TSource, TKey> keySelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Join",
+     "sig": "static IEnumerable<TResult> Join<TOuter, TInner, TKey, TResult>(this IEnumerable<TOuter> outer, IEnumerable<TInner> inner, Func<TOuter, TKey> outerKeySelector, Func<TInner, TKey> innerKeySelector, Func<TOuter, TInner, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Join",
+     "sig": "static IEnumerable<TResult> Join<TOuter, TInner, TKey, TResult>(this IEnumerable<TOuter> outer, IEnumerable<TInner> inner, Func<TOuter, TKey> outerKeySelector, Func<TInner, TKey> innerKeySelector, Func<TOuter, TInner, TResult> resultSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Last",
+     "sig": "static TSource Last<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Last",
+     "sig": "static TSource Last<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "LastOrDefault",
+     "sig": "static TSource LastOrDefault<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "LastOrDefault",
+     "sig": "static TSource LastOrDefault<TSource>(this IEnumerable<TSource> source, TSource defaultValue)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "LastOrDefault",
+     "sig": "static TSource LastOrDefault<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "LastOrDefault",
+     "sig": "static TSource LastOrDefault<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate, TSource defaultValue)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "LeftJoin",
+     "sig": "static IEnumerable<TResult> LeftJoin<TOuter, TInner, TKey, TResult>(this IEnumerable<TOuter> outer, IEnumerable<TInner> inner, Func<TOuter, TKey> outerKeySelector, Func<TInner, TKey> innerKeySelector, Func<TOuter, TInner, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "LeftJoin",
+     "sig": "static IEnumerable<TResult> LeftJoin<TOuter, TInner, TKey, TResult>(this IEnumerable<TOuter> outer, IEnumerable<TInner> inner, Func<TOuter, TKey> outerKeySelector, Func<TInner, TKey> innerKeySelector, Func<TOuter, TInner, TResult> resultSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToLookup",
+     "sig": "static ILookup<TKey, TSource> ToLookup<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToLookup",
+     "sig": "static ILookup<TKey, TSource> ToLookup<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToLookup",
+     "sig": "static ILookup<TKey, TElement> ToLookup<TSource, TKey, TElement>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TSource, TElement> elementSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToLookup",
+     "sig": "static ILookup<TKey, TElement> ToLookup<TSource, TKey, TElement>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TSource, TElement> elementSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static int Max(this IEnumerable<int> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static long Max(this IEnumerable<long> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static int? Max(this IEnumerable<int?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static long? Max(this IEnumerable<long?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static double Max(this IEnumerable<double> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static double? Max(this IEnumerable<double?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static float Max(this IEnumerable<float> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static float? Max(this IEnumerable<float?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static decimal Max(this IEnumerable<decimal> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static decimal? Max(this IEnumerable<decimal?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static TSource Max<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static TSource Max<TSource>(this IEnumerable<TSource> source, IComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "MaxBy",
+     "sig": "static TSource MaxBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "MaxBy",
+     "sig": "static TSource MaxBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static int Max<TSource>(this IEnumerable<TSource> source, Func<TSource, int> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static int? Max<TSource>(this IEnumerable<TSource> source, Func<TSource, int?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static long Max<TSource>(this IEnumerable<TSource> source, Func<TSource, long> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static long? Max<TSource>(this IEnumerable<TSource> source, Func<TSource, long?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static float Max<TSource>(this IEnumerable<TSource> source, Func<TSource, float> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static float? Max<TSource>(this IEnumerable<TSource> source, Func<TSource, float?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static double Max<TSource>(this IEnumerable<TSource> source, Func<TSource, double> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static double? Max<TSource>(this IEnumerable<TSource> source, Func<TSource, double?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static decimal Max<TSource>(this IEnumerable<TSource> source, Func<TSource, decimal> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static decimal? Max<TSource>(this IEnumerable<TSource> source, Func<TSource, decimal?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Max",
+     "sig": "static TResult Max<TSource, TResult>(this IEnumerable<TSource> source, Func<TSource, TResult> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static int Min(this IEnumerable<int> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static long Min(this IEnumerable<long> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static int? Min(this IEnumerable<int?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static long? Min(this IEnumerable<long?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static float Min(this IEnumerable<float> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static float? Min(this IEnumerable<float?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static double Min(this IEnumerable<double> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static double? Min(this IEnumerable<double?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static decimal Min(this IEnumerable<decimal> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static decimal? Min(this IEnumerable<decimal?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static TSource Min<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static TSource Min<TSource>(this IEnumerable<TSource> source, IComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "MinBy",
+     "sig": "static TSource MinBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "MinBy",
+     "sig": "static TSource MinBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static int Min<TSource>(this IEnumerable<TSource> source, Func<TSource, int> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static int? Min<TSource>(this IEnumerable<TSource> source, Func<TSource, int?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static long Min<TSource>(this IEnumerable<TSource> source, Func<TSource, long> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static long? Min<TSource>(this IEnumerable<TSource> source, Func<TSource, long?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static float Min<TSource>(this IEnumerable<TSource> source, Func<TSource, float> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static float? Min<TSource>(this IEnumerable<TSource> source, Func<TSource, float?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static double Min<TSource>(this IEnumerable<TSource> source, Func<TSource, double> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static double? Min<TSource>(this IEnumerable<TSource> source, Func<TSource, double?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static decimal Min<TSource>(this IEnumerable<TSource> source, Func<TSource, decimal> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static decimal? Min<TSource>(this IEnumerable<TSource> source, Func<TSource, decimal?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Min",
+     "sig": "static TResult Min<TSource, TResult>(this IEnumerable<TSource> source, Func<TSource, TResult> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "OfType",
+     "sig": "static IEnumerable<TResult> OfType<TResult>(this IEnumerable source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Order",
+     "sig": "static IOrderedEnumerable<T> Order<T>(this IEnumerable<T> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Order",
+     "sig": "static IOrderedEnumerable<T> Order<T>(this IEnumerable<T> source, IComparer<T> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "OrderBy",
+     "sig": "static IOrderedEnumerable<TSource> OrderBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "OrderBy",
+     "sig": "static IOrderedEnumerable<TSource> OrderBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "OrderDescending",
+     "sig": "static IOrderedEnumerable<T> OrderDescending<T>(this IEnumerable<T> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "OrderDescending",
+     "sig": "static IOrderedEnumerable<T> OrderDescending<T>(this IEnumerable<T> source, IComparer<T> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "OrderByDescending",
+     "sig": "static IOrderedEnumerable<TSource> OrderByDescending<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "OrderByDescending",
+     "sig": "static IOrderedEnumerable<TSource> OrderByDescending<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ThenBy",
+     "sig": "static IOrderedEnumerable<TSource> ThenBy<TSource, TKey>(this IOrderedEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ThenBy",
+     "sig": "static IOrderedEnumerable<TSource> ThenBy<TSource, TKey>(this IOrderedEnumerable<TSource> source, Func<TSource, TKey> keySelector, IComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ThenByDescending",
+     "sig": "static IOrderedEnumerable<TSource> ThenByDescending<TSource, TKey>(this IOrderedEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ThenByDescending",
+     "sig": "static IOrderedEnumerable<TSource> ThenByDescending<TSource, TKey>(this IOrderedEnumerable<TSource> source, Func<TSource, TKey> keySelector, IComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Range",
+     "sig": "static IEnumerable<int> Range(int start, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Repeat",
+     "sig": "static IEnumerable<TResult> Repeat<TResult>(TResult element, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Shuffle",
+     "sig": "static IEnumerable<TSource> Shuffle<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Reverse",
+     "sig": "static IEnumerable<TSource> Reverse<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Reverse",
+     "sig": "static IEnumerable<TSource> Reverse<TSource>(this TSource[] source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "RightJoin",
+     "sig": "static IEnumerable<TResult> RightJoin<TOuter, TInner, TKey, TResult>(this IEnumerable<TOuter> outer, IEnumerable<TInner> inner, Func<TOuter, TKey> outerKeySelector, Func<TInner, TKey> innerKeySelector, Func<TOuter, TInner, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "RightJoin",
+     "sig": "static IEnumerable<TResult> RightJoin<TOuter, TInner, TKey, TResult>(this IEnumerable<TOuter> outer, IEnumerable<TInner> inner, Func<TOuter, TKey> outerKeySelector, Func<TInner, TKey> innerKeySelector, Func<TOuter, TInner, TResult> resultSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Select",
+     "sig": "static IEnumerable<TResult> Select<TSource, TResult>(this IEnumerable<TSource> source, Func<TSource, TResult> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Select",
+     "sig": "static IEnumerable<TResult> Select<TSource, TResult>(this IEnumerable<TSource> source, Func<TSource, int, TResult> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SelectMany",
+     "sig": "static IEnumerable<TResult> SelectMany<TSource, TResult>(this IEnumerable<TSource> source, Func<TSource, IEnumerable<TResult>> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SelectMany",
+     "sig": "static IEnumerable<TResult> SelectMany<TSource, TResult>(this IEnumerable<TSource> source, Func<TSource, int, IEnumerable<TResult>> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SelectMany",
+     "sig": "static IEnumerable<TResult> SelectMany<TSource, TCollection, TResult>(this IEnumerable<TSource> source, Func<TSource, int, IEnumerable<TCollection>> collectionSelector, Func<TSource, TCollection, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SelectMany",
+     "sig": "static IEnumerable<TResult> SelectMany<TSource, TCollection, TResult>(this IEnumerable<TSource> source, Func<TSource, IEnumerable<TCollection>> collectionSelector, Func<TSource, TCollection, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "method",
+     "name": "Sequence",
+     "sig": "static IEnumerable<T> Sequence<T>(T start, T endInclusive, T step)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SequenceEqual",
+     "sig": "static bool SequenceEqual<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SequenceEqual",
+     "sig": "static bool SequenceEqual<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second, IEqualityComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Single",
+     "sig": "static TSource Single<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Single",
+     "sig": "static TSource Single<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SingleOrDefault",
+     "sig": "static TSource SingleOrDefault<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SingleOrDefault",
+     "sig": "static TSource SingleOrDefault<TSource>(this IEnumerable<TSource> source, TSource defaultValue)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SingleOrDefault",
+     "sig": "static TSource SingleOrDefault<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SingleOrDefault",
+     "sig": "static TSource SingleOrDefault<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate, TSource defaultValue)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Skip",
+     "sig": "static IEnumerable<TSource> Skip<TSource>(this IEnumerable<TSource> source, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SkipWhile",
+     "sig": "static IEnumerable<TSource> SkipWhile<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SkipWhile",
+     "sig": "static IEnumerable<TSource> SkipWhile<TSource>(this IEnumerable<TSource> source, Func<TSource, int, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "SkipLast",
+     "sig": "static IEnumerable<TSource> SkipLast<TSource>(this IEnumerable<TSource> source, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static int Sum(this IEnumerable<int> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static long Sum(this IEnumerable<long> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static float Sum(this IEnumerable<float> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static double Sum(this IEnumerable<double> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static decimal Sum(this IEnumerable<decimal> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static int? Sum(this IEnumerable<int?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static long? Sum(this IEnumerable<long?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static float? Sum(this IEnumerable<float?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static double? Sum(this IEnumerable<double?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static decimal? Sum(this IEnumerable<decimal?> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static int Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, int> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static long Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, long> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static float Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, float> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static double Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, double> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static decimal Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, decimal> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static int? Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, int?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static long? Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, long?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static float? Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, float?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static double? Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, double?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Sum",
+     "sig": "static decimal? Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, decimal?> selector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Take",
+     "sig": "static IEnumerable<TSource> Take<TSource>(this IEnumerable<TSource> source, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Take",
+     "sig": "static IEnumerable<TSource> Take<TSource>(this IEnumerable<TSource> source, Range range)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "TakeWhile",
+     "sig": "static IEnumerable<TSource> TakeWhile<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "TakeWhile",
+     "sig": "static IEnumerable<TSource> TakeWhile<TSource>(this IEnumerable<TSource> source, Func<TSource, int, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "TakeLast",
+     "sig": "static IEnumerable<TSource> TakeLast<TSource>(this IEnumerable<TSource> source, int count)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToArray",
+     "sig": "static TSource[] ToArray<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToList",
+     "sig": "static List<TSource> ToList<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToDictionary",
+     "sig": "static Dictionary<TKey, TValue> ToDictionary<TKey, TValue>(this IEnumerable<KeyValuePair<TKey, TValue>> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToDictionary",
+     "sig": "static Dictionary<TKey, TValue> ToDictionary<TKey, TValue>(this IEnumerable<KeyValuePair<TKey, TValue>> source, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToDictionary",
+     "sig": "static Dictionary<TKey, TValue> ToDictionary<TKey, TValue>(this IEnumerable<(TKey, TValue)> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToDictionary",
+     "sig": "static Dictionary<TKey, TValue> ToDictionary<TKey, TValue>(this IEnumerable<(TKey, TValue)> source, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToDictionary",
+     "sig": "static Dictionary<TKey, TSource> ToDictionary<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToDictionary",
+     "sig": "static Dictionary<TKey, TSource> ToDictionary<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToDictionary",
+     "sig": "static Dictionary<TKey, TElement> ToDictionary<TSource, TKey, TElement>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TSource, TElement> elementSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToDictionary",
+     "sig": "static Dictionary<TKey, TElement> ToDictionary<TSource, TKey, TElement>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, Func<TSource, TElement> elementSelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToHashSet",
+     "sig": "static HashSet<TSource> ToHashSet<TSource>(this IEnumerable<TSource> source)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "ToHashSet",
+     "sig": "static HashSet<TSource> ToHashSet<TSource>(this IEnumerable<TSource> source, IEqualityComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Union",
+     "sig": "static IEnumerable<TSource> Union<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Union",
+     "sig": "static IEnumerable<TSource> Union<TSource>(this IEnumerable<TSource> first, IEnumerable<TSource> second, IEqualityComparer<TSource> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "UnionBy",
+     "sig": "static IEnumerable<TSource> UnionBy<TSource, TKey>(this IEnumerable<TSource> first, IEnumerable<TSource> second, Func<TSource, TKey> keySelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "UnionBy",
+     "sig": "static IEnumerable<TSource> UnionBy<TSource, TKey>(this IEnumerable<TSource> first, IEnumerable<TSource> second, Func<TSource, TKey> keySelector, IEqualityComparer<TKey> comparer)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Where",
+     "sig": "static IEnumerable<TSource> Where<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Where",
+     "sig": "static IEnumerable<TSource> Where<TSource>(this IEnumerable<TSource> source, Func<TSource, int, bool> predicate)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Zip",
+     "sig": "static IEnumerable<TResult> Zip<TFirst, TSecond, TResult>(this IEnumerable<TFirst> first, IEnumerable<TSecond> second, Func<TFirst, TSecond, TResult> resultSelector)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Zip",
+     "sig": "static IEnumerable<(TFirst, TSecond)> Zip<TFirst, TSecond>(this IEnumerable<TFirst> first, IEnumerable<TSecond> second)",
+     "static": true,
+     "obsolete": false
+    },
+    {
+     "kind": "extension",
+     "name": "Zip",
+     "sig": "static IEnumerable<(TFirst, TSecond, TThird)> Zip<TFirst, TSecond, TThird>(this IEnumerable<TFirst> first, IEnumerable<TSecond> second, IEnumerable<TThird> third)",
+     "static": true,
+     "obsolete": false
+    }
+   ]
+  }
+ }
+}

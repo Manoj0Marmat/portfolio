@@ -1,0 +1,245 @@
+/* Code Katta. Scoped under .learn like the studio's CSS is under .studio.
+   Every colour derives from the site tokens, so day and night both work. */
+.learn {
+  --k-surface: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --k-surface-2: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --k-line: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --k-line-strong: color-mix(in srgb, var(--foreground) 28%, transparent);
+  --k-accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --k-good: #4fd18b;
+  --k-bad: #ff8a80;
+  --k-warn: #f0b45a;
+  --k-slate: #1b2a2a;
+  --k-chalk: #e9efe6;
+  --k-deva: var(--font-deva), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  /* code tokens, night */
+  --k-tok-keyword: #ff9d6b;
+  --k-tok-string: #a8d982;
+  --k-tok-number: #e6c07b;
+  --k-tok-comment: color-mix(in srgb, var(--foreground) 45%, transparent);
+  --k-tok-type: #7fc8f8;
+  --k-tok-name: var(--foreground);
+  --k-tok-punct: color-mix(in srgb, var(--foreground) 70%, transparent);
+  font-family: var(--k-deva);
+}
+html[data-light="day"] .learn {
+  --k-good: #17784a;
+  --k-bad: #b3261e;
+  --k-warn: #8f5400;
+  --k-slate: #253a34;
+  --k-tok-keyword: #a8400d;
+  --k-tok-string: #2f6f1f;
+  --k-tok-number: #8a5a00;
+  --k-tok-type: #1d5f91;
+}
+
+.learn .deva { font-family: var(--k-deva); }
+.learn .eyebrow {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.learn h1, .learn h2, .learn h3 { text-wrap: balance; }
+.learn .prose-k { max-width: 68ch; line-height: 1.75; color: color-mix(in srgb, var(--foreground) 88%, transparent); }
+
+/* Cards are used sparingly: the scene, member cards, code. */
+.learn .panel {
+  border: 1px solid var(--k-line);
+  background: var(--k-surface);
+  border-radius: 1rem;
+}
+.learn .chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.4rem;
+  border: 1px solid var(--k-line);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* Code */
+.learn .code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+.learn pre.code {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--foreground) 5%, var(--background));
+  border: 1px solid var(--k-line);
+}
+.learn .code .line { display: block; min-height: 1.65em; }
+.learn .code .line.hl { background: var(--k-accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.learn .tok-keyword, .learn .tok-modifier, .learn .tok-operatorKeyword { color: var(--k-tok-keyword); }
+.learn .tok-string, .learn .tok-string2 { color: var(--k-tok-string); }
+.learn .tok-number, .learn .tok-bool, .learn .tok-atom { color: var(--k-tok-number); }
+.learn .tok-comment, .learn .tok-meta { color: var(--k-tok-comment); font-style: italic; }
+.learn .tok-typeName, .learn .tok-className, .learn .tok-namespace { color: var(--k-tok-type); }
+.learn .tok-variableName, .learn .tok-propertyName { color: var(--k-tok-name); }
+.learn .tok-punctuation, .learn .tok-operator { color: var(--k-tok-punct); }
+.learn .output {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px dashed var(--k-line-strong);
+  color: var(--k-good);
+}
+
+/* Stars for the interview tier */
+.learn .tier { color: var(--accent); letter-spacing: 0.08em; font-size: 0.8rem; }
+.learn .tier .off { color: var(--k-line-strong); }
+
+/* Scene */
+.learn .stage {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid var(--k-line);
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--k-accent-soft), transparent 60%),
+    var(--k-surface);
+}
+.learn .racks {
+  display: grid;
+  gap: 0.4rem;
+  min-width: max-content;
+}
+.learn .rack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  min-width: 4.2rem;
+  min-height: 9.5rem;
+  padding: 0.4rem 0.35rem 0.5rem;
+  border: 1px solid var(--k-line);
+  border-top: 3px solid var(--k-line-strong);
+  border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
+  background: var(--k-surface);
+  transition: border-color 0.2s, background 0.2s;
+}
+.learn .rack.on { border-color: var(--accent); background: var(--k-accent-soft); }
+.learn .rack-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: center;
+}
+.learn .pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.3rem 0.2rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--k-line);
+  background: var(--background);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.learn .pair.visited { border-color: var(--k-line-strong); opacity: 0.75; }
+.learn .pair.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--k-accent-soft); opacity: 1; }
+.learn .pair.found { border-color: var(--k-good); box-shadow: 0 0 0 2px color-mix(in srgb, var(--k-good) 25%, transparent); }
+.learn .token {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0 0.35rem;
+  border-radius: 0.3rem;
+  background: var(--accent);
+  color: var(--background);
+}
+.learn .slate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 0.45rem;
+  background: var(--k-slate);
+  color: var(--k-chalk);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, #8a6a3c 70%, transparent);
+}
+
+/* Computer view cells */
+.learn .cells { display: flex; gap: 0.25rem; min-width: max-content; }
+.learn .cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2.6rem;
+  padding: 0.25rem 0.3rem;
+  border: 1px solid var(--k-line);
+  border-radius: 0.35rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  background: var(--background);
+}
+.learn .cell .idx { color: var(--muted); font-size: 0.62rem; }
+.learn .cell.wide { min-width: 5.4rem; align-items: stretch; }
+.learn .cell.on { border-color: var(--accent); background: var(--k-accent-soft); }
+.learn .cell.free { opacity: 0.55; border-style: dashed; }
+.learn .cell.empty { opacity: 0.4; }
+
+.learn .caption {
+  min-height: 3.2em;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--k-surface-2);
+  line-height: 1.5;
+}
+.learn .caption[data-outcome="found"], .learn .caption[data-outcome="added"] { box-shadow: inset 3px 0 0 var(--k-good); }
+.learn .caption[data-outcome="missing"] { box-shadow: inset 3px 0 0 var(--k-warn); }
+.learn .caption[data-outcome="error"] { box-shadow: inset 3px 0 0 var(--k-bad); }
+
+.learn .ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--k-line);
+  font-size: 0.85rem;
+  transition: border-color 0.15s, color 0.15s;
+}
+.learn .ctrl:hover { border-color: var(--accent); color: var(--accent); }
+.learn .ctrl[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.learn .ctrl:disabled { opacity: 0.4; pointer-events: none; }
+.learn :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.learn .scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
+
+/* Drills */
+.learn .answer-good { border-color: var(--k-good) !important; color: var(--k-good); }
+.learn .answer-bad { border-color: var(--k-bad) !important; color: var(--k-bad); }
+.learn textarea.notepad, .learn input.notepad {
+  width: 100%;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 16px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--k-line-strong);
+  background: var(--background);
+  color: var(--foreground);
+}
+.learn mark.sig { background: var(--k-accent-soft); color: inherit; border-radius: 0.2rem; padding: 0 0.1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .learn .rack, .learn .ctrl { transition: none; }
+}

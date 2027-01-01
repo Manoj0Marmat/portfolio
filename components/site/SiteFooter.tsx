@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { SocialLink } from "@/lib/db/schema";
-import { SITE } from "@/lib/site";
+import { LEARN_PUBLIC, SITE } from "@/lib/site";
 
 export function SiteFooter({ social }: { social: SocialLink[] }) {
   return (
@@ -21,6 +21,14 @@ export function SiteFooter({ social }: { social: SocialLink[] }) {
               {s.platform}
             </a>
           ))}
+          {LEARN_PUBLIC ? (
+            <Link
+              href="/learn"
+              className="text-muted transition-colors hover:text-accent"
+            >
+              Code Katta
+            </Link>
+          ) : null}
           <Link
             href="/cv"
             className="text-muted transition-colors hover:text-accent"
