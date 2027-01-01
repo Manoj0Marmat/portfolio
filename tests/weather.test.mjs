@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sceneFor, coarse, scenes } from "../lib/weather.ts";
+import { sceneFor, coarse, scenes, skyFor } from "../lib/weather.ts";
 import { soundscape } from "../lib/soundscape.ts";
 import { instagram, galleryUrl } from "../lib/gallery.ts";
 import { existsSync } from "node:fs";
@@ -28,6 +28,16 @@ test("weather mapping", () => {
   for (const name of Object.keys(scenes))
     for (const h of [4, 10, 18])
       assert.ok(existsSync("public" + soundscape(name, h).audioUrl));
+});
+test("the sky follows the page theme in Local weather mode", () => {
+  // sun and heat both draw the sun disc (Weather.module.css).
+  for (const scene of Object.keys(scenes)) {
+    assert.ok(!["sun", "heat"].includes(skyFor("auto", scene, false)), `${scene} on a Night page`);
+    assert.notEqual(skyFor("auto", scene, true), "night", `${scene} on a Day page`);
+    assert.equal(skyFor(scene, scene, false), scene, `${scene} picked by hand`);
+  }
+  assert.equal(skyFor("auto", "heat", false), "night");
+  assert.equal(skyFor("off", "off", true), "off");
 });
 test("canonical gallery URLs", () => {
   assert.equal(

@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
-import { scenes, type Scene } from "@/lib/weather";
+import { scenes, skyFor, type Scene } from "@/lib/weather";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import s from "./Weather.module.css";
 type Mode = Scene | "auto" | "off";
@@ -140,8 +140,7 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
   }, [mode, live, fallback, onScene]);
   if (!mode) return null;
   const scene = mode === "auto" ? (live ?? fallback) : mode;
-  const sky = mode === "auto" && scene === "night" && day ? "sun"
-    : mode === "auto" && scene === "sun" && !day ? "night" : scene;
+  const sky = skyFor(mode, scene, day);
   return (
     <>
       {sky !== "off" && <Backdrop key={sky} scene={sky} />}
