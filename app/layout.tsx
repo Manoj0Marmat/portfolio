@@ -34,6 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     type: "website",
   },
+  // Dark Reader leaves a page with this tag alone. Forks such as Darkling
+  // ignore it; the inline script below handles those.
+  other: { "darkreader-lock": "true" },
 };
 
 }
@@ -52,6 +55,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        {/* First, set Day or Night before the first paint. Then switch off the
+            stylesheets of dark-mode extensions: they repaint the site without
+            understanding its own themes, so the header stays cream while its
+            text turns pale, and SVG figures vanish. The sheets stay in place
+            with media "not all", so the extension doesn't rebuild them. */}
         <script dangerouslySetInnerHTML={{ __html: `
           (function () {
             if (/^\\/admin(?:\\/|$)/.test(location.pathname)) return;
@@ -66,6 +74,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               }
             } catch {}
             document.documentElement.dataset.light = day ? "day" : "night";
+          })();
+          (function () {
+            var sheets = "style.darkreader, style.dmm2";
+            function off(node) {
+              if (node.matches && node.matches(sheets)) node.media = "not all";
+            }
+            document.querySelectorAll(sheets).forEach(off);
+            new MutationObserver(function (records) {
+              records.forEach(function (r) { r.addedNodes.forEach(off); });
+            }).observe(document.documentElement, { childList: true, subtree: true });
           })();
         ` }} />
       </head>

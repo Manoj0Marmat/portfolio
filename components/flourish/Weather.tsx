@@ -21,11 +21,10 @@ const counts = {
   sun: 32,
   night: 64,
 };
-// Dark-mode extensions (Dark Reader and forks such as Darkling) repaint the
-// light palette without understanding it: they can't translate color-mix()
-// backgrounds, so the header stays cream while its text turns pale, and SVG
-// figures vanish. While one is running the site uses its own Night palette, so
-// the extension only ever sees a page that is already dark.
+// Dark-mode extensions (Dark Reader and forks such as Darkling) can't repaint
+// this site's themes well, so the root layout switches their stylesheets off
+// and the site keeps its own Day and Night. This only tells the visitor why
+// the extension isn't darkening the page.
 const darkExtensionMarkers = 'meta[name="darkreader"], meta[name="dm"]';
 function watchHead(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -120,7 +119,7 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
     };
   }, [ready]);
   const darkExtension = useSyncExternalStore(watchHead, darkExtensionActive, () => false);
-  const day = !darkExtension && (theme === "Auto" ? (daylight ?? fallback === "sun") : theme === "Day");
+  const day = theme === "Auto" ? (daylight ?? fallback === "sun") : theme === "Day";
   useLayoutEffect(() => {
     if (!mode) return;
     document.documentElement.dataset.light = day ? "day" : "night";
@@ -199,8 +198,8 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
               </p>
             )}
             <p>{day ? "Day" : "Night"} theme · {sky === "off" ? "Effects off" : scenes[sky]}</p>
-            {darkExtension && (
-              <p>A dark-mode browser extension is on, so the site keeps its Night theme.</p>
+            {darkExtension && day && (
+              <p>A dark-mode browser extension is on. This site uses its own themes instead: pick Night for a dark page.</p>
             )}
             {reduced && <p>Motion is reduced on this device.</p>}
             <p>

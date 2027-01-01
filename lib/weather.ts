@@ -57,10 +57,10 @@ export function sceneFor(c: Conditions, lat: number): Scene | null {
   if (month >= 3 && month <= 5 && Math.abs(lat) > 23 && t < 25) return "spring";
   return code === 2 ? "cloud" : "sun";
 }
-// In Local weather mode the sky follows the page theme, which can differ from
-// the real daylight (a chosen theme, or Night forced by a dark-mode extension):
-// a Night page shows the stars instead of a sun (sun and heat both draw one),
-// a Day page shows the sun instead of the stars. A picked scene stays as picked.
+// In Local weather mode the sky follows the page theme, which differs from the
+// real daylight when the visitor picks Day or Night: a Night page shows the
+// stars instead of a sun (sun and heat both draw one), a Day page shows the sun
+// instead of the stars. A picked scene stays as picked.
 export function skyFor(
   mode: Scene | "auto" | "off",
   scene: Scene | "off",
