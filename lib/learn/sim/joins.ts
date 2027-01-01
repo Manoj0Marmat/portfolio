@@ -58,7 +58,87 @@ export type JoinFrame = {
   comparisons: number;
   /** Times the inner input was scanned or sought: STATISTICS IO's "Scan count". */
   innerScans: number;
+  /** Line of joinCode(mode).sql / .engine that this step is running. */
+  sqlLine?: number;
+  engineLine?: number;
 };
+
+const JOIN_WORD: Partial<Record<Mode, string>> = {
+  inner: "INNER JOIN",
+  left: "LEFT JOIN",
+  right: "RIGHT JOIN",
+  full: "FULL JOIN",
+};
+const HINT: Partial<Record<Mode, string>> = {
+  nestedLoops: "OPTION (LOOP JOIN);",
+  nestedLoopsIndex: "-- uses IX_Marks_RollNo",
+  merge: "OPTION (MERGE JOIN);",
+  hash: "OPTION (HASH JOIN);",
+};
+const ENGINE: Partial<Record<Mode, string[]>> = {
+  nestedLoops: [
+    "for each s in Students            -- outer input",
+    "    for each m in Marks           -- inner input, read again",
+    "        if m.RollNo = s.RollNo",
+    "            output (s, m)",
+  ],
+  nestedLoopsIndex: [
+    "for each s in Students",
+    "    seek IX_Marks_RollNo for s.RollNo",
+    "    for each m the seek found",
+    "        output (s, m)",
+  ],
+  merge: [
+    "s = first Student; m = first Mark  -- both sorted by RollNo",
+    "while s and m remain",
+    "    if s.RollNo = m.RollNo: output (s, m); m = next Mark",
+    "    else if s.RollNo < m.RollNo: s = next Student",
+    "    else: m = next Mark",
+  ],
+  hash: [
+    "-- build phase: the smaller input",
+    "for each s in Students: rack[s.RollNo % 3].add(s)",
+    "-- probe phase",
+    "for each m in Marks",
+    "    for each s in rack[m.RollNo % 3]",
+    "        if s.RollNo = m.RollNo: output (s, m)",
+  ],
+};
+
+/** The T-SQL a mode runs and, for the algorithms, the steps the engine takes. */
+export function joinCode(mode: Mode): { sql: string[]; engine?: string[] } {
+  if (JOIN_WORD[mode])
+    return {
+      sql: [
+        "SELECT s.RollNo, s.Name, m.Subject, m.Score",
+        "FROM Students AS s",
+        `${JOIN_WORD[mode]} Marks AS m`,
+        "  ON m.RollNo = s.RollNo;",
+      ],
+    };
+  if (mode === "cross")
+    return {
+      sql: [
+        "SELECT s.RollNo, s.Name, sub.Subject",
+        "FROM Students AS s",
+        "CROSS JOIN (VALUES (N'Maths'), (N'Marathi'))",
+        "  AS sub(Subject);",
+      ],
+    };
+  if (mode === "exists" || mode === "notExists")
+    return {
+      sql: [
+        "SELECT s.RollNo, s.Name",
+        "FROM Students AS s",
+        `WHERE ${mode === "exists" ? "EXISTS" : "NOT EXISTS"} (SELECT 1 FROM Marks AS m`,
+        "  WHERE m.RollNo = s.RollNo);",
+      ],
+    };
+  return {
+    sql: ["SELECT s.Name, m.Subject, m.Score", "FROM Students AS s", "JOIN Marks AS m ON m.RollNo = s.RollNo", HINT[mode]!],
+    engine: ENGINE[mode],
+  };
+}
 
 const row = (s: Student | null, m: Mark | null): Cell[] => [
   s?.RollNo ?? null,
@@ -94,11 +174,12 @@ export function simulate(mode: Mode): JoinFrame[] {
     case "inner":
     case "left":
     case "nestedLoops": {
+      const nl = mode === "nestedLoops";
       push(
-        mode === "nestedLoops"
+        nl
           ? "Nested Loops: for each student (outer input), read the whole marks register (inner input)."
           : `${mode === "inner" ? "INNER" : "LEFT"} JOIN: take each student and look for marks with the same roll number.`,
-        { phase: "scan" },
+        { phase: "scan", sqlLine: nl ? 2 : 1, engineLine: nl ? 0 : undefined },
       );
       S.forEach((s, i) => {
         innerScans++;
@@ -112,12 +193,19 @@ export function simulate(mode: Mode): JoinFrame[] {
             matchedRight.add(j);
             result.push(row(s, m));
           }
-          if (mode === "nestedLoops" || hit)
+          if (nl || hit)
             push(
               hit
                 ? `${s.Name} (roll ${s.RollNo}) matches ${m.Subject} ${m.Score}: one result row.`
                 : `Roll ${s.RollNo} vs mark row for roll ${m.RollNo ?? "NULL"}: no match.`,
-              { left: i, right: j, outcome: hit ? "match" : "miss", phase: "scan" },
+              {
+                left: i,
+                right: j,
+                outcome: hit ? "match" : "miss",
+                phase: "scan",
+                sqlLine: nl ? 2 : 3,
+                engineLine: nl ? (hit ? 3 : 2) : undefined,
+              },
             );
         });
         if (!found) {
@@ -126,24 +214,27 @@ export function simulate(mode: Mode): JoinFrame[] {
             push(`${s.Name} has no marks. LEFT JOIN keeps ${s.Name} anyway, with NULL in every Marks column.`, {
               left: i,
               outcome: "null",
+              sqlLine: 2,
             });
           } else
-            push(`${s.Name} (roll ${s.RollNo}) has no marks, so ${mode === "nestedLoops" ? "an inner join" : "INNER JOIN"} drops ${s.Name}.`, {
+            push(`${s.Name} (roll ${s.RollNo}) has no marks, so ${nl ? "an inner join" : "INNER JOIN"} drops ${s.Name}.`, {
               left: i,
               outcome: "miss",
+              sqlLine: nl ? 2 : 3,
+              engineLine: nl ? 1 : undefined,
             });
         }
       });
       push(
-        mode === "nestedLoops"
+        nl
           ? `Done: ${comparisons} comparisons (5 students × 6 marks). The marks register was scanned ${innerScans} times, once per student.`
           : `${result.length} rows. ${mode === "inner" ? "Vithal (no marks) and roll 6 (no student) are both missing." : "Every student appears; roll 6 still doesn't."}`,
-        { outcome: "done" },
+        { outcome: "done", sqlLine: 0 },
       );
       break;
     }
     case "right": {
-      push("RIGHT JOIN: keep every mark row, and find its student.", { phase: "scan" });
+      push("RIGHT JOIN: keep every mark row, and find its student.", { phase: "scan", sqlLine: 2 });
       M.forEach((m, j) => {
         let found = false;
         S.forEach((s, i) => {
@@ -153,7 +244,7 @@ export function simulate(mode: Mode): JoinFrame[] {
             matchedLeft.add(i);
             matchedRight.add(j);
             result.push(row(s, m));
-            push(`${m.Subject} ${m.Score} belongs to ${s.Name}.`, { left: i, right: j, outcome: "match" });
+            push(`${m.Subject} ${m.Score} belongs to ${s.Name}.`, { left: i, right: j, outcome: "match", sqlLine: 3 });
           }
         });
         if (!found) {
@@ -161,14 +252,15 @@ export function simulate(mode: Mode): JoinFrame[] {
           push(`No student has roll ${m.RollNo}. RIGHT JOIN keeps the mark with NULL in the Students columns.`, {
             right: j,
             outcome: "null",
+            sqlLine: 2,
           });
         }
       });
-      push(`${result.length} rows: every mark, including the orphan roll 6. Vithal is missing.`, { outcome: "done" });
+      push(`${result.length} rows: every mark, including the orphan roll 6. Vithal is missing.`, { outcome: "done", sqlLine: 0 });
       break;
     }
     case "full": {
-      push("FULL JOIN: every student and every mark, matched where possible.", { phase: "scan" });
+      push("FULL JOIN: every student and every mark, matched where possible.", { phase: "scan", sqlLine: 2 });
       S.forEach((s, i) => {
         let found = false;
         M.forEach((m, j) => {
@@ -178,12 +270,12 @@ export function simulate(mode: Mode): JoinFrame[] {
             matchedLeft.add(i);
             matchedRight.add(j);
             result.push(row(s, m));
-            push(`${s.Name} matches ${m.Subject} ${m.Score}.`, { left: i, right: j, outcome: "match" });
+            push(`${s.Name} matches ${m.Subject} ${m.Score}.`, { left: i, right: j, outcome: "match", sqlLine: 3 });
           }
         });
         if (!found) {
           result.push(row(s, null));
-          push(`${s.Name} has no marks: kept with NULLs on the Marks side.`, { left: i, outcome: "null" });
+          push(`${s.Name} has no marks: kept with NULLs on the Marks side.`, { left: i, outcome: "null", sqlLine: 2 });
         }
       });
       M.forEach((m, j) => {
@@ -192,23 +284,25 @@ export function simulate(mode: Mode): JoinFrame[] {
         push(`Mark for roll ${m.RollNo} matched no student: kept with NULLs on the Students side.`, {
           right: j,
           outcome: "null",
+          sqlLine: 2,
         });
       });
-      push(`${result.length} rows: the LEFT JOIN rows plus the unmatched marks.`, { outcome: "done" });
+      push(`${result.length} rows: the LEFT JOIN rows plus the unmatched marks.`, { outcome: "done", sqlLine: 0 });
       break;
     }
     case "cross": {
       columns = ["RollNo", "Name", "Subject"];
       push("CROSS JOIN pairs every student with every subject: an exam timetable grid. No ON clause.", {
         columns,
+        sqlLine: 2,
       });
       S.forEach((s, i) => {
         SUBJECTS.forEach((subject) => {
           result.push([s.RollNo, s.Name, subject]);
         });
-        push(`${s.Name} × ${SUBJECTS.length} subjects = ${SUBJECTS.length} rows.`, { left: i, outcome: "match", columns });
+        push(`${s.Name} × ${SUBJECTS.length} subjects = ${SUBJECTS.length} rows.`, { left: i, outcome: "match", columns, sqlLine: 2 });
       });
-      push(`${S.length} students × ${SUBJECTS.length} subjects = ${result.length} rows.`, { outcome: "done", columns });
+      push(`${S.length} students × ${SUBJECTS.length} subjects = ${result.length} rows.`, { outcome: "done", columns, sqlLine: 0 });
       break;
     }
     case "exists":
@@ -219,7 +313,7 @@ export function simulate(mode: Mode): JoinFrame[] {
         keep
           ? "EXISTS (a semi join): keep a student if at least one mark exists. Stop at the first one."
           : "NOT EXISTS (an anti join): keep a student only if no mark exists.",
-        { columns },
+        { columns, sqlLine: 2 },
       );
       S.forEach((s, i) => {
         let hit = -1;
@@ -244,15 +338,17 @@ export function simulate(mode: Mode): JoinFrame[] {
           hit >= 0
             ? `${s.Name}: found a mark at row ${hit + 1} and stopped looking. ${kept}`
             : `${s.Name}: no marks at all. ${keep ? "Dropped." : "Kept."}`,
-          { left: i, right: hit >= 0 ? hit : undefined, outcome: (hit >= 0) === keep ? "match" : "miss", columns },
+          { left: i, right: hit >= 0 ? hit : undefined, outcome: (hit >= 0) === keep ? "match" : "miss", columns, sqlLine: 3 },
         );
       });
-      push(`${result.length} row${result.length === 1 ? "" : "s"}, each student at most once.`, { outcome: "done", columns });
+      push(`${result.length} row${result.length === 1 ? "" : "s"}, each student at most once.`, { outcome: "done", columns, sqlLine: 0 });
       break;
     }
     case "nestedLoopsIndex": {
       push("Nested Loops with an index on Marks(RollNo): for each student, seek straight to that roll number.", {
         phase: "seek",
+        sqlLine: 2,
+        engineLine: 0,
       });
       const sorted = M.map((m, j) => ({ m, j })).sort((a, b) => (a.m.RollNo ?? -1) - (b.m.RollNo ?? -1));
       S.forEach((s, i) => {
@@ -264,6 +360,8 @@ export function simulate(mode: Mode): JoinFrame[] {
             left: i,
             outcome: "miss",
             phase: "seek",
+            sqlLine: 2,
+            engineLine: 1,
           });
         hits.forEach(({ m, j }) => {
           matchedLeft.add(i);
@@ -274,18 +372,22 @@ export function simulate(mode: Mode): JoinFrame[] {
             right: j,
             outcome: "match",
             phase: "seek",
+            sqlLine: 2,
+            engineLine: 3,
           });
         });
       });
       push(
         `Done: ${comparisons} checks instead of 30. Scan count is still ${innerScans}: each seek counts as one in STATISTICS IO, but each reads only what it needs.`,
-        { outcome: "done" },
+        { outcome: "done", sqlLine: 0 },
       );
       break;
     }
     case "merge": {
       push("Merge Join: both registers are sorted by roll number, so walk down them together like a zip.", {
         phase: "scan",
+        sqlLine: 2,
+        engineLine: 0,
       });
       innerScans = 1;
       let i = 0;
@@ -302,6 +404,8 @@ export function simulate(mode: Mode): JoinFrame[] {
             left: i,
             right: j,
             outcome: "match",
+            sqlLine: 2,
+            engineLine: 2,
           });
           j++;
         } else if (a < b) {
@@ -309,16 +413,24 @@ export function simulate(mode: Mode): JoinFrame[] {
             left: i,
             right: j,
             outcome: "miss",
+            sqlLine: 2,
+            engineLine: 3,
           });
           i++;
         } else {
-          push(`${a} > ${b}: no student ${b}; move down the marks register.`, { left: i, right: j, outcome: "miss" });
+          push(`${a} > ${b}: no student ${b}; move down the marks register.`, {
+            left: i,
+            right: j,
+            outcome: "miss",
+            sqlLine: 2,
+            engineLine: 4,
+          });
           j++;
         }
       }
       push(
         `Done: ${comparisons} comparisons and each register read once (Scan count 1). The catch: both inputs must arrive sorted, or SQL Server adds a Sort.`,
-        { outcome: "done" },
+        { outcome: "done", sqlLine: 0, engineLine: 1 },
       );
       break;
     }
@@ -328,6 +440,8 @@ export function simulate(mode: Mode): JoinFrame[] {
       push("Hash Match, build phase: read the smaller input (students) and rack each roll number by RollNo % 3.", {
         phase: "build",
         buckets: buckets.map((b) => b.slice()),
+        sqlLine: 2,
+        engineLine: 0,
       });
       innerScans = 1;
       S.forEach((s, i) => {
@@ -338,11 +452,15 @@ export function simulate(mode: Mode): JoinFrame[] {
           phase: "build",
           bucket: b,
           buckets: buckets.map((x) => x.slice()),
+          sqlLine: 2,
+          engineLine: 1,
         });
       });
       push("Probe phase: read each mark once, compute its rack, and compare only with the rolls in that rack.", {
         phase: "probe",
         buckets: buckets.map((x) => x.slice()),
+        sqlLine: 2,
+        engineLine: 2,
       });
       M.forEach((m, j) => {
         const key = m.RollNo ?? -1;
@@ -362,6 +480,8 @@ export function simulate(mode: Mode): JoinFrame[] {
               phase: "probe",
               bucket: b,
               buckets: buckets.map((x) => x.slice()),
+              sqlLine: 2,
+              engineLine: 5,
             });
           }
         }
@@ -372,11 +492,13 @@ export function simulate(mode: Mode): JoinFrame[] {
             phase: "probe",
             bucket: b,
             buckets: buckets.map((x) => x.slice()),
+            sqlLine: 2,
+            engineLine: 4,
           });
       });
       push(
         `Done: ${comparisons} comparisons, each input read once. The build side must fit in the query's memory grant; if it doesn't, SQL Server spills it to tempdb.`,
-        { outcome: "done", buckets: buckets.map((x) => x.slice()) },
+        { outcome: "done", buckets: buckets.map((x) => x.slice()), sqlLine: 0 },
       );
       break;
     }

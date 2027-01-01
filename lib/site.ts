@@ -10,11 +10,10 @@ export const SITE = {
 } as const;
 
 /**
- * Code Katta (/learn) is live by URL but unlisted until its C# and SQL cores
- * are done. true adds it to the nav, footer, command palette and sitemap and
- * lets search engines index it.
+ * Lists Code Katta (/learn) in the nav, footer, command palette and sitemap and
+ * lets search engines index it. false keeps it live by URL but unlisted.
  */
-export const LEARN_PUBLIC = false;
+export const LEARN_PUBLIC: boolean = true;
 
 export const NAV_LINKS = [
   { href: "/work", label: "Work" },

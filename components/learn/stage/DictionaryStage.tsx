@@ -13,6 +13,7 @@ import {
 } from "@/lib/learn/sim/dictionary";
 import { DICTIONARY_PRESETS, type Preset } from "@/lib/learn/sim/dictionary-presets";
 import { ChappalPair, WarliPerson } from "../figures/Warli";
+import { CodeRunner } from "../player/CodeRunner";
 import { Controls } from "../player/Controls";
 import { usePlayer } from "../player/usePlayer";
 
@@ -47,7 +48,7 @@ function ChappalStand({ frame }: { frame: Frame }) {
     box.scrollTo({ left: rack.offsetLeft - (box.clientWidth - rack.clientWidth) / 2, behavior: reduce ? "auto" : "smooth" });
   }, [focus.bucket, racks]);
   return (
-    <div className="stage p-3 sm:p-4">
+    <div className="stage min-w-0 p-3 sm:p-4">
       <div className="mb-3 flex min-h-9 flex-wrap items-center gap-2">
         {focus.calc ? <span className="slate">{focus.calc}</span> : null}
         {focus.resizedFrom !== undefined ? (
@@ -220,46 +221,43 @@ export function DictionaryStage() {
           aria-label="Dictionary animation. Space plays or pauses, arrow keys step."
           data-learn-quiet
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="font-mono text-xs uppercase tracking-widest text-muted">Desi view · {script.title}</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-muted">Desi view · {script.title}</p>
+          {/* The scene and the code it runs stay on screen together: side by side
+              on wide screens, stacked (code kept short and scrolled) on phones. */}
+          {/* minmax(0, …) columns let the stand scroll inside its box on phones
+              instead of growing the grid past the screen. */}
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+            <ChappalStand frame={frame} />
+            <CodeRunner
+              title="The C# being run"
+              blocks={[
+                {
+                  label: "C#",
+                  lang: "cs",
+                  current: frame.line,
+                  onPick: (i) => p.go(run.frames.findIndex((f) => f.line === i)),
+                  lines: script.ops.map((o, i) => ({
+                    text: codeFor(o),
+                    note: p.index >= lastFrameOf(i) && run.results[i] ? run.results[i] : undefined,
+                  })),
+                },
+              ]}
+            />
           </div>
-          <ChappalStand frame={frame} />
           <p className="caption" data-outcome={frame.focus.outcome} aria-live="polite">
             {frame.caption}
           </p>
           <Controls p={p} />
 
-          <details className="panel p-3 sm:p-4" open>
-            <summary className="cursor-pointer font-mono text-xs uppercase tracking-widest text-muted">
-              Computer view · what .NET keeps in memory
-            </summary>
-            <div className="mt-3">
-              <BucketsView frame={frame} />
-            </div>
-          </details>
-
-          <div className="grid gap-4 lg:grid-cols-2">
-            <div className="min-w-0">
-              <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">The C# being run</p>
-              <pre className="code" data-lenis-prevent>
-                <code>
-                  {script.ops.map((o, i) => {
-                    const done = p.index >= lastFrameOf(i) && run.results[i];
-                    return (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => p.go(run.frames.findIndex((f) => f.line === i))}
-                        className={`line w-full text-left ${frame.line === i ? "hl" : ""}`}
-                      >
-                        {codeFor(o)}
-                        {done ? <span className="tok-comment">{`  // ${run.results[i]}`}</span> : null}
-                      </button>
-                    );
-                  })}
-                </code>
-              </pre>
-            </div>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
+            <details className="panel min-w-0 p-3 sm:p-4" open>
+              <summary className="cursor-pointer font-mono text-xs uppercase tracking-widest text-muted">
+                Computer view · what .NET keeps in memory
+              </summary>
+              <div className="mt-3">
+                <BucketsView frame={frame} />
+              </div>
+            </details>
             <div className="min-w-0">
               <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">Try your own</p>
               <div className="panel space-y-3 p-3">

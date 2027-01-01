@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { scenes, type Scene } from "@/lib/weather";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import s from "./Weather.module.css";
@@ -21,6 +21,18 @@ const counts = {
   sun: 32,
   night: 64,
 };
+// Dark-mode extensions (Dark Reader and forks such as Darkling) repaint the
+// light palette without understanding it: they can't translate color-mix()
+// backgrounds, so the header stays cream while its text turns pale, and SVG
+// figures vanish. While one is running the site uses its own Night palette, so
+// the extension only ever sees a page that is already dark.
+const darkExtensionMarkers = 'meta[name="darkreader"], meta[name="dm"]';
+function watchHead(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.head, { childList: true });
+  return () => observer.disconnect();
+}
+const darkExtensionActive = () => document.querySelector(darkExtensionMarkers) !== null;
 function Backdrop({ scene }: { scene: Scene }) {
   return (
     <div className={s.sky} data-scene={scene} aria-hidden>
@@ -107,7 +119,8 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
       clearInterval(interval);
     };
   }, [ready]);
-  const day = theme === "Auto" ? (daylight ?? fallback === "sun") : theme === "Day";
+  const darkExtension = useSyncExternalStore(watchHead, darkExtensionActive, () => false);
+  const day = !darkExtension && (theme === "Auto" ? (daylight ?? fallback === "sun") : theme === "Day");
   useLayoutEffect(() => {
     if (!mode) return;
     document.documentElement.dataset.light = day ? "day" : "night";
@@ -187,6 +200,9 @@ export function Weather({ onScene }: { onScene: (s: Scene) => void }) {
               </p>
             )}
             <p>{day ? "Day" : "Night"} theme · {sky === "off" ? "Effects off" : scenes[sky]}</p>
+            {darkExtension && (
+              <p>A dark-mode browser extension is on, so the site keeps its Night theme.</p>
+            )}
             {reduced && <p>Motion is reduced on this device.</p>}
             <p>
               Local weather uses an approximate area from your network. Data by{" "}

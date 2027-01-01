@@ -1,6 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { highlight } from "../lib/learn/highlight.ts";
+import { JOIN_PRESETS, joinCode, simulate } from "../lib/learn/sim/joins.ts";
+import { heroScript, play } from "../lib/learn/sim/dictionary.ts";
+
+test("every animation step points at a real line of the code shown beside it", () => {
+  for (const mode of Object.keys(JOIN_PRESETS)) {
+    const { sql, engine } = joinCode(mode);
+    const frames = simulate(mode);
+    for (const [n, f] of frames.entries()) {
+      assert.ok(f.sqlLine === undefined || (f.sqlLine >= 0 && f.sqlLine < sql.length), `${mode} step ${n}: sqlLine ${f.sqlLine}`);
+      if (f.engineLine !== undefined) {
+        assert.ok(engine, `${mode} step ${n} points into engine steps that don't exist`);
+        assert.ok(f.engineLine >= 0 && f.engineLine < engine.length, `${mode} step ${n}: engineLine ${f.engineLine}`);
+      }
+    }
+    assert.ok(frames.every((f) => f.sqlLine !== undefined), `${mode}: every step highlights a query line`);
+    if (engine) assert.ok(frames.some((f) => f.engineLine !== undefined), `${mode}: engine steps are highlighted`);
+  }
+  const { frames } = play(heroScript);
+  assert.ok(frames.every((f) => f.line >= 0 && f.line < heroScript.length));
+});
 
 test("code highlights on the server for C# and T-SQL without losing text", () => {
   const cs = 'var d = new Dictionary<int, string>();\nd.Add(21, "Kolhapuri"); // token';

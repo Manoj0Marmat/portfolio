@@ -240,6 +240,13 @@ html[data-light="day"] .learn {
 }
 .learn mark.sig { background: var(--k-accent-soft); color: inherit; border-radius: 0.2rem; padding: 0 0.1rem; }
 
+/* Phones: a shorter stand, so the scene and its code both fit on one screen. */
+@media (max-width: 639px) {
+  .learn .rack { min-width: 3.5rem; min-height: 7.25rem; padding: 0.3rem 0.25rem 0.35rem; }
+  .learn .pair { padding: 0.2rem 0.15rem; font-size: 0.62rem; }
+  .learn .caption { min-height: 0; padding: 0.5rem 0.75rem; font-size: 0.92rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .learn .rack, .learn .ctrl { transition: none; }
 }

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useMagnetic } from "@/lib/hooks/useMagnetic";
 import { NAV_LINKS, SITE } from "@/lib/site";
+import { LearnSpark } from "./LearnSpark";
 
 export function SiteNav() {
   const pathname = usePathname();
@@ -42,7 +43,7 @@ export function SiteNav() {
                   isActive(l.href) ? "text-foreground after:w-full" : "text-muted"
                 }`}
               >
-                {l.label}
+                {l.href === "/learn" ? <LearnSpark>{l.label}</LearnSpark> : l.label}
               </Link>
             </li>
           ))}
@@ -100,7 +101,7 @@ export function SiteNav() {
                     : "text-muted hover:text-foreground"
                 }`}
               >
-                {l.label}
+                {l.href === "/learn" ? <LearnSpark>{l.label}</LearnSpark> : l.label}
               </Link>
             </li>
           ))}

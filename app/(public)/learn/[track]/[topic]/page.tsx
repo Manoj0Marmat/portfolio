@@ -92,8 +92,9 @@ export default async function TopicPage({ params }: PageProps<"/learn/[track]/[t
       <Container className="mt-12 space-y-4">
         <SectionHeading id="scene" eyebrow="1 · See it" title={topic.scene.name} />
         <p className="prose-k">{topic.scene.intro}</p>
-        {Stage ? <Stage /> : null}
       </Container>
+      {/* Wider than the reading column, so the scene and its code fit side by side. */}
+      <div className="mx-auto mt-4 w-full max-w-6xl px-5 sm:px-8">{Stage ? <Stage /> : null}</div>
 
       <Container className="mt-16 space-y-4">
         <SectionHeading id="rule" eyebrow="2 · The rule" title="What always holds" />
